@@ -1460,7 +1460,7 @@
 
     function renderMediaElement(container, item, angle, isHero) {
       const safeSku = String(item.sku || "item").toLowerCase().replace(/[^a-z0-9-]/g, "");
-      const src = `./images/${safeSku}-${angle}.webp`;
+      const src = (item.images && item.images[angle]) ? item.images[angle] : `./images/${safeSku}-${angle}.webp`;
       container.innerHTML = "";
       const img = document.createElement("img");
       img.src = src;
@@ -1860,6 +1860,27 @@
       }
       out.push(cur.trim());
       return out;
+    }
+
+    async function syncLocalCatalogJson() {
+      if (CONFIG.googleSheetCsvUrl) return;
+      try {
+        const res = await fetch("./catalog.json", { cache: "no-store" });
+        if (!res || !res.ok) return;
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+        if (items.length) {
+          INVENTORY = items.map(item => ({
+            ...item,
+            price: (item.price === null || item.price === undefined) ? 0 : Number(item.price),
+            stock: item.stock || { S: 0, M: 0, L: 0, XL: 0, "2XL": 0 }
+          }));
+          renderFilters();
+          renderGrid();
+        }
+      } catch (_err) {
+        // Silently keep embedded Drop 01 INVENTORY fallback
+      }
     }
 
     async function syncGoogleSheet() {
@@ -2611,6 +2632,7 @@
     saveClaimList();
     renderFilters();
     renderGrid();
+    syncLocalCatalogJson();
     syncGoogleSheet();
 
     if (new URLSearchParams(location.search).get("owner") === "1") {

@@ -1,0 +1,98 @@
+[
+  {
+    "sku": "OMR-01-SET",
+    "name": "OMERTA 3039 HEAVY FLEECE SET",
+    "category": "sets",
+    "preset": "SET_400",
+    "colorway": "Obsidian Black",
+    "price": 160,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 1,
+      "2XL": 0
+    },
+    "placement": "OMERTA 3039 front chest hit / MMMXXXIX back & outer-leg hit / Zero sleeve hits"
+  },
+  {
+    "sku": "OMR-02-HD",
+    "name": "SILENCE 400GSM BOXY HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Forest Green",
+    "price": 95,
+    "stock": {
+      "S": 0,
+      "M": 2,
+      "L": 2,
+      "XL": 1,
+      "2XL": 1
+    },
+    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  },
+  {
+    "sku": "OMR-03-HD",
+    "name": "904 ARCHIVE FLEECE HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Suede Brown",
+    "price": 95,
+    "stock": {
+      "S": 1,
+      "M": 1,
+      "L": 0,
+      "XL": 1,
+      "2XL": 0
+    },
+    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  },
+  {
+    "sku": "OMR-04-TEE",
+    "name": "UNIFORM 270GSM MINERAL TEE",
+    "category": "shirts",
+    "preset": "TEE_270",
+    "colorway": "Obsidian Black",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 4,
+      "L": 3,
+      "XL": 2,
+      "2XL": 0
+    },
+    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  },
+  {
+    "sku": "OMR-05-TEE",
+    "name": "COASTAL PEACHED BOXY TEE",
+    "category": "shirts",
+    "preset": "TEE_240",
+    "colorway": "Coastal Sage",
+    "price": 40,
+    "stock": {
+      "S": 1,
+      "M": 3,
+      "L": 2,
+      "XL": 0,
+      "2XL": 1
+    },
+    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  },
+  {
+    "sku": "OMR-06-TEE",
+    "name": "DUSTY ROSE ARCHIVE TEE",
+    "category": "shirts",
+    "preset": "TEE_240",
+    "colorway": "Dusty Rose",
+    "price": 40,
+    "stock": {
+      "S": 0,
+      "M": 2,
+      "L": 2,
+      "XL": 1,
+      "2XL": 0
+    },
+    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  }
+]
