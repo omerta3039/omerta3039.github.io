@@ -75,7 +75,7 @@ foreach ($f in $files) {
         $argsList = @($f.FullName, "-strip", "-resize", "${MaxWidth}x>")
         if ($Crop4x5) {
             $targetH = [int][math]::Round($MaxWidth * 1.25)
-            $argsList = @($f.FullName, "-strip", "-resize", "${MaxWidth}x${targetH}^", "-gravity", "center", "-extent", "${MaxWidth}x${targetH}")
+            $argsList = @($f.FullName, "-strip", "-background", "none", "-resize", "${MaxWidth}x${targetH}^", "-gravity", "center", "-extent", "${MaxWidth}x${targetH}")
         }
         $argsList += @("-quality", "$Quality", $outPath)
         & magick @argsList
@@ -88,7 +88,7 @@ import sys
 from PIL import Image, ImageOps
 
 src, dst, max_w, qual, crop_4x5 = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5] == '1'
-im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+im = ImageOps.exif_transpose(Image.open(src)).convert('RGBA')
 w, h = im.size
 if crop_4x5:
     tw = min(w, max_w)
