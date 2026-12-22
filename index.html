@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OMERTA 3039">
+  <title>OMERTA 3039 — Drop 01 Catalog</title>
+  <meta name="description" content="OMERTA 3039 — Silence is the uniform. View-only streetwear lookbook &amp; live inventory catalog. 904 · Local pickup &amp; shipping available.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+  <meta property="og:title" content="OMERTA 3039 — Drop 01 Catalog">
+  <meta property="og:description" content="Silence is the uniform. View-only streetwear lookbook &amp; live inventory catalog. 904 · Local pickup &amp; shipping available.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OMERTA 3039 — Drop 01 Catalog">
+  <meta name="twitter:description" content="Silence is the uniform. 904 · Local pickup &amp; shipping available.">
+  <meta name="twitter:image" content="./images/og-preview.jpg">
+  <style>
+    @font-face {
+      font-family: 'UNUTTERABLE';
+      src: local('UNUTTERABLE'), local('Unutterable');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-canvas: #0B0B0D;
+      --bg-surface: #161618;
+      --bg-surface-2: #1E1E22;
+      --text-primary: #F4F4F2;
+      --text-bone: #EDE6D6;
+      --text-muted: rgba(244, 244, 242, 0.58);
+      --accent-lime: #BFFF00;
+      --accent-plum: #6E4C6E;
+      --border-hairline: rgba(244, 244, 242, 0.12);
+      --border-strong: rgba(244, 244, 242, 0.24);
+      --font-display: 'UNUTTERABLE', 'Impact', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(11, 11, 13, 0.94);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .sync-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-bone);
+      white-space: nowrap;
+    }
+
+    .sync-pill.live {
+      border-color: rgba(191, 255, 0, 0.45);
+      color: var(--accent-lime);
+    }
+
+    .claim-trigger {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 10px 14px;
+      background: var(--accent-lime);
+      color: #0B0B0D;
+      font-weight: 700;
+      border: 1px solid var(--accent-lime);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .claim-trigger:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Sticky Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: var(--header-h, 69px);
+      z-index: 35;
+      background: rgba(11, 11, 13, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .filter-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-group, .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-tab {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 10px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab.active {
+      background: var(--text-primary);
+      color: #0B0B0D;
+      border-color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .filter-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      background: rgba(191, 255, 0, 0.08);
+    }
+
+    .swatch-dot {
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      border-radius: 50%;
+      background-clip: content-box;
+      border: 1px solid rgba(244, 244, 242, 0.25);
+      position: relative;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-dot.active {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 2px;
+      transform: scale(1.06);
+    }
+
+    /* Bundle Anchor Strip */
+    .bundle-anchor {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 16px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+    }
+
+    .bundle-anchor strong {
+      color: var(--accent-lime);
+    }
+
+    /* Main Grid */
+    .catalog-main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #101013;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      outline: 1px solid rgba(255, 255, 255, 0.08);
+      outline-offset: -1px;
+    }
+
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #1c1c21 0%, #0d0d10 100%);
+    }
+
+    .svg-fallback svg {
+      width: 58%;
+      max-width: 165px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .svg-fallback-file {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      word-break: break-all;
+    }
+
+    /* Live Tactical HUD Overlay */
+    .hud-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      max-width: 240px;
+      background: rgba(11, 11, 13, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(237, 230, 214, 0.22);
+      padding: 8px 10px;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.15s ease;
+    }
+
+    body.hud-off .hud-overlay {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: var(--text-bone);
+      border-style: solid;
+    }
+    .hud-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .hud-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .hud-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .hud-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .hud-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .hud-price {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-lime);
+      letter-spacing: 0.04em;
+    }
+
+    .hud-bundle {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.56rem;
+      color: var(--text-bone);
+      background: rgba(110, 76, 110, 0.5);
+      padding: 1px 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .hud-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 5px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.62rem;
+    }
+
+    .hud-size {
+      color: var(--text-primary);
+    }
+
+    .hud-size.out {
+      color: rgba(244, 244, 242, 0.58);
+      text-decoration: line-through;
+    }
+
+    .hud-meta {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+      color: var(--text-bone);
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Scarcity Badge */
+    .scarcity-badge {
+      position: absolute;
+      bottom: 58px;
+      left: 10px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      text-transform: uppercase;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .scarcity-badge.low {
+      background: var(--accent-lime);
+      color: #0B0B0D;
+    }
+
+    .scarcity-badge.soldout {
+      background: rgba(110, 76, 110, 0.92);
+      color: var(--text-primary);
+    }
+
+    /* Angle Switcher on Card */
+    .angle-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      gap: 4px;
+      z-index: 5;
+    }
+
+    .angle-btn {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      min-height: 44px;
+      padding: 8px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 11, 13, 0.86);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .angle-btn.active {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .card-price {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--accent-lime);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card-spec {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-chip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 244, 242, 0.35);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 16px;
+      border: 1px dashed var(--border-hairline);
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 28px 16px calc(40px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 8px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent-lime);
+      color: #0B0B0D;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 9px 14px;
+      border: 1px solid #0B0B0D;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-mark {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 0.24em;
+      color: var(--text-bone);
+      user-select: none;
+      cursor: default;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-meta a {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 820px) {
+      .modal-panel {
+        grid-template-columns: 1fr 1.1fr;
+      }
+    }
+
+    .modal-media {
+      position: relative;
+      background: #0D0D10;
+      aspect-ratio: 4 / 5;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 820px) {
+      .modal-media {
+        border-bottom: none;
+        border-right: 1px solid var(--border-hairline);
+      }
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .modal-sku {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-lime);
+      letter-spacing: 0.1em;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .icon-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-box {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-bone);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .size-pill.selected {
+      background: var(--accent-lime);
+      color: #0B0B0D;
+      border-color: var(--accent-lime);
+      font-weight: 700;
+    }
+
+    .size-pill.soldout {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      border-style: dashed;
+      border-color: rgba(110, 76, 110, 0.7);
+    }
+
+    .size-pill.soldout.selected {
+      background: var(--accent-plum);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .split-set-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .split-set-row select {
+      width: 100%;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-lime);
+      color: #0B0B0D;
+      border: 1px solid var(--accent-lime);
+    }
+
+    .primary-cta.restock {
+      background: var(--accent-plum);
+      border-color: var(--accent-plum);
+      color: var(--text-primary);
+    }
+
+    .measure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+    }
+
+    .measure-table th, .measure-table td {
+      border: 1px solid var(--border-hairline);
+      padding: 5px 6px;
+      text-align: center;
+    }
+
+    .measure-table th {
+      background: var(--bg-canvas);
+      color: var(--text-bone);
+    }
+
+    .fit-finder {
+      border: 1px solid var(--border-hairline);
+      padding: 10px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fit-finder-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fit-finder-inputs select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    /* Slide-over Claim Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 90;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px));
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .claim-item {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .savings-banner {
+      background: rgba(191, 255, 0, 0.12);
+      border: 1px solid var(--accent-lime);
+      color: var(--accent-lime);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .action-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .action-link.lime {
+      background: var(--accent-lime);
+      color: #0B0B0D;
+      border-color: var(--accent-lime);
+    }
+
+    /* Owner Ops Modal */
+    .ops-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-lime);
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .ops-card {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: 10px;
+    }
+
+    .status-ok { color: var(--accent-lime); }
+    .status-miss { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-wordmark" id="headerBrand">OMERTA 3039</div>
+        <div class="brand-sub" id="headerTagline">SILENCE IS THE UNIFORM · 904</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="installAppBtn" type="button" style="display:none;border-color:var(--accent-lime);color:var(--accent-lime);">INSTALL APP</button>
+        <span class="sync-pill" id="syncStatusPill">● ARCHIVE READY</span>
+        <button class="claim-trigger" id="openClaimDrawerBtn" type="button">
+          CLAIM LIST (<span id="claimCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-bar" aria-label="Catalog Filters">
+    <div class="filter-inner">
+      <div class="filter-row">
+        <div class="tab-group" id="categoryTabs"></div>
+        <div class="pill-group">
+          <button class="filter-pill" id="inStockToggle" type="button">IN STOCK ONLY</button>
+          <button class="filter-pill active" id="globalHudToggle" type="button">HUD: ON</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="pill-group" id="sizeFilters"></div>
+        <div class="pill-group" id="colorFilters"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bundle-anchor">
+    <strong>1 TEE $40</strong> · <strong>TWIN PACK $70</strong> · <strong>3-PACK $99</strong> · MIX GRAPHICS &amp; SIZES
+  </div>
+
+  <main class="catalog-main">
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-mark" id="footerMark" title="MMMXXXIX">MMMXXXIX</div>
+    <div class="footer-meta">
+      904 · LOCAL PICKUP &amp; SHIPPING AVAILABLE ·
+      <a href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a> ·
+      <a href="sms:+19047011914">(904) 701-1914</a>
+    </div>
+  </footer>
+
+  <!-- Garment Inspection Modal -->
+  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="modal-sku" id="modalSku"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div id="modalPrice" style="font-family:var(--font-mono);color:var(--accent-lime);font-weight:700;margin-top:4px;"></div>
+          </div>
+          <button class="icon-btn" id="closeModalBtn" type="button">CLOSE [X]</button>
+        </div>
+
+        <div class="modal-toolbar">
+          <button class="icon-btn" id="modalHudToggle" type="button">HUD: ON</button>
+          <button class="icon-btn" id="copySkuLinkBtn" type="button">COPY #SKU LINK</button>
+        </div>
+
+        <div class="spec-box" id="modalSpecs"></div>
+
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-bottom:6px;">
+            SELECT SIZE (STRUCK-THROUGH = REQUEST RESTOCK):
+          </div>
+          <div id="modalSizeArea"></div>
+        </div>
+
+        <button class="primary-cta" id="modalPrimaryCta" type="button">ADD TO CLAIM LIST</button>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-bone);">FLAT MEASUREMENTS</span>
+            <button class="icon-btn" id="unitToggleBtn" type="button">UNIT: IN</button>
+          </div>
+          <table class="measure-table" id="measureTable"></table>
+          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-top:4px;">
+            True to size for boxy drape; size down one for standard fit.
+          </div>
+        </div>
+
+        <div class="fit-finder">
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-lime);">2-INPUT FIT FINDER</div>
+          <div class="fit-finder-inputs">
+            <select id="fitBuildSelect" aria-label="Build and Height">
+              <option value="S">5'4"–5'8" / Slim-Avg</option>
+              <option value="M" selected>5'8"–5'11" / Average</option>
+              <option value="L">5'11"–6'2" / Athletic</option>
+              <option value="XL">6'1"–6'4" / Broad</option>
+              <option value="2XL">6'2"+ / Heavy</option>
+            </select>
+            <select id="fitDrapeSelect" aria-label="Preferred Drape">
+              <option value="-1">Fitted</option>
+              <option value="0" selected>Standard</option>
+              <option value="1">Oversized Boxy</option>
+            </select>
+          </div>
+          <div id="fitResult" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-bone);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Claim List Drawer -->
+  <div class="drawer-backdrop" id="claimDrawer" role="dialog" aria-modal="true" aria-label="Claim List">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-family:var(--font-display);letter-spacing:0.1em;">CLAIM LIST</h2>
+        <button class="icon-btn" id="closeDrawerBtn" type="button">CLOSE [X]</button>
+      </div>
+      <div id="claimItemsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div id="claimSavingsBox"></div>
+      <div id="claimTotalBox" style="font-family:var(--font-mono);font-size:0.85rem;font-weight:700;color:var(--accent-lime);"></div>
+      <div class="drawer-actions">
+        <button class="primary-cta" id="copyInquiryBtn" type="button">COPY FORMATTED INQUIRY</button>
+        <a class="action-link" id="dmInstagramLink" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM ON INSTAGRAM (@Omerta3039)</a>
+        <a class="action-link lime" id="smsClaimLink" href="sms:+19047011914">TEXT TO CLAIM (904) 701-1914</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Ops Console -->
+  <div class="modal-backdrop" id="opsModal" role="dialog" aria-modal="true" aria-label="Owner Ops Console">
+    <div class="ops-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-family:var(--font-display);letter-spacing:0.1em;color:var(--accent-lime);">OWNER OPS CONSOLE // MMMXXXIX</h2>
+        <button class="icon-btn" id="closeOpsBtn" type="button">CLOSE [X]</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="icon-btn" id="exportCsvBtn" type="button">DOWNLOAD inventory-template.csv</button>
+        <button class="icon-btn" id="downloadCatalogQrBtn" type="button">DOWNLOAD CATALOG QR PNG</button>
+      </div>
+      <div>
+        <div style="color:var(--text-bone);margin-bottom:6px;">ASSET HEALTH AUDITOR (./images/[sku]-(front|back|detail).webp)</div>
+        <div class="ops-grid" id="opsAssetGrid"></div>
+      </div>
+      <div>
+        <div style="color:var(--text-bone);margin-bottom:6px;">ZERO-COOKIE DEMAND &amp; RESTOCK TELEMETRY (LOCALSTORAGE)</div>
+        <div id="opsTelemetryBox" class="ops-card"></div>
+      </div>
+      <div>
+        <div style="color:var(--text-bone);margin-bottom:6px;">PER-SKU QR GENERATOR</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="opsQrSkuSelect" style="background:var(--bg-canvas);border:1px solid var(--border-hairline);padding:6px;"></select>
+          <button class="icon-btn" id="downloadSkuQrBtn" type="button">DOWNLOAD #SKU QR PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. LIVE CONFIGURATION (Edit in <60 seconds)
+    // =========================================================================
+    const CONFIG = {
+      brandName: "OMERTA 3039",
+      footerMark: "MMMXXXIX",
+      tagline: "SILENCE IS THE UNIFORM",
+      instagramHandle: "Omerta3039",
+      smsPhone: "+19047011914",
+      smsDisplay: "(904) 701-1914",
+      siteUrl: "", // Fill after Netlify Drop / Cloudflare Pages deploy
+      googleSheetCsvUrl: "", // Paste published Google Sheets CSV URL for live mobile stock sync
+      showPrices: true,
+      hudDefaultOn: true,
+      teeBundles: { single: 40, twinPack: 70, threePack: 99 }
+    };
+
+    // =========================================================================
+    // 2. EXACT 10-COLORWAY SWATCH MAP
+    // =========================================================================
+    const COLORWAY_SWATCHES = {
+      "Obsidian Black": "#111111",
+      "Heather Grey": "#9E9E9E",
+      "Coastal Sage": "#9CAF9E",
+      "Forest Green": "#233D2C",
+      "Olive": "#4B533E",
+      "Suede Brown": "#73401C",
+      "Steel Blue": "#6B8299",
+      "Dusty Rose": "#9C5760",
+      "Soft Pink": "#E8C5CC",
+      "Vintage Washed Blue": "#5A6E82"
+    };
+
+    // =========================================================================
+    // 3. VERIFIED 6 GARMENT BLANK SPEC PRESETS
+    // =========================================================================
+    const BLANK_PRESETS = {
+      TEE_240: {
+        label: "100% Cotton • 240 GSM • Soft Peached Finish • Relaxed Boxy Drop-Shoulder Fit",
+        sizesNote: "Sizes: XS–4XLT; runs large",
+        measurementsIn: {
+          S: { chest: 21.0, length: 27.5 },
+          M: { chest: 22.5, length: 28.5 },
+          L: { chest: 24.0, length: 29.5 },
+          XL: { chest: 25.5, length: 30.5 },
+          "2XL": { chest: 27.0, length: 31.5 }
+        }
+      },
+      TEE_270: {
+        label: "100% Cotton • 270 GSM • Mineral Wash • Oversized Boxy Fit",
+        sizesNote: "Sizes: XS–5XL; runs large",
+        measurementsIn: {
+          S: { chest: 21.5, length: 28.0 },
+          M: { chest: 23.0, length: 29.0 },
+          L: { chest: 24.5, length: 30.0 },
+          XL: { chest: 26.0, length: 31.0 },
+          "2XL": { chest: 27.5, length: 32.0 }
+        }
+      },
+      HOODIE_400: {
+        label: "60/40 Cotton-Poly Fleece • 400 GSM • Boxy Drop-Shoulder Fit",
+        sizesNote: "Sizes: XS–4XLT/5XB; runs large",
+        measurementsIn: {
+          S: { chest: 23.0, length: 26.5 },
+          M: { chest: 24.5, length: 27.5 },
+          L: { chest: 26.0, length: 28.5 },
+          XL: { chest: 27.5, length: 29.5 },
+          "2XL": { chest: 29.0, length: 30.5 }
+        }
+      },
+      SET_400: {
+        label: "60/40 Cotton-Poly Fleece • 400 GSM • Boxy Hoodie + Open-Hem Sweatpants (30\" Inseam)",
+        sizesNote: "Sizes: XS–3XL",
+        measurementsIn: {
+          S: { chest: 23.0, length: 26.5, inseam: 30.0 },
+          M: { chest: 24.5, length: 27.5, inseam: 30.0 },
+          L: { chest: 26.0, length: 28.5, inseam: 30.0 },
+          XL: { chest: 27.5, length: 29.5, inseam: 30.0 },
+          "2XL": { chest: 29.0, length: 30.5, inseam: 30.0 }
+        }
+      },
+      DENIM_14OZ: {
+        label: "14 oz 100% Cotton Baggy Cargo Denim",
+        sizesNote: "Sizes: 28x30–42x32",
+        primaryColLabel: "WAIST",
+        measurementsIn: {
+          S: { chest: 15.0, length: 41.0, inseam: 30.0 },
+          M: { chest: 16.0, length: 41.5, inseam: 30.5 },
+          L: { chest: 17.0, length: 42.0, inseam: 31.0 },
+          XL: { chest: 18.0, length: 42.5, inseam: 31.5 },
+          "2XL": { chest: 19.0, length: 43.0, inseam: 32.0 }
+        }
+      },
+      CARGO_UTILITY: {
+        label: "Loose-Fit Utility Cargos • Elastic Back Waist • Cuff Drawstrings",
+        sizesNote: "Sizes: S–2XL",
+        primaryColLabel: "WAIST",
+        measurementsIn: {
+          S: { chest: 15.0, length: 40.5, inseam: 30.0 },
+          M: { chest: 16.0, length: 41.0, inseam: 30.5 },
+          L: { chest: 17.0, length: 41.5, inseam: 31.0 },
+          XL: { chest: 18.0, length: 42.0, inseam: 31.5 },
+          "2XL": { chest: 19.0, length: 42.5, inseam: 32.0 }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 4. DROP 01 INVENTORY (Embedded Fallback + Google Sheets Override Target)
+    // =========================================================================
+    let INVENTORY = [
+      {
+        sku: "OMR-01-SET",
+        name: "OMERTA 3039 HEAVY FLEECE SET",
+        category: "sets",
+        preset: "SET_400",
+        colorway: "Obsidian Black",
+        price: 160,
+        stock: { S: 1, M: 2, L: 3, XL: 1, "2XL": 0 },
+        placement: "OMERTA 3039 front chest hit / MMMXXXIX back & outer-leg hit / Zero sleeve hits"
+      },
+      {
+        sku: "OMR-02-HD",
+        name: "SILENCE 400GSM BOXY HOODIE",
+        category: "hoodies",
+        preset: "HOODIE_400",
+        colorway: "Forest Green",
+        price: 95,
+        stock: { S: 0, M: 2, L: 2, XL: 1, "2XL": 1 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+      },
+      {
+        sku: "OMR-03-HD",
+        name: "904 ARCHIVE FLEECE HOODIE",
+        category: "hoodies",
+        preset: "HOODIE_400",
+        colorway: "Suede Brown",
+        price: 95,
+        stock: { S: 1, M: 1, L: 0, XL: 1, "2XL": 0 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+      },
+      {
+        sku: "OMR-04-TEE",
+        name: "UNIFORM 270GSM MINERAL TEE",
+        category: "shirts",
+        preset: "TEE_270",
+        colorway: "Obsidian Black",
+        price: 40,
+        stock: { S: 2, M: 4, L: 3, XL: 2, "2XL": 0 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+      },
+      {
+        sku: "OMR-05-TEE",
+        name: "COASTAL PEACHED BOXY TEE",
+        category: "shirts",
+        preset: "TEE_240",
+        colorway: "Coastal Sage",
+        price: 40,
+        stock: { S: 1, M: 3, L: 2, XL: 0, "2XL": 1 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+      },
+      {
+        sku: "OMR-06-TEE",
+        name: "DUSTY ROSE ARCHIVE TEE",
+        category: "shirts",
+        preset: "TEE_240",
+        colorway: "Dusty Rose",
+        price: 40,
+        stock: { S: 0, M: 2, L: 2, XL: 1, "2XL": 0 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE & TELEMETRY
+    // =========================================================================
+    const state = {
+      category: "all",
+      size: "ALL",
+      colorway: "ALL",
+      inStockOnly: false,
+      hudOn: CONFIG.hudDefaultOn,
+      unit: "IN",
+      activeSku: null,
+      selectedSize: null,
+      splitTopSize: "L",
+      splitBottomSize: "M",
+      claimList: JSON.parse(localStorage.getItem("omerta_claim_list") || "[]"),
+      telemetry: JSON.parse(localStorage.getItem("omerta_telemetry") || '{"views":{},"claims":{},"restocks":{}}')
+    };
+
+    const SIZES = ["S", "M", "L", "XL", "2XL"];
+
+    function saveTelemetry() {
+      localStorage.setItem("omerta_telemetry", JSON.stringify(state.telemetry));
+    }
+
+    function saveClaimList() {
+      localStorage.setItem("omerta_claim_list", JSON.stringify(state.claimList));
+      document.getElementById("claimCount").textContent = state.claimList.length;
+    }
+
+    function totalStock(item) {
+      return Object.values(item.stock).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+
+    function formatPrice(val) {
+      return `$${Number(val).toFixed(2)} USD`;
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getPreset(item) {
+      return BLANK_PRESETS[item?.preset] || BLANK_PRESETS.TEE_240;
+    }
+
+    function buildSmsHref(phone, bodyText, uaString) {
+      const ua = String(uaString ?? (typeof navigator !== "undefined" ? navigator.userAgent : ""));
+      const isIos = /iPad|iPhone|iPod/i.test(ua);
+      const sep = isIos ? "?&body=" : "?body=";
+      return `sms:${phone}${sep}${encodeURIComponent(bodyText)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2200);
+    }
+
+    function syncBodyScrollLock() {
+      const anyOpen = ["itemModal", "claimDrawer", "opsModal"].some(
+        id => document.getElementById(id)?.classList.contains("open")
+      );
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+    }
+
+    const ANGLES = ["front", "back", "detail"];
+    function bindAngleSwipe(surfaceEl, getAngle, setAngle) {
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      surfaceEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      surfaceEl.addEventListener("touchend", (e) => {
+        if (!tracking || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          const cur = getAngle();
+          const idx = Math.max(0, ANGLES.indexOf(cur));
+          const next = ANGLES[(idx + (dx < 0 ? 1 : ANGLES.length - 1)) % ANGLES.length];
+          setAngle(next);
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // 6. STUDIO SVG GARMENT SILHOUETTE FALLBACK
+    // =========================================================================
+    function buildFallbackSvg(item, angle) {
+      const hex = COLORWAY_SWATCHES[item.colorway] || "#222226";
+      const safeSku = String(item.sku || "item").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      const file = `./images/${safeSku}-${angle}.webp`;
+      const isHoodie = item.category === "hoodies" || item.category === "sets";
+      const path = isHoodie
+        ? "M70 30 L90 20 L110 20 L130 30 L165 55 L150 95 L138 88 L138 175 L62 175 L62 88 L50 95 L35 55 Z"
+        : "M72 30 L128 30 L165 55 L148 90 L134 82 L134 175 L66 175 L66 82 L52 90 L35 55 Z";
+
+      return `
+        <div class="svg-fallback">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <path d="${path}" fill="${escapeHtml(hex)}" stroke="rgba(244,244,242,0.3)" stroke-width="2.5" />
+            <text x="100" y="106" text-anchor="middle" fill="rgba(237,230,214,0.55)" font-family="monospace" font-size="11" letter-spacing="2">
+              ${angle === "back" ? "MMMXXXIX" : angle === "detail" ? "1-BIT DTF" : "OMERTA 3039"}
+            </text>
+          </svg>
+          <div class="svg-fallback-file">${escapeHtml(file)}</div>
+        </div>
+      `;
+    }
+
+    function renderMediaElement(container, item, angle, isHero) {
+      const safeSku = String(item.sku || "item").toLowerCase().replace(/[^a-z0-9-]/g, "");
+      const src = `./images/${safeSku}-${angle}.webp`;
+      container.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `${item.name} ${angle} view`;
+      if (isHero) {
+        img.setAttribute("fetchpriority", "high");
+      } else {
+        img.loading = "lazy";
+      }
+      img.onerror = () => {
+        container.innerHTML = buildFallbackSvg(item, angle);
+      };
+      container.appendChild(img);
+    }
+
+    // =========================================================================
+    // 7. HUD OVERLAY BUILDER
+    // =========================================================================
+    function buildHudHtml(item) {
+      const sizeHtml = SIZES.map(sz => {
+        const qty = item.stock[sz] || 0;
+        return `<span class="hud-size ${qty === 0 ? "out" : ""}">${sz}</span>`;
+      }).join("");
+      const bundleBadge = item.category === "shirts" ? `<span class="hud-bundle">2/$70 · 3/$99</span>` : "";
+      return `
+        <div class="hud-overlay">
+          <span class="hud-corner hud-tl"></span>
+          <span class="hud-corner hud-tr"></span>
+          <span class="hud-corner hud-bl"></span>
+          <span class="hud-corner hud-br"></span>
+          <div class="hud-price-row">
+            <span class="hud-price">${CONFIG.showPrices ? formatPrice(item.price) : "VIEW ONLY"}</span>
+            ${bundleBadge}
+          </div>
+          <div class="hud-sizes">${sizeHtml}</div>
+          <div class="hud-meta">ITEM NO. ${escapeHtml(item.sku)} // ${escapeHtml(CONFIG.tagline)}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. FILTER & GRID RENDERING
+    // =========================================================================
+    function renderFilters() {
+      const counts = {
+        all: INVENTORY.length,
+        shirts: INVENTORY.filter(i => i.category === "shirts").length,
+        hoodies: INVENTORY.filter(i => i.category === "hoodies").length,
+        sets: INVENTORY.filter(i => i.category === "sets").length
+      };
+
+      const cats = [
+        { id: "all", label: `ALL (${counts.all})` },
+        { id: "shirts", label: `SHIRTS (${counts.shirts})` },
+        { id: "hoodies", label: `HOODIES (${counts.hoodies})` },
+        { id: "sets", label: `SETS (${counts.sets})` }
+      ];
+
+      document.getElementById("categoryTabs").innerHTML = cats.map(c =>
+        `<button class="cat-tab ${state.category === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.label}</button>`
+      ).join("");
+
+      document.getElementById("sizeFilters").innerHTML = ["ALL", ...SIZES].map(sz =>
+        `<button class="filter-pill ${state.size === sz ? "active" : ""}" data-size="${sz}" type="button">${sz}</button>`
+      ).join("");
+
+      const activeColors = [...new Set(INVENTORY.map(i => i.colorway))];
+      document.getElementById("colorFilters").innerHTML =
+        `<button class="filter-pill ${state.colorway === "ALL" ? "active" : ""}" data-color="ALL" type="button">ALL COLORS</button>` +
+        activeColors.map(c =>
+          `<button class="swatch-dot ${state.colorway === c ? "active" : ""}" data-color="${escapeHtml(c)}" title="${escapeHtml(c)}" aria-label="${escapeHtml(c)}" style="background:${escapeHtml(COLORWAY_SWATCHES[c] || "#333")}" type="button"></button>`
+        ).join("");
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("catalogGrid");
+      const filtered = INVENTORY.filter(item => {
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.colorway !== "ALL" && item.colorway !== state.colorway) return false;
+        if (state.size !== "ALL" && (item.stock[state.size] || 0) <= 0) return false;
+        if (state.inStockOnly && totalStock(item) <= 0) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">NO GARMENTS MATCH CURRENT FILTERS.</div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const tot = totalStock(item);
+        const scarcity = tot === 0
+          ? `<div class="scarcity-badge soldout">ARCHIVED / SOLD OUT</div>`
+          : tot <= 3
+            ? `<div class="scarcity-badge low">LOW STOCK · ${tot} LEFT</div>`
+            : "";
+
+        card.innerHTML = `
+          <div class="card-media" data-sku="${escapeHtml(item.sku)}">
+            <div class="media-slot" style="width:100%;height:100%;"></div>
+            ${buildHudHtml(item)}
+            ${scarcity}
+            <div class="angle-bar">
+              <button class="angle-btn active" data-angle="front" type="button">FRONT</button>
+              <button class="angle-btn" data-angle="back" type="button">BACK</button>
+              <button class="angle-btn" data-angle="detail" type="button">DETAIL</button>
+            </div>
+          </div>
+          <div class="card-body" data-sku="${escapeHtml(item.sku)}">
+            <div class="card-top">
+              <h3 class="card-title">${escapeHtml(item.name)}</h3>
+              <span class="card-price">${CONFIG.showPrices ? `$${Number(item.price)}` : ""}</span>
+            </div>
+            <div class="card-spec">
+              <span class="color-chip" style="background:${escapeHtml(COLORWAY_SWATCHES[item.colorway] || "#333")}"></span>
+              <span>${escapeHtml(item.colorway)} · ${escapeHtml(item.sku)}</span>
+            </div>
+          </div>
+        `;
+
+        const mediaSlot = card.querySelector(".media-slot");
+        renderMediaElement(mediaSlot, item, "front", idx < 2);
+
+        const angleBtns = card.querySelectorAll(".angle-btn");
+        const setCardAngle = (ang) => {
+          angleBtns.forEach(b => b.classList.toggle("active", b.dataset.angle === ang));
+          renderMediaElement(mediaSlot, item, ang, idx < 2);
+        };
+        angleBtns.forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setCardAngle(btn.dataset.angle);
+          });
+        });
+
+        const cardMedia = card.querySelector(".card-media");
+        bindAngleSwipe(
+          cardMedia,
+          () => card.querySelector(".angle-btn.active")?.dataset.angle || "front",
+          setCardAngle
+        );
+
+        card.querySelector(".card-media").addEventListener("mouseenter", () => {
+          if (window.matchMedia("(hover: hover)").matches) {
+            renderMediaElement(mediaSlot, item, "back", idx < 2);
+          }
+        });
+        card.querySelector(".card-media").addEventListener("mouseleave", () => {
+          if (window.matchMedia("(hover: hover)").matches) {
+            const active = card.querySelector(".angle-btn.active")?.dataset.angle || "front";
+            renderMediaElement(mediaSlot, item, active, idx < 2);
+          }
+        });
+
+        card.querySelectorAll("[data-sku]").forEach(el => {
+          el.addEventListener("click", () => openModal(item.sku));
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 9. GARMENT INSPECTION MODAL
+    // =========================================================================
+    function openModal(sku) {
+      const item = INVENTORY.find(i => i.sku === sku);
+      if (!item) return;
+
+      state.activeSku = sku;
+      state.telemetry.views[sku] = (state.telemetry.views[sku] || 0) + 1;
+      saveTelemetry();
+
+      const firstInStock = SIZES.find(s => (item.stock[s] || 0) > 0) || "L";
+      state.selectedSize = firstInStock;
+
+      document.getElementById("modalSku").textContent = `ITEM NO. ${item.sku}`;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalPrice").textContent = CONFIG.showPrices ? formatPrice(item.price) : "";
+
+      const preset = getPreset(item);
+      document.getElementById("modalSpecs").innerHTML = `
+        <div><strong>BLANK:</strong> ${escapeHtml(preset.label)}</div>
+        <div><strong>PRINT:</strong> Breathable 1-bit DTF halftone texture · Cold wash inside-out, hang dry</div>
+        <div><strong>DROP 01 AUDIT:</strong> ${escapeHtml(item.placement)}</div>
+      `;
+
+      const mediaEl = document.getElementById("modalMedia");
+      mediaEl.innerHTML = `<div id="modalMediaSlot" style="width:100%;height:100%;"></div>${buildHudHtml(item)}
+        <div class="angle-bar">
+          <button class="angle-btn active" data-mangle="front" type="button">FRONT</button>
+          <button class="angle-btn" data-mangle="back" type="button">BACK</button>
+          <button class="angle-btn" data-mangle="detail" type="button">DETAIL</button>
+        </div>`;
+      const slot = document.getElementById("modalMediaSlot");
+      renderMediaElement(slot, item, "front", true);
+      const setModalAngle = (ang) => {
+        mediaEl.querySelectorAll("[data-mangle]").forEach(b => b.classList.toggle("active", b.dataset.mangle === ang));
+        renderMediaElement(slot, item, ang, true);
+      };
+      mediaEl.querySelectorAll("[data-mangle]").forEach(btn => {
+        btn.addEventListener("click", () => setModalAngle(btn.dataset.mangle));
+      });
+      bindAngleSwipe(
+        mediaEl,
+        () => mediaEl.querySelector(".angle-btn.active")?.dataset.mangle || "front",
+        setModalAngle
+      );
+
+      renderModalSizes(item);
+      renderMeasurements(item);
+      updateFitFinder();
+      document.getElementById("itemModal").classList.add("open");
+      syncBodyScrollLock();
+      if (location.hash !== `#${sku}`) {
+        history.replaceState(null, "", `#${sku}`);
+      }
+    }
+
+    function renderModalSizes(item) {
+      const area = document.getElementById("modalSizeArea");
+      const cta = document.getElementById("modalPrimaryCta");
+
+      if (item.category === "sets") {
+        area.innerHTML = `
+          <div class="split-set-row">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-bottom:4px;">TOP SIZE</div>
+              <select id="splitTopSelect">
+                ${SIZES.map(s => `<option value="${s}" ${s === state.splitTopSize ? "selected" : ""}>${s} (${item.stock[s] || 0} left)</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-bottom:4px;">BOTTOM SIZE</div>
+              <select id="splitBottomSelect">
+                ${SIZES.map(s => `<option value="${s}" ${s === state.splitBottomSize ? "selected" : ""}>${s} (${item.stock[s] || 0} left)</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        `;
+        document.getElementById("splitTopSelect").onchange = (e) => { state.splitTopSize = e.target.value; updateSetCta(item); };
+        document.getElementById("splitBottomSelect").onchange = (e) => { state.splitBottomSize = e.target.value; updateSetCta(item); };
+        updateSetCta(item);
+        return;
+      }
+
+      area.innerHTML = `<div class="size-grid">
+        ${SIZES.map(s => {
+          const qty = item.stock[s] || 0;
+          return `<button class="size-pill ${qty === 0 ? "soldout" : ""} ${state.selectedSize === s ? "selected" : ""}" data-msize="${s}" type="button">${s}</button>`;
+        }).join("")}
+      </div>`;
+
+      area.querySelectorAll("[data-msize]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedSize = btn.dataset.msize;
+          renderModalSizes(item);
+        });
+      });
+
+      const qty = item.stock[state.selectedSize] || 0;
+      if (qty === 0) {
+        cta.textContent = `REQUEST DROP 02 / RESTOCK ALERT (${state.selectedSize})`;
+        cta.classList.add("restock");
+      } else {
+        cta.textContent = `ADD TO CLAIM LIST — ${state.selectedSize}`;
+        cta.classList.remove("restock");
+      }
+    }
+
+    function updateSetCta(item) {
+      const cta = document.getElementById("modalPrimaryCta");
+      const topQty = item.stock[state.splitTopSize] || 0;
+      const botQty = item.stock[state.splitBottomSize] || 0;
+      if (topQty === 0 || botQty === 0) {
+        cta.textContent = `REQUEST RESTOCK ALERT (${state.splitTopSize} Top / ${state.splitBottomSize} Bottom)`;
+        cta.classList.add("restock");
+      } else {
+        cta.textContent = `ADD SET TO CLAIM LIST (${state.splitTopSize} Top / ${state.splitBottomSize} Bottom)`;
+        cta.classList.remove("restock");
+      }
+    }
+
+    function renderMeasurements(item) {
+      const preset = getPreset(item);
+      const factor = state.unit === "CM" ? 2.54 : 1;
+      const colLabel = preset.primaryColLabel || "CHEST";
+      const hasInseam = Boolean(preset.measurementsIn.M.inseam);
+      const rows = SIZES.map(s => {
+        const m = preset.measurementsIn[s];
+        return `<tr>
+          <td>${s}</td>
+          <td>${(m.chest * factor).toFixed(1)}</td>
+          <td>${(m.length * factor).toFixed(1)}</td>
+          ${hasInseam ? `<td>${(m.inseam * factor).toFixed(1)}</td>` : ""}
+        </tr>`;
+      }).join("");
+
+      document.getElementById("measureTable").innerHTML = `
+        <thead><tr><th>SIZE</th><th>${escapeHtml(colLabel)} (${state.unit})</th><th>LENGTH (${state.unit})</th>${hasInseam ? `<th>INSEAM (${state.unit})</th>` : ""}</tr></thead>
+        <tbody>${rows}</tbody>
+      `;
+    }
+
+    function updateFitFinder() {
+      const base = document.getElementById("fitBuildSelect").value;
+      const offset = Number(document.getElementById("fitDrapeSelect").value);
+      const idx = Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(base) + offset));
+      document.getElementById("fitResult").textContent = `RECOMMENDED SIZE: ${SIZES[idx]}`;
+    }
+
+    // =========================================================================
+    // 10. CLAIM LIST & TEE BUNDLE MATH
+    // =========================================================================
+    function computeClaimTotals() {
+      const tees = state.claimList.filter(i => i.category === "shirts");
+      const others = state.claimList.filter(i => i.category !== "shirts");
+      const otherTotal = others.reduce((s, i) => s + i.price, 0);
+
+      const n = tees.length;
+      const packs3 = Math.floor(n / 3);
+      const rem = n % 3;
+      const packs2 = rem === 2 ? 1 : 0;
+      const singles = rem === 1 ? 1 : 0;
+
+      const teeTotal = packs3 * CONFIG.teeBundles.threePack + packs2 * CONFIG.teeBundles.twinPack + singles * CONFIG.teeBundles.single;
+      const regularTeeTotal = n * CONFIG.teeBundles.single;
+      const savings = regularTeeTotal - teeTotal;
+
+      return { total: otherTotal + teeTotal, savings };
+    }
+
+    function buildInquiryText() {
+      const { total, savings } = computeClaimTotals();
+      const lines = state.claimList.map(i => `• ${i.sku} — ${i.name} (${i.colorway}) | Size: ${i.sizeLabel} | $${i.price}`);
+      if (savings > 0) lines.push(`Tee Bundle Savings: -$${savings}`);
+      lines.push(`Estimated Total: $${total} USD`);
+      return `OMERTA 3039 // CLAIM INQUIRY\n${lines.join("\n")}`;
+    }
+
+    function renderClaimDrawer() {
+      const box = document.getElementById("claimItemsContainer");
+      if (!state.claimList.length) {
+        box.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">No garments in Claim List yet.</div>`;
+      } else {
+        box.innerHTML = state.claimList.map((item, idx) => `
+          <div class="claim-item">
+            <div>
+              <div>${escapeHtml(item.name)}</div>
+              <div style="color:var(--text-muted);font-size:0.65rem;">${escapeHtml(item.sku)} · ${escapeHtml(item.colorway)} · ${escapeHtml(item.sizeLabel)}</div>
+            </div>
+            <button class="icon-btn" data-remove="${idx}" type="button">RM</button>
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-remove]").forEach(b => {
+          b.addEventListener("click", () => {
+            state.claimList.splice(Number(b.dataset.remove), 1);
+            saveClaimList();
+            renderClaimDrawer();
+          });
+        });
+      }
+
+      const { total, savings } = computeClaimTotals();
+      document.getElementById("claimSavingsBox").innerHTML = savings > 0
+        ? `<div class="savings-banner">TEE BUNDLE APPLIED: SAVING $${savings} USD</div>`
+        : "";
+      document.getElementById("claimTotalBox").textContent = `ESTIMATED TOTAL: $${total} USD`;
+
+      document.getElementById("smsClaimLink").href = buildSmsHref(CONFIG.smsPhone, buildInquiryText());
+      document.getElementById("dmInstagramLink").href = `https://instagram.com/${CONFIG.instagramHandle}`;
+    }
+
+    // =========================================================================
+    // 11. GOOGLE SHEETS QUOTED CSV SYNC
+    // =========================================================================
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"' && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    async function syncGoogleSheet() {
+      if (!CONFIG.googleSheetCsvUrl) return;
+      try {
+        const res = await fetch(CONFIG.googleSheetCsvUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("Fetch failed");
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return;
+        const headers = parseCsvLine(lines[0]);
+        const parsed = lines.slice(1).map(l => {
+          const cols = parseCsvLine(l);
+          const row = {};
+          headers.forEach((h, i) => { row[h] = cols[i] || ""; });
+          return {
+            sku: row.SKU,
+            name: row.Name,
+            category: (row.Category || "shirts").toLowerCase(),
+            preset: row.Preset || "TEE_240",
+            colorway: row.Colorway || "Obsidian Black",
+            price: Number(row.Price) || 40,
+            stock: {
+              S: Number(row.S) || 0,
+              M: Number(row.M) || 0,
+              L: Number(row.L) || 0,
+              XL: Number(row.XL) || 0,
+              "2XL": Number(row["2XL"]) || 0
+            },
+            placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+          };
+        }).filter(r => r.sku);
+
+        if (parsed.length) {
+          INVENTORY = parsed;
+          const pill = document.getElementById("syncStatusPill");
+          pill.textContent = "● LIVE SHEET SYNC";
+          pill.classList.add("live");
+          renderFilters();
+          renderGrid();
+        }
+      } catch (_) {
+        // Silent fallback to embedded INVENTORY
+      }
+    }
+
+    // =========================================================================
+    // 12. OWNER OPS CONSOLE & ISO/IEC 18004 QR PNG GENERATOR
+    // =========================================================================
+    function openOpsConsole() {
+      const grid = document.getElementById("opsAssetGrid");
+      grid.innerHTML = "";
+      INVENTORY.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "ops-card";
+        const titleEl = document.createElement("div");
+        const strongEl = document.createElement("strong");
+        strongEl.textContent = item.sku;
+        titleEl.appendChild(strongEl);
+        card.appendChild(titleEl);
+        const safeSkuFile = String(item.sku || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        ["front", "back", "detail"].forEach(ang => {
+          const line = document.createElement("div");
+          line.textContent = `${ang}: CHECKING...`;
+          const img = new Image();
+          img.onload = () => { line.textContent = `${ang}: FOUND`; line.className = "status-ok"; };
+          img.onerror = () => { line.textContent = `${ang}: MISSING`; line.className = "status-miss"; };
+          img.src = `./images/${safeSkuFile}-${ang}.webp`;
+          card.appendChild(line);
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById("opsTelemetryBox").textContent = JSON.stringify(state.telemetry, null, 2);
+      document.getElementById("opsQrSkuSelect").innerHTML = INVENTORY
+        .map(i => `<option value="${escapeHtml(i.sku)}">${escapeHtml(i.sku)} — ${escapeHtml(i.name)}</option>`)
+        .join("");
+      document.getElementById("opsModal").classList.add("open");
+      syncBodyScrollLock();
+    }
+
+    // ISO/IEC 18004:2015 QR Code Encoder (Byte Mode, Versions 1..10, ECC Level L)
+    const QR_LEVEL_L_SPECS = [
+      null,
+      { v: 1,  total: 26,  ecPerBlock: 7,  blocks: [19],             align: [] },
+      { v: 2,  total: 44,  ecPerBlock: 10, blocks: [34],             align: [6, 18] },
+      { v: 3,  total: 70,  ecPerBlock: 15, blocks: [55],             align: [6, 22] },
+      { v: 4,  total: 100, ecPerBlock: 20, blocks: [80],             align: [6, 26] },
+      { v: 5,  total: 134, ecPerBlock: 26, blocks: [108],            align: [6, 30] },
+      { v: 6,  total: 172, ecPerBlock: 18, blocks: [68, 68],         align: [6, 34] },
+      { v: 7,  total: 196, ecPerBlock: 20, blocks: [78, 78],         align: [6, 22, 38] },
+      { v: 8,  total: 242, ecPerBlock: 24, blocks: [97, 97],         align: [6, 24, 42] },
+      { v: 9,  total: 292, ecPerBlock: 30, blocks: [116, 116],       align: [6, 26, 46] },
+      { v: 10, total: 346, ecPerBlock: 18, blocks: [68, 68, 69, 69], align: [6, 28, 50] }
+    ];
+
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) {
+        QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+      }
+    })();
+
+    function qrGfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function qrRsGeneratorPoly(degree) {
+      let poly = [1];
+      for (let i = 0; i < degree; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const root = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= qrGfMul(poly[j], root);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function qrRsComputeRemainder(dataBytes, ecCount) {
+      const gen = qrRsGeneratorPoly(ecCount);
+      const rem = new Uint8Array(ecCount);
+      for (let i = 0; i < dataBytes.length; i++) {
+        const factor = dataBytes[i] ^ rem[0];
+        for (let j = 0; j < ecCount - 1; j++) {
+          rem[j] = rem[j + 1] ^ qrGfMul(gen[j + 1], factor);
+        }
+        rem[ecCount - 1] = qrGfMul(gen[ecCount], factor);
+      }
+      return rem;
+    }
+
+    function qrMaskCondition(mask, r, c) {
+      switch (mask) {
+        case 0: return (r + c) % 2 === 0;
+        case 1: return r % 2 === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+        case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+        case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        default: return false;
+      }
+    }
+
+    function qrComputeFormatBits(eclBits, mask) {
+      const data = ((eclBits & 0x3) << 3) | (mask & 0x7);
+      let rem = data << 10;
+      for (let bit = 14; bit >= 10; bit--) {
+        if ((rem >>> bit) & 1) {
+          rem ^= (0x537 << (bit - 10));
+        }
+      }
+      return (((data << 10) | rem) ^ 0x5412) & 0x7FFF;
+    }
+
+    function qrComputeVersionBits(version) {
+      let rem = version << 12;
+      for (let bit = 17; bit >= 12; bit--) {
+        if ((rem >>> bit) & 1) {
+          rem ^= (0x1F25 << (bit - 12));
+        }
+      }
+      return ((version << 12) | rem) & 0x3FFFF;
+    }
+
+    function qrWriteFormatAndVersion(modules, isFunc, version, mask) {
+      const n = modules.length;
+      const fmt = qrComputeFormatBits(0b01, mask); // 01 = Level L
+      const tlCoords = [
+        [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+        [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >>> (14 - i)) & 1;
+        const [r1, c1] = tlCoords[i];
+        modules[r1][c1] = bit;
+        isFunc[r1][c1] = true;
+
+        const r2 = i < 7 ? (n - 1 - i) : 8;
+        const c2 = i < 7 ? 8 : (n - 15 + i);
+        modules[r2][c2] = bit;
+        isFunc[r2][c2] = true;
+      }
+      modules[n - 8][8] = 1;
+      isFunc[n - 8][8] = true;
+
+      if (version >= 7) {
+        const ver = qrComputeVersionBits(version);
+        for (let i = 0; i < 18; i++) {
+          const bit = (ver >>> i) & 1;
+          const a = Math.floor(i / 3);
+          const b = i % 3;
+          modules[a][n - 11 + b] = bit;
+          isFunc[a][n - 11 + b] = true;
+          modules[n - 11 + b][a] = bit;
+          isFunc[n - 11 + b][a] = true;
+        }
+      }
+    }
+
+    function qrPenaltyScore(modules) {
+      const n = modules.length;
+      let score = 0;
+
+      const scoreLineRuns = (getCell) => {
+        let runColor = getCell(0);
+        let runLen = 1;
+        for (let i = 1; i < n; i++) {
+          const c = getCell(i);
+          if (c === runColor) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runColor = c;
+            runLen = 1;
+          }
+        }
+        if (runLen >= 5) score += 3 + (runLen - 5);
+
+        for (let i = 0; i <= n - 11; i++) {
+          const p1 =
+            !getCell(i) && !getCell(i + 1) && !getCell(i + 2) && !getCell(i + 3) &&
+            getCell(i + 4) && !getCell(i + 5) && getCell(i + 6) && getCell(i + 7) && getCell(i + 8) && !getCell(i + 9) && getCell(i + 10);
+          const p2 =
+            getCell(i) && !getCell(i + 1) && getCell(i + 2) && getCell(i + 3) && getCell(i + 4) && !getCell(i + 5) && getCell(i + 6) &&
+            !getCell(i + 7) && !getCell(i + 8) && !getCell(i + 9) && !getCell(i + 10);
+          if (p1 || p2) score += 40;
+        }
+      };
+
+      for (let r = 0; r < n; r++) scoreLineRuns(c => modules[r][c] === 1);
+      for (let c = 0; c < n; c++) scoreLineRuns(r => modules[r][c] === 1);
+
+      let dark = 0;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (modules[r][c] === 1) dark++;
+          if (r < n - 1 && c < n - 1) {
+            const v = modules[r][c];
+            if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) {
+              score += 3;
+            }
+          }
+        }
+      }
+
+      const total = n * n;
+      const k = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+      if (k > 0) score += k * 10;
+      return score;
+    }
+
+    function encodeQrMatrix(text) {
+      const payload = new TextEncoder().encode(String(text || ""));
+      let spec = null;
+      for (let v = 1; v <= 10; v++) {
+        const candidate = QR_LEVEL_L_SPECS[v];
+        const dataCap = candidate.blocks.reduce((a, b) => a + b, 0);
+        const countBits = v <= 9 ? 8 : 16;
+        const maxPayload = Math.floor((dataCap * 8 - 4 - countBits) / 8);
+        if (payload.length <= maxPayload) {
+          spec = candidate;
+          break;
+        }
+      }
+      if (!spec) {
+        throw new Error(`QR payload exceeds Version 10-L capacity (${payload.length} bytes)`);
+      }
+
+      const dataCapacity = spec.blocks.reduce((a, b) => a + b, 0);
+      const countBits = spec.v <= 9 ? 8 : 16;
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+      };
+
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(payload.length, countBits);
+      for (let i = 0; i < payload.length; i++) pushBits(payload[i], 8);
+
+      const maxDataBits = dataCapacity * 8;
+      const terminator = Math.min(4, maxDataBits - bits.length);
+      pushBits(0, terminator);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCodewords = new Uint8Array(dataCapacity);
+      let byteIdx = 0;
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCodewords[byteIdx++] = b;
+      }
+      const pads = [0xEC, 0x11];
+      let padToggle = 0;
+      while (byteIdx < dataCapacity) {
+        dataCodewords[byteIdx++] = pads[padToggle++ & 1];
+      }
+
+      const dataBlocks = [];
+      const ecBlocks = [];
+      let offset = 0;
+      for (const blkLen of spec.blocks) {
+        const slice = dataCodewords.slice(offset, offset + blkLen);
+        offset += blkLen;
+        dataBlocks.push(slice);
+        ecBlocks.push(qrRsComputeRemainder(slice, spec.ecPerBlock));
+      }
+
+      const interleaved = [];
+      const maxBlkLen = Math.max(...spec.blocks);
+      for (let i = 0; i < maxBlkLen; i++) {
+        for (const blk of dataBlocks) {
+          if (i < blk.length) interleaved.push(blk[i]);
+        }
+      }
+      for (let i = 0; i < spec.ecPerBlock; i++) {
+        for (const ec of ecBlocks) {
+          interleaved.push(ec[i]);
+        }
+      }
+
+      const n = spec.v * 4 + 17;
+      const baseModules = Array.from({ length: n }, () => new Uint8Array(n));
+      const isFunc = Array.from({ length: n }, () => new Array(n).fill(false));
+
+      const setFunc = (r, c, dark) => {
+        if (r < 0 || r >= n || c < 0 || c >= n) return;
+        baseModules[r][c] = dark ? 1 : 0;
+        isFunc[r][c] = true;
+      };
+
+      const placeFinder = (topR, leftC) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const inside7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const ring = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setFunc(topR + dr, leftC + dc, inside7 && (ring || core));
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, n - 7);
+      placeFinder(n - 7, 0);
+
+      for (let i = 8; i < n - 8; i++) {
+        if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+        if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+      }
+
+      const centers = spec.align;
+      for (let i = 0; i < centers.length; i++) {
+        for (let j = 0; j < centers.length; j++) {
+          if ((i === 0 && j === 0) || (i === 0 && j === centers.length - 1) || (i === centers.length - 1 && j === 0)) {
+            continue;
+          }
+          const cr = centers[i];
+          const cc = centers[j];
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const dist = Math.max(Math.abs(dr), Math.abs(dc));
+              setFunc(cr + dr, cc + dc, dist !== 1);
+            }
+          }
+        }
+      }
+
+      // Reserve format & version regions before zigzag data placement
+      qrWriteFormatAndVersion(baseModules, isFunc, spec.v, 0);
+
+      let bitCursor = 0;
+      const totalStreamBits = interleaved.length * 8;
+      let upward = true;
+      for (let right = n - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < n; step++) {
+          const r = upward ? (n - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) {
+              let bit = 0;
+              if (bitCursor < totalStreamBits) {
+                bit = (interleaved[bitCursor >>> 3] >>> (7 - (bitCursor & 7))) & 1;
+                bitCursor++;
+              }
+              baseModules[r][c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      let bestMatrix = null;
+      let bestMask = 0;
+      let bestPenalty = Infinity;
+      for (let mask = 0; mask < 8; mask++) {
+        const candidate = baseModules.map(row => Uint8Array.from(row));
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (!isFunc[r][c] && qrMaskCondition(mask, r, c)) {
+              candidate[r][c] ^= 1;
+            }
+          }
+        }
+        qrWriteFormatAndVersion(candidate, isFunc, spec.v, mask);
+        const penalty = qrPenaltyScore(candidate);
+        if (penalty < bestPenalty) {
+          bestPenalty = penalty;
+          bestMask = mask;
+          bestMatrix = candidate;
+        }
+      }
+
+      return {
+        version: spec.v,
+        size: n,
+        mask: bestMask,
+        modules: bestMatrix.map(row => Array.from(row))
+      };
+    }
+
+    function downloadQrPng(text, filename) {
+      const qr = encodeQrMatrix(text);
+      const quietZone = 4;
+      const totalCells = qr.size + quietZone * 2;
+      const cellPx = Math.max(8, Math.floor(512 / totalCells));
+      const canvasSize = totalCells * cellPx;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = canvasSize;
+      canvas.height = canvasSize;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvasSize, canvasSize);
+      ctx.fillStyle = "#000000";
+
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c] === 1) {
+            ctx.fillRect((c + quietZone) * cellPx, (r + quietZone) * cellPx, cellPx, cellPx);
+          }
+        }
+      }
+
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = filename;
+      a.click();
+      showToast(`QR EXPORTED (${qr.size}x${qr.size} V${qr.version}-L)`);
+    }
+
+    // =========================================================================
+    // 13. EVENT WIRING, PWA SHELL & INIT
+    // =========================================================================
+    document.getElementById("categoryTabs").addEventListener("click", e => {
+      if (e.target.dataset.cat) {
+        state.category = e.target.dataset.cat;
+        renderFilters();
+        renderGrid();
+      }
+    });
+
+    document.getElementById("sizeFilters").addEventListener("click", e => {
+      if (e.target.dataset.size) {
+        state.size = e.target.dataset.size;
+        renderFilters();
+        renderGrid();
+      }
+    });
+
+    document.getElementById("colorFilters").addEventListener("click", e => {
+      if (e.target.dataset.color) {
+        state.colorway = e.target.dataset.color;
+        renderFilters();
+        renderGrid();
+      }
+    });
+
+    document.getElementById("inStockToggle").addEventListener("click", e => {
+      state.inStockOnly = !state.inStockOnly;
+      e.target.classList.toggle("active", state.inStockOnly);
+      renderGrid();
+    });
+
+    function toggleHud() {
+      state.hudOn = !state.hudOn;
+      document.body.classList.toggle("hud-off", !state.hudOn);
+      const label = state.hudOn ? "HUD: ON" : "HUD: OFF";
+      document.getElementById("globalHudToggle").textContent = label;
+      document.getElementById("globalHudToggle").classList.toggle("active", state.hudOn);
+      document.getElementById("modalHudToggle").textContent = label;
+    }
+
+    document.getElementById("globalHudToggle").addEventListener("click", toggleHud);
+    document.getElementById("modalHudToggle").addEventListener("click", toggleHud);
+
+    function closeItemModal() {
+      document.getElementById("itemModal").classList.remove("open");
+      syncBodyScrollLock();
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function closeClaimDrawer() {
+      document.getElementById("claimDrawer").classList.remove("open");
+      syncBodyScrollLock();
+    }
+
+    function closeOpsModal() {
+      document.getElementById("opsModal").classList.remove("open");
+      syncBodyScrollLock();
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeItemModal);
+
+    document.getElementById("itemModal").addEventListener("click", e => {
+      if (e.target.id === "itemModal") closeItemModal();
+    });
+    document.getElementById("claimDrawer").addEventListener("click", e => {
+      if (e.target.id === "claimDrawer") closeClaimDrawer();
+    });
+    document.getElementById("opsModal").addEventListener("click", e => {
+      if (e.target.id === "opsModal") closeOpsModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      const opsOpen = document.getElementById("opsModal").classList.contains("open");
+      const drawerOpen = document.getElementById("claimDrawer").classList.contains("open");
+      const modalOpen = document.getElementById("itemModal").classList.contains("open");
+      if (e.key === "Escape") {
+        if (opsOpen) closeOpsModal();
+        else if (drawerOpen) closeClaimDrawer();
+        else if (modalOpen) closeItemModal();
+      } else if (modalOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        const angles = ["front", "back", "detail"];
+        const mediaEl = document.getElementById("modalMedia");
+        const cur = mediaEl.querySelector(".angle-btn.active")?.dataset.mangle || "front";
+        const delta = e.key === "ArrowRight" ? 1 : -1;
+        const next = angles[(angles.indexOf(cur) + delta + angles.length) % angles.length];
+        const targetBtn = mediaEl.querySelector(`[data-mangle="${next}"]`);
+        if (targetBtn) targetBtn.click();
+      }
+    });
+
+    document.getElementById("copySkuLinkBtn").addEventListener("click", () => {
+      const url = `${location.origin}${location.pathname}#${state.activeSku}`;
+      navigator.clipboard?.writeText(url);
+      document.getElementById("copySkuLinkBtn").textContent = "COPIED!";
+      showToast(`LINK COPIED // #${state.activeSku}`);
+      setTimeout(() => { document.getElementById("copySkuLinkBtn").textContent = "COPY #SKU LINK"; }, 1200);
+    });
+
+    document.getElementById("unitToggleBtn").addEventListener("click", () => {
+      state.unit = state.unit === "IN" ? "CM" : "IN";
+      document.getElementById("unitToggleBtn").textContent = `UNIT: ${state.unit}`;
+      const item = INVENTORY.find(i => i.sku === state.activeSku);
+      if (item) renderMeasurements(item);
+    });
+
+    document.getElementById("fitBuildSelect").addEventListener("change", updateFitFinder);
+    document.getElementById("fitDrapeSelect").addEventListener("change", updateFitFinder);
+
+    document.getElementById("modalPrimaryCta").addEventListener("click", () => {
+      const item = INVENTORY.find(i => i.sku === state.activeSku);
+      if (!item) return;
+
+      const isSet = item.category === "sets";
+      const sizeLabel = isSet ? `${state.splitTopSize} Top / ${state.splitBottomSize} Bottom` : state.selectedSize;
+      const isRestock = isSet
+        ? ((item.stock[state.splitTopSize] || 0) === 0 || (item.stock[state.splitBottomSize] || 0) === 0)
+        : ((item.stock[state.selectedSize] || 0) === 0);
+
+      if (isRestock) {
+        const key = `${item.sku}:${sizeLabel}`;
+        state.telemetry.restocks[key] = (state.telemetry.restocks[key] || 0) + 1;
+        saveTelemetry();
+        window.location.href = buildSmsHref(
+          CONFIG.smsPhone,
+          `OMERTA 3039 RESTOCK ALERT: ${item.sku} (${item.name}) - Size ${sizeLabel}`
+        );
+        return;
+      }
+
+      state.telemetry.claims[item.sku] = (state.telemetry.claims[item.sku] || 0) + 1;
+      saveTelemetry();
+      state.claimList.push({
+        sku: item.sku,
+        name: item.name,
+        category: item.category,
+        colorway: item.colorway,
+        price: item.price,
+        sizeLabel
+      });
+      saveClaimList();
+      document.getElementById("itemModal").classList.remove("open");
+      renderClaimDrawer();
+      document.getElementById("claimDrawer").classList.add("open");
+      syncBodyScrollLock();
+      showToast(`ADDED TO CLAIM LIST // ${item.sku}`);
+    });
+
+    document.getElementById("openClaimDrawerBtn").addEventListener("click", () => {
+      renderClaimDrawer();
+      document.getElementById("claimDrawer").classList.add("open");
+      syncBodyScrollLock();
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeClaimDrawer);
+
+    document.getElementById("copyInquiryBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildInquiryText());
+      document.getElementById("copyInquiryBtn").textContent = "COPIED TO CLIPBOARD";
+      showToast("CLAIM INQUIRY COPIED TO CLIPBOARD");
+      setTimeout(() => { document.getElementById("copyInquiryBtn").textContent = "COPY FORMATTED INQUIRY"; }, 1400);
+    });
+
+    document.getElementById("dmInstagramLink").addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildInquiryText());
+      showToast("CLAIM COPIED - PASTE IN IG DM");
+    });
+
+    // Triple-click footer MMMXXXIX or ?owner=1
+    let footerClicks = 0;
+    let footerTimer = null;
+    document.getElementById("footerMark").addEventListener("click", () => {
+      footerClicks++;
+      clearTimeout(footerTimer);
+      footerTimer = setTimeout(() => { footerClicks = 0; }, 650);
+      if (footerClicks >= 3) {
+        footerClicks = 0;
+        openOpsConsole();
+      }
+    });
+
+    document.getElementById("closeOpsBtn").addEventListener("click", closeOpsModal);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const header = "SKU,Name,Category,Preset,Colorway,Price,S,M,L,XL,2XL";
+      const rows = INVENTORY.map(i =>
+        [
+          i.sku,
+          `"${String(i.name).replace(/"/g, '""')}"`,
+          i.category,
+          i.preset,
+          `"${String(i.colorway).replace(/"/g, '""')}"`,
+          i.price,
+          i.stock.S || 0,
+          i.stock.M || 0,
+          i.stock.L || 0,
+          i.stock.XL || 0,
+          i.stock["2XL"] || 0
+        ].join(",")
+      );
+      const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "inventory-template.csv";
+      a.click();
+    });
+
+    document.getElementById("downloadCatalogQrBtn").addEventListener("click", () => {
+      downloadQrPng(CONFIG.siteUrl || location.href.split("#")[0], "omerta-3039-catalog-qr.png");
+    });
+
+    document.getElementById("downloadSkuQrBtn").addEventListener("click", () => {
+      const sku = document.getElementById("opsQrSkuSelect").value;
+      const base = CONFIG.siteUrl || location.href.split("#")[0];
+      const safeFile = String(sku || "sku").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      downloadQrPng(`${base}#${sku}`, `${safeFile}-qr.png`);
+    });
+
+    // PWA Install Prompt & Offline Service Worker
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installAppBtn) installAppBtn.classList.add("ready");
+    });
+    if (installAppBtn) {
+      installAppBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installAppBtn.classList.remove("ready");
+      });
+    }
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (installAppBtn) installAppBtn.classList.remove("ready");
+      showToast("OMERTA 3039 INSTALLED");
+    });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Verification & Automated Test Hook
+    window.__OMERTA_TEST_API__ = {
+      CONFIG,
+      BLANK_PRESETS,
+      SIZES,
+      getInventory: () => INVENTORY,
+      setInventory: (items) => { INVENTORY = items; },
+      state,
+      encodeQrMatrix,
+      computeClaimTotals,
+      buildInquiryText,
+      parseCsvLine,
+      escapeHtml,
+      getPreset,
+      buildSmsHref,
+      syncGoogleSheet,
+      openModal,
+      renderGrid,
+      renderMeasurements,
+      renderClaimDrawer
+    };
+
+    function syncHeaderHeight() {
+      const hdr = typeof document.querySelector === "function" ? document.querySelector(".site-header") : null;
+      if (hdr && typeof hdr.getBoundingClientRect === "function" && document.documentElement && document.documentElement.style && typeof document.documentElement.style.setProperty === "function") {
+        const h = Math.ceil(hdr.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty("--header-h", `${h}px`);
+      }
+    }
+
+    // Boot
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight);
+    if (typeof ResizeObserver === "function" && typeof document.querySelector === "function") {
+      const hdrEl = document.querySelector(".site-header");
+      if (hdrEl) new ResizeObserver(syncHeaderHeight).observe(hdrEl);
+    }
+    saveClaimList();
+    renderFilters();
+    renderGrid();
+    syncGoogleSheet();
+
+    if (new URLSearchParams(location.search).get("owner") === "1") {
+      openOpsConsole();
+    }
+    if (location.hash && location.hash.length > 1) {
+      openModal(decodeURIComponent(location.hash.slice(1)));
+    }
+    window.addEventListener("hashchange", () => {
+      if (location.hash && location.hash.length > 1) {
+        openModal(decodeURIComponent(location.hash.slice(1)));
+      }
+    });
+  </script>
+</body>
+</html>

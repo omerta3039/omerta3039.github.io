@@ -1,0 +1,824 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import vm from "node:vm";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+
+const results = [];
+function record(name, fn) {
+  try {
+    const detail = fn();
+    results.push({ name, ok: true, detail: detail || "PASS" });
+  } catch (err) {
+    results.push({ name, ok: false, detail: err?.stack || String(err) });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Minimal DOM Harness for executing index.html <script> in node:vm
+// ---------------------------------------------------------------------------
+class MiniClassList {
+  constructor(el) {
+    this.el = el;
+    this.set = new Set();
+  }
+  _syncFromAttr(str) {
+    this.set = new Set(String(str || "").split(/\s+/).filter(Boolean));
+  }
+  add(...tokens) {
+    tokens.forEach(t => t && this.set.add(t));
+  }
+  remove(...tokens) {
+    tokens.forEach(t => this.set.delete(t));
+  }
+  contains(token) {
+    return this.set.has(token);
+  }
+  toggle(token, force) {
+    const next = force === undefined ? !this.set.has(token) : Boolean(force);
+    if (next) this.set.add(token);
+    else this.set.delete(token);
+    return next;
+  }
+}
+
+class MiniElement {
+  constructor(tagName = "div", id = "", doc = null) {
+    this.tagName = tagName.toUpperCase();
+    this.id = id;
+    this.ownerDocument = doc;
+    this.children = [];
+    this.attributes = new Map();
+    this.dataset = {};
+    this.style = {};
+    this.listeners = new Map();
+    this.classList = new MiniClassList(this);
+    this._className = "";
+    this._innerHTML = "";
+    this._textContent = "";
+    this.value = "";
+    this.href = "";
+    this.download = "";
+    this.width = 0;
+    this.height = 0;
+  }
+  get className() {
+    return Array.from(this.classList.set).join(" ");
+  }
+  set className(val) {
+    this._className = String(val || "");
+    this.classList._syncFromAttr(this._className);
+  }
+  get innerHTML() {
+    return this._innerHTML;
+  }
+  set innerHTML(val) {
+    this._innerHTML = String(val ?? "");
+    this.children = [];
+    if (this.ownerDocument) {
+      const idRe = /\bid="([^"]+)"/g;
+      let m;
+      while ((m = idRe.exec(this._innerHTML)) !== null) {
+        if (!this.ownerDocument.elements.has(m[1])) {
+          const child = new MiniElement("div", m[1], this.ownerDocument);
+          this.ownerDocument.elements.set(m[1], child);
+        }
+      }
+      if (this.tagName === "SELECT") {
+        const valMatch =
+          /<option[^>]*value="([^"]*)"[^>]*selected/i.exec(this._innerHTML) ||
+          /<option[^>]*value="([^"]*)"/i.exec(this._innerHTML);
+        if (valMatch) this.value = valMatch[1];
+      }
+    }
+  }
+  get textContent() {
+    if (this._textContent) return this._textContent;
+    return this.children.map(c => c.textContent).join("");
+  }
+  set textContent(val) {
+    this._textContent = String(val ?? "");
+    this._innerHTML = this._textContent
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+  appendChild(child) {
+    this.children.push(child);
+    if (child.id && this.ownerDocument) {
+      this.ownerDocument.elements.set(child.id, child);
+    }
+    return child;
+  }
+  setAttribute(name, value) {
+    this.attributes.set(String(name), String(value));
+  }
+  getAttribute(name) {
+    return this.attributes.get(String(name)) ?? null;
+  }
+  addEventListener(type, handler) {
+    if (!this.listeners.has(type)) this.listeners.set(type, []);
+    this.listeners.get(type).push(handler);
+  }
+  dispatchEvent(type, eventObj = {}) {
+    const handlers = this.listeners.get(type) || [];
+    for (const fn of handlers) {
+      fn({ target: this, preventDefault() {}, stopPropagation() {}, ...eventObj });
+    }
+  }
+  click() {
+    this.dispatchEvent("click");
+  }
+  querySelector(sel) {
+    return this.querySelectorAll(sel)[0] || null;
+  }
+  querySelectorAll(sel) {
+    const matches = [];
+    if (sel.startsWith(".")) {
+      const reqClasses = sel.slice(1).split(".").filter(Boolean);
+      const tagRe = /<([a-z0-9]+)\b([^>]*)>/gi;
+      let m;
+      while ((m = tagRe.exec(this._innerHTML)) !== null) {
+        const attrs = m[2];
+        const clsMatch = /\bclass="([^"]*)"/i.exec(attrs);
+        if (!clsMatch) continue;
+        const tokens = clsMatch[1].split(/\s+/);
+        if (reqClasses.every(rc => tokens.includes(rc))) {
+          const el = new MiniElement(m[1], "", this.ownerDocument);
+          el.className = clsMatch[1];
+          const dataRe = /\bdata-([a-z0-9-]+)="([^"]*)"/gi;
+          let dm;
+          while ((dm = dataRe.exec(attrs)) !== null) {
+            const camel = dm[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+            el.dataset[camel] = dm[2];
+          }
+          matches.push(el);
+        }
+      }
+      return matches;
+    }
+    const attrMatch = /^\[data-([a-z0-9-]+)(?:="([^"]+)")?\]$/i.exec(sel);
+    if (attrMatch) {
+      const key = attrMatch[1];
+      const expected = attrMatch[2];
+      const re = new RegExp(`data-${key}="([^"]*)"`, "g");
+      let m;
+      while ((m = re.exec(this._innerHTML)) !== null) {
+        if (expected === undefined || m[1] === expected) {
+          const el = new MiniElement("button", "", this.ownerDocument);
+          const camel = key.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+          el.dataset[camel] = m[1];
+          matches.push(el);
+        }
+      }
+    }
+    return matches;
+  }
+  getContext() {
+    const pixels = [];
+    return {
+      imageSmoothingEnabled: true,
+      fillStyle: "#FFFFFF",
+      fillRect: (x, y, w, h) => {
+        pixels.push({ x, y, w, h, color: this.fillStyle });
+      },
+      _pixels: pixels
+    };
+  }
+  toDataURL() {
+    return "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+  }
+}
+
+function loadCatalogVm(userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)") {
+  const htmlPath = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(htmlPath, "utf8");
+  const scriptMatch = /<script>([\s\S]*?)<\/script>/i.exec(html);
+  assert.ok(scriptMatch, "Could not locate <script> block in index.html");
+
+  const doc = {
+    elements: new Map(),
+    listeners: new Map(),
+    body: null,
+    getElementById(id) {
+      if (!this.elements.has(id)) {
+        this.elements.set(id, new MiniElement("div", id, this));
+      }
+      return this.elements.get(id);
+    },
+    createElement(tag) {
+      return new MiniElement(tag, "", this);
+    },
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(fn);
+    }
+  };
+  doc.body = new MiniElement("body", "body", doc);
+
+  // Pre-seed all HTML IDs with initial attributes
+  const idRegex = /<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/gi;
+  let m;
+  while ((m = idRegex.exec(html)) !== null) {
+    const el = new MiniElement(m[1], m[2], doc);
+    const cls = /\bclass="([^"]+)"/i.exec(m[0]);
+    if (cls) el.className = cls[1];
+    doc.elements.set(m[2], el);
+  }
+  doc.getElementById("fitBuildSelect").value = "L";
+  doc.getElementById("fitDrapeSelect").value = "0";
+
+  const storage = new Map();
+  let clipboardText = "";
+  const registeredSw = [];
+
+  const win = {
+    document: doc,
+    location: {
+      href: "https://omerta3039.com/",
+      origin: "https://omerta3039.com",
+      pathname: "/",
+      search: "",
+      hash: "",
+      protocol: "https:"
+    },
+    history: {
+      replaceState(_s, _t, url) {
+        if (String(url).startsWith("#")) win.location.hash = url;
+      }
+    },
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k)
+    },
+    navigator: {
+      userAgent,
+      clipboard: {
+        writeText: txt => {
+          clipboardText = String(txt);
+          return Promise.resolve();
+        }
+      },
+      serviceWorker: {
+        register: swUrl => {
+          registeredSw.push(swUrl);
+          return Promise.resolve({});
+        }
+      }
+    },
+    listeners: new Map(),
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(fn);
+    },
+    URL,
+    URLSearchParams,
+    TextEncoder,
+    TextDecoder,
+    Uint8Array,
+    Blob: class FakeBlob {
+      constructor(parts, opts) {
+        this.parts = parts;
+        this.type = opts?.type || "";
+      }
+    },
+    Image: class FakeImage {
+      set src(_v) {
+        if (typeof this.onerror === "function") this.onerror();
+      }
+    },
+    fetch: async () => ({ ok: false, text: async () => "" }),
+    matchMedia: () => ({ matches: false }),
+    setTimeout: () => 1,
+    clearTimeout: () => {}
+  };
+  win.URL.createObjectURL = () => "blob:omerta-test";
+  win.window = win;
+
+  const context = vm.createContext(win);
+  const script = new vm.Script(scriptMatch[1], { filename: "index.html" });
+  script.runInContext(context);
+
+  return {
+    html,
+    win,
+    doc,
+    api: win.__OMERTA_TEST_API__,
+    getClipboard: () => clipboardText,
+    registeredSw
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Independent ISO/IEC 18004 QR Decoder & Mathematical Verifier
+// ---------------------------------------------------------------------------
+const ISO_L_SPECS = {
+  1:  { total: 26,  ecPerBlock: 7,  blocks: [19],             align: [] },
+  2:  { total: 44,  ecPerBlock: 10, blocks: [34],             align: [6, 18] },
+  3:  { total: 70,  ecPerBlock: 15, blocks: [55],             align: [6, 22] },
+  4:  { total: 100, ecPerBlock: 20, blocks: [80],             align: [6, 26] },
+  5:  { total: 134, ecPerBlock: 26, blocks: [108],            align: [6, 30] },
+  6:  { total: 172, ecPerBlock: 18, blocks: [68, 68],         align: [6, 34] },
+  7:  { total: 196, ecPerBlock: 20, blocks: [78, 78],         align: [6, 22, 38] },
+  8:  { total: 242, ecPerBlock: 24, blocks: [97, 97],         align: [6, 24, 42] },
+  9:  { total: 292, ecPerBlock: 30, blocks: [116, 116],       align: [6, 26, 46] },
+  10: { total: 346, ecPerBlock: 18, blocks: [68, 68, 69, 69], align: [6, 28, 50] }
+};
+
+// Independent GF(256) evaluator for Reed-Solomon syndrome verification
+const GF_EXP = new Uint8Array(512);
+const GF_LOG = new Uint8Array(256);
+(() => {
+  let v = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = v;
+    GF_LOG[v] = i;
+    v = (v << 1) ^ ((v & 0x80) ? 0x11D : 0);
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+})();
+
+function gfMul(a, b) {
+  return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+}
+
+function verifyRsSyndromesZero(codewordBlock, ecCount) {
+  // Generator roots are alpha^0, alpha^1, ..., alpha^(ecCount-1)
+  for (let r = 0; r < ecCount; r++) {
+    const root = GF_EXP[r];
+    let acc = 0;
+    for (const byte of codewordBlock) {
+      acc = gfMul(acc, root) ^ byte;
+    }
+    assert.equal(acc, 0, `Non-zero Reed-Solomon syndrome at root alpha^${r}: ${acc}`);
+  }
+}
+
+function maskFn(mask, r, c) {
+  switch (mask) {
+    case 0: return (r + c) % 2 === 0;
+    case 1: return r % 2 === 0;
+    case 2: return c % 3 === 0;
+    case 3: return (r + c) % 3 === 0;
+    case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+    case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+    case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+    case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    default: throw new Error(`Invalid mask ${mask}`);
+  }
+}
+
+function independentDecodeQr(qr) {
+  const n = qr.modules.length;
+  const version = (n - 17) / 4;
+  assert.ok(Number.isInteger(version) && version >= 1 && version <= 10, `Invalid QR size ${n}`);
+  const spec = ISO_L_SPECS[version];
+
+  // 1. Verify 3 finder patterns + white separators + dark module
+  const checkFinder = (tr, lc) => {
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 7; c++) {
+        const expected = (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) ? 1 : 0;
+        assert.equal(qr.modules[tr + r][lc + c], expected, `Finder mismatch at (${tr + r},${lc + c})`);
+      }
+    }
+  };
+  checkFinder(0, 0);
+  checkFinder(0, n - 7);
+  checkFinder(n - 7, 0);
+  assert.equal(qr.modules[n - 8][8], 1, "Dark module (4V+9, 8) must be 1");
+
+  // 2. Read & verify both 15-bit Format Information copies and BCH(15,5) syndrome
+  const tlCoords = [
+    [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+    [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+  ];
+  let fmt1 = 0;
+  let fmt2 = 0;
+  for (let i = 0; i < 15; i++) {
+    const [r1, c1] = tlCoords[i];
+    fmt1 = (fmt1 << 1) | qr.modules[r1][c1];
+    const r2 = i < 7 ? (n - 1 - i) : 8;
+    const c2 = i < 7 ? 8 : (n - 15 + i);
+    fmt2 = (fmt2 << 1) | qr.modules[r2][c2];
+  }
+  assert.equal(fmt1, fmt2, `Format info copies mismatch: ${fmt1} vs ${fmt2}`);
+
+  const unmaskedFmt = fmt1 ^ 0x5412;
+  let bchRem = unmaskedFmt;
+  for (let bit = 14; bit >= 10; bit--) {
+    if ((bchRem >>> bit) & 1) bchRem ^= (0x537 << (bit - 10));
+  }
+  assert.equal(bchRem, 0, `Format BCH(15,5) remainder non-zero: ${bchRem}`);
+
+  const eclBits = (unmaskedFmt >>> 13) & 0x3;
+  const mask = (unmaskedFmt >>> 10) & 0x7;
+  assert.equal(eclBits, 0b01, `Expected Level L (01), got ${eclBits}`);
+
+  // 3. Verify 18-bit Version Information on V >= 7
+  if (version >= 7) {
+    let ver1 = 0;
+    let ver2 = 0;
+    for (let i = 17; i >= 0; i--) {
+      const a = Math.floor(i / 3);
+      const b = i % 3;
+      ver1 = (ver1 << 1) | qr.modules[a][n - 11 + b];
+      ver2 = (ver2 << 1) | qr.modules[n - 11 + b][a];
+    }
+    assert.equal(ver1, ver2, "Version info copies mismatch");
+    assert.equal(ver1 >>> 12, version, "Decoded version number mismatch");
+    let vRem = ver1;
+    for (let bit = 17; bit >= 12; bit--) {
+      if ((vRem >>> bit) & 1) vRem ^= (0x1F25 << (bit - 12));
+    }
+    assert.equal(vRem, 0, `Version BCH(18,6) remainder non-zero: ${vRem}`);
+  }
+
+  // 4. Build function-module map to extract raw data+ECC stream
+  const isFunc = Array.from({ length: n }, () => new Array(n).fill(false));
+  const markBox = (r0, c0, r1, c1) => {
+    for (let r = Math.max(0, r0); r <= Math.min(n - 1, r1); r++) {
+      for (let c = Math.max(0, c0); c <= Math.min(n - 1, c1); c++) isFunc[r][c] = true;
+    }
+  };
+  markBox(0, 0, 8, 8);
+  markBox(0, n - 8, 8, n - 1);
+  markBox(n - 8, 0, n - 1, 8);
+  for (let i = 0; i < n; i++) {
+    isFunc[6][i] = true;
+    isFunc[i][6] = true;
+  }
+  const centers = spec.align;
+  for (let i = 0; i < centers.length; i++) {
+    for (let j = 0; j < centers.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === centers.length - 1) || (i === centers.length - 1 && j === 0)) continue;
+      markBox(centers[i] - 2, centers[j] - 2, centers[i] + 2, centers[j] + 2);
+    }
+  }
+  if (version >= 7) {
+    markBox(0, n - 11, 5, n - 9);
+    markBox(n - 11, 0, n - 9, 5);
+  }
+
+  // 5. Read zigzag bits & unmask
+  const rawBits = [];
+  let upward = true;
+  for (let right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let step = 0; step < n; step++) {
+      const r = upward ? (n - 1 - step) : step;
+      for (let dx = 0; dx < 2; dx++) {
+        const c = right - dx;
+        if (!isFunc[r][c]) {
+          const bit = qr.modules[r][c] ^ (maskFn(mask, r, c) ? 1 : 0);
+          rawBits.push(bit);
+        }
+      }
+    }
+    upward = !upward;
+  }
+
+  const codewords = [];
+  for (let i = 0; i + 8 <= spec.total * 8; i += 8) {
+    let b = 0;
+    for (let j = 0; j < 8; j++) b = (b << 1) | rawBits[i + j];
+    codewords.push(b);
+  }
+  assert.equal(codewords.length, spec.total);
+
+  // 6. De-interleave blocks & verify Reed-Solomon syndromes == 0 on EVERY block
+  const numBlocks = spec.blocks.length;
+  const dataBlocks = spec.blocks.map(len => new Uint8Array(len));
+  const ecBlocks = spec.blocks.map(() => new Uint8Array(spec.ecPerBlock));
+  const maxDataLen = Math.max(...spec.blocks);
+  let ptr = 0;
+  for (let col = 0; col < maxDataLen; col++) {
+    for (let b = 0; b < numBlocks; b++) {
+      if (col < spec.blocks[b]) dataBlocks[b][col] = codewords[ptr++];
+    }
+  }
+  for (let col = 0; col < spec.ecPerBlock; col++) {
+    for (let b = 0; b < numBlocks; b++) {
+      ecBlocks[b][col] = codewords[ptr++];
+    }
+  }
+  assert.equal(ptr, spec.total);
+
+  const allDataBytes = [];
+  for (let b = 0; b < numBlocks; b++) {
+    const fullBlock = [...dataBlocks[b], ...ecBlocks[b]];
+    verifyRsSyndromesZero(fullBlock, spec.ecPerBlock);
+    allDataBytes.push(...dataBlocks[b]);
+  }
+
+  // 7. Parse Byte-mode segment & decode UTF-8 text
+  const dataBits = [];
+  for (const byte of allDataBytes) {
+    for (let i = 7; i >= 0; i--) dataBits.push((byte >>> i) & 1);
+  }
+  const readBits = (pos, len) => {
+    let val = 0;
+    for (let i = 0; i < len; i++) val = (val << 1) | dataBits[pos + i];
+    return val;
+  };
+  const mode = readBits(0, 4);
+  assert.equal(mode, 0b0100, `Expected Byte mode 0100, got ${mode}`);
+  const countBits = version <= 9 ? 8 : 16;
+  const byteLen = readBits(4, countBits);
+  const out = new Uint8Array(byteLen);
+  let bitPos = 4 + countBits;
+  for (let i = 0; i < byteLen; i++) {
+    out[i] = readBits(bitPos, 8);
+    bitPos += 8;
+  }
+  return new TextDecoder().decode(out);
+}
+
+// ---------------------------------------------------------------------------
+// PNG Dimension Reader (IHDR header)
+// ---------------------------------------------------------------------------
+function readPngSize(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.ok(buf.subarray(0, 8).equals(sig), `Not a valid PNG: ${filePath}`);
+  return {
+    width: buf.readUInt32BE(16),
+    height: buf.readUInt32BE(20)
+  };
+}
+
+function readJpegSize(filePath) {
+  const buf = fs.readFileSync(filePath);
+  assert.ok(buf[0] === 0xFF && buf[1] === 0xD8, `Not a valid JPEG: ${filePath}`);
+  let offset = 2;
+  while (offset + 8 < buf.length) {
+    if (buf[offset] !== 0xFF) {
+      offset++;
+      continue;
+    }
+    const marker = buf[offset + 1];
+    if (marker === 0xC0 || marker === 0xC1 || marker === 0xC2) {
+      return {
+        height: buf.readUInt16BE(offset + 5),
+        width: buf.readUInt16BE(offset + 7)
+      };
+    }
+    const segLen = buf.readUInt16BE(offset + 2);
+    offset += 2 + segLen;
+  }
+  throw new Error(`Could not locate SOF marker in JPEG: ${filePath}`);
+}
+
+// ---------------------------------------------------------------------------
+// Execute All Catalog Verification Checks
+// ---------------------------------------------------------------------------
+const env = loadCatalogVm();
+
+record("01. Boot & Embedded Drop 01 Inventory", () => {
+  assert.ok(env.api, "__OMERTA_TEST_API__ must be exposed");
+  const inv = env.api.getInventory();
+  assert.equal(inv.length, 6, "Expected 6 Drop 01 SKUs");
+  for (const item of inv) {
+    assert.match(item.placement, /OMERTA 3039 front (?:chest )?hit/i);
+    assert.match(item.placement, /MMMXXXIX back/i);
+    assert.match(item.placement, /Zero sleeve hits/i);
+  }
+  return `6 SKUs loaded (${inv.map(i => i.sku).join(", ")})`;
+});
+
+record("02. ISO/IEC 18004 QR Round-Trip Decode (V1, V2, V6 Multi-Block, V10 16-bit)", () => {
+  const testPayloads = [
+    "OMR-3039",                                                                 // V1 (21x21)
+    "https://omerta3039.com/#OMR-01-SET",                                       // V3 (29x29)
+    "https://omerta3039.com/drop01?utm_source=hangtag&sku=OMR-03-HDY&owner=0" + "x".repeat(55), // V6 2-block (41x41)
+    "https://omerta3039.com/archive/2026/drop01?" + "q=".padEnd(205, "3039")    // V10 4-block 16-bit length (57x57)
+  ];
+  const summary = [];
+  for (const url of testPayloads) {
+    const qr = env.api.encodeQrMatrix(url);
+    const decoded = independentDecodeQr(qr);
+    assert.equal(decoded, url, `QR decode mismatch for ${url}`);
+    summary.push(`V${qr.version}-L(${qr.size}x${qr.size},mask=${qr.mask})`);
+  }
+  return `Decoded 4/4 QR matrices with 0 RS/BCH syndrome errors: ${summary.join(", ")}`;
+});
+
+record("03. Tee Bundle Pricing Engine (1=$40, 2=$70, 3=$99, Mixed Cart)", () => {
+  const cases = [
+    { tees: 0, others: [], total: 0, savings: 0 },
+    { tees: 1, others: [], total: 40, savings: 0 },
+    { tees: 2, others: [], total: 70, savings: 10 },
+    { tees: 3, others: [], total: 99, savings: 21 },
+    { tees: 4, others: [], total: 139, savings: 21 },
+    { tees: 5, others: [], total: 169, savings: 31 },
+    { tees: 6, others: [], total: 198, savings: 42 },
+    { tees: 3, others: [160, 95], total: 354, savings: 21 }
+  ];
+  for (const c of cases) {
+    env.api.state.claimList = [
+      ...Array.from({ length: c.tees }, (_, i) => ({
+        sku: `OMR-05-TEE-${i}`,
+        name: "Tee",
+        category: "shirts",
+        colorway: "Obsidian Black",
+        price: 40,
+        sizeLabel: "L"
+      })),
+      ...c.others.map((p, i) => ({
+        sku: `OMR-SET-${i}`,
+        name: "Set",
+        category: "sets",
+        colorway: "Obsidian Black",
+        price: p,
+        sizeLabel: "L"
+      }))
+    ];
+    const res = env.api.computeClaimTotals();
+    assert.equal(res.total, c.total, `Total mismatch for ${c.tees} tees`);
+    assert.equal(res.savings, c.savings, `Savings mismatch for ${c.tees} tees`);
+  }
+  env.api.state.claimList = [];
+  return "8/8 bundle combinations verified";
+});
+
+record("04. Quoted CSV Parser, Unknown Preset Fallback & XSS Escaping", () => {
+  const cols = env.api.parseCsvLine('OMR-99,"Omerta ""Vault"" Tee, Vol. 1",shirts,UNKNOWN_PRESET,"Ash, Grey",45,1,2,3,4,0');
+  assert.equal(cols[0], "OMR-99");
+  assert.equal(cols[1], 'Omerta "Vault" Tee, Vol. 1');
+  assert.equal(cols[4], "Ash, Grey");
+
+  const fallbackPreset = env.api.getPreset({ preset: "NON_EXISTENT_SHEET_VALUE" });
+  assert.equal(fallbackPreset, env.api.BLANK_PRESETS.TEE_240, "Unknown preset must fall back to TEE_240 without crashing");
+  assert.match(fallbackPreset.label, /240 GSM/);
+
+  const xssPayload = `<img src=x onerror="alert('xss')">`;
+  const escaped = env.api.escapeHtml(xssPayload);
+  assert.ok(!escaped.includes("<img"), "escapeHtml must neutralize raw HTML tags");
+
+  // Verify measurement table labels WAIST for Denim/Cargo and CHEST for Tees/Hoodies
+  env.api.renderMeasurements({
+    sku: "OMR-DENIM-TEST",
+    name: "Denim Test",
+    category: "sets",
+    preset: "DENIM_14OZ",
+    colorway: "Obsidian Black",
+    price: 140,
+    stock: { S: 1, M: 1, L: 1, XL: 1, "2XL": 1 },
+    placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+  });
+  const denimTable = env.doc.getElementById("measureTable").innerHTML;
+  assert.ok(denimTable.includes("WAIST (IN)"), "Denim preset must display WAIST header");
+  assert.ok(denimTable.includes("INSEAM (IN)"), "Denim preset must display INSEAM header");
+
+  env.api.openModal("OMR-02-HD");
+  const hdyTable = env.doc.getElementById("measureTable").innerHTML;
+  assert.ok(hdyTable.includes("CHEST (IN)"), "Hoodie must display CHEST header");
+  return "Quoted CSV, preset fallback, XSS escaping, and WAIST/CHEST headers verified";
+});
+
+record("05. Platform-Aware SMS Deep Links & IG DM Auto-Copy", () => {
+  const iosVm = loadCatalogVm("Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X)");
+  const androidVm = loadCatalogVm("Mozilla/5.0 (Linux; Android 15; Pixel 9)");
+
+  const iosHref = iosVm.api.buildSmsHref("+15553039000", "HELLO 3039");
+  const andHref = androidVm.api.buildSmsHref("+15553039000", "HELLO 3039");
+  assert.equal(iosHref, "sms:+15553039000?&body=HELLO%203039");
+  assert.equal(andHref, "sms:+15553039000?body=HELLO%203039");
+
+  iosVm.api.state.claimList = [
+    { sku: "OMR-05-TEE", name: "Heavyweight Box Tee", category: "shirts", colorway: "Obsidian Black", price: 40, sizeLabel: "L" }
+  ];
+  iosVm.doc.getElementById("dmInstagramLink").click();
+  assert.match(iosVm.getClipboard(), /OMERTA 3039 \/\/ CLAIM INQUIRY/);
+  assert.match(iosVm.getClipboard(), /OMR-05-TEE/);
+  return "iOS (?&body=) + Android (?body=) SMS links and IG DM clipboard copy verified";
+});
+
+record("06. PWA Manifest, Icons, Service Worker & Zero Dead Local Assets", () => {
+  const manifestPath = path.join(ROOT, "manifest.webmanifest");
+  assert.ok(fs.existsSync(manifestPath), "manifest.webmanifest missing");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
+
+  const expectedPngs = [
+    ["images/icon-192.png", 192, 192],
+    ["images/icon-512.png", 512, 512],
+    ["images/apple-touch-icon.png", 180, 180]
+  ];
+  for (const [rel, w, h] of expectedPngs) {
+    const full = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(full), `Missing image asset: ${rel}`);
+    const dim = readPngSize(full);
+    assert.equal(dim.width, w, `${rel} width != ${w}`);
+    assert.equal(dim.height, h, `${rel} height != ${h}`);
+  }
+
+  const ogPath = path.join(ROOT, "images/og-preview.jpg");
+  assert.ok(fs.existsSync(ogPath), "Missing image asset: images/og-preview.jpg");
+  const ogDim = readJpegSize(ogPath);
+  assert.equal(ogDim.width, 1200, `og-preview.jpg width != 1200 (${ogDim.width})`);
+  assert.equal(ogDim.height, 630, `og-preview.jpg height != 630 (${ogDim.height})`);
+
+  const swPath = path.join(ROOT, "sw.js");
+  assert.ok(fs.existsSync(swPath), "sw.js missing");
+  const swCode = fs.readFileSync(swPath, "utf8");
+  new vm.Script(swCode, { filename: "sw.js" });
+
+  // Verify every CORE_ASSETS entry in sw.js exists on disk
+  const swAssetRe = /"(\.\/[^"]+)"/g;
+  let swMatch;
+  let swChecked = 0;
+  while ((swMatch = swAssetRe.exec(swCode)) !== null) {
+    const rel = swMatch[1] === "./" ? "index.html" : swMatch[1];
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `sw.js precache asset missing on disk: ${swMatch[1]}`);
+    swChecked++;
+  }
+
+  // Verify index.html has zero broken ./fonts/ 404 references and every static ./ local asset exists
+  assert.ok(!env.html.includes("./fonts/"), "index.html still contains broken ./fonts/ network URLs");
+  const refRe = /(?:href|src|content)="(\.\/[^"${?#]+)"/g;
+  let m;
+  let checked = 0;
+  while ((m = refRe.exec(env.html)) !== null) {
+    const target = path.join(ROOT, m[1]);
+    assert.ok(fs.existsSync(target), `Broken relative asset reference in index.html: ${m[1]}`);
+    checked++;
+  }
+  return `Manifest, sw.js (${swChecked} precache files), 4 icon/OG dimensions, and ${checked} HTML asset links verified`;
+});
+
+record("07. Convert-CatalogImages.ps1 End-to-End 4:5 Crop (Wide 16:9 + Tall 9:16)", () => {
+  const pyCandidates = [
+    "P:\\03_System_And_Tools\\_SYSTEM_DO_NOT_TOUCH\\venv\\Scripts\\python.exe",
+    "C:\\Python315\\python.exe",
+    "python"
+  ];
+  const pyExe = pyCandidates.find(p => p === "python" || fs.existsSync(p));
+  assert.ok(pyExe, "No Python runtime found for image test");
+
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "omerta-cat-img-"));
+  const inDir = path.join(tmpBase, "raw");
+  const outDir = path.join(tmpBase, "out");
+  fs.mkdirSync(inDir, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  try {
+    // Generate synthetic wide (1600x900) and tall (900x1600) test photos
+    const genPy = [
+      "import sys",
+      "from PIL import Image",
+      "in_dir = sys.argv[1]",
+      "Image.new('RGB', (1600, 900), (18, 18, 22)).save(in_dir + '/omr-01-set-front.png')",
+      "Image.new('RGB', (900, 1600), (24, 24, 28)).save(in_dir + '/omr-05-tee-back.jpg', quality=92)"
+    ].join("\n");
+    execFileSync(pyExe, ["-c", genPy, inDir], { stdio: "pipe" });
+
+    const psScript = path.join(ROOT, "scripts", "Convert-CatalogImages.ps1");
+    execFileSync(
+      "powershell.exe",
+      ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", psScript, "-InputDir", inDir, "-OutputDir", outDir, "-MaxWidth", "1000", "-Crop4x5"],
+      { stdio: "pipe" }
+    );
+
+    const checkPy = [
+      "import json, sys",
+      "from PIL import Image",
+      "out_dir = sys.argv[1]",
+      "im1 = Image.open(out_dir + '/omr-01-set-front.webp')",
+      "im2 = Image.open(out_dir + '/omr-05-tee-back.webp')",
+      "print(json.dumps({'wide': [im1.format, im1.width, im1.height], 'tall': [im2.format, im2.width, im2.height]}))"
+    ].join("\n");
+    const rawJson = execFileSync(pyExe, ["-c", checkPy, outDir], { encoding: "utf8" }).trim();
+    const parsed = JSON.parse(rawJson);
+
+    assert.deepEqual(parsed.wide, ["WEBP", 1000, 1250], `Wide crop must be 1000x1250 (4:5), got ${JSON.stringify(parsed.wide)}`);
+    assert.deepEqual(parsed.tall, ["WEBP", 900, 1125], `Tall crop must be 900x1125 (4:5), got ${JSON.stringify(parsed.tall)}`);
+    return `Wide -> 1000x1250 WEBP (4:5), Tall -> 900x1125 WEBP (4:5)`;
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Print Summary & Exit Code
+// ---------------------------------------------------------------------------
+let failed = 0;
+console.log("=== OMERTA 3039 MOBILE CATALOG VERIFICATION SUITE ===");
+for (const r of results) {
+  if (r.ok) {
+    console.log(`[PASS] ${r.name} :: ${r.detail}`);
+  } else {
+    failed++;
+    console.error(`[FAIL] ${r.name}\n${r.detail}`);
+  }
+}
+console.log(`=== RESULT: ${results.length - failed}/${results.length} PASSED ===`);
+process.exit(failed === 0 ? 0 : 1);

@@ -1,0 +1,21 @@
+﻿# Netlify local CLI cache (keep root netlify.toml tracked)
+.netlify/
+
+# Node
+node_modules/
+.npm-cache/
+npm-debug.log*
+yarn-error.log*
+
+# Backups & temp files
+*.bak
+*.bak_*
+*.tmp
+*.log
+
+# OS & editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
