@@ -3,14 +3,14 @@
     1-Click Web Mockup Sync for the OMERTA 3039 PWA catalog.
 
 .DESCRIPTION
-    Scans exported SKU folders under D:\3039 DTF Exports\Web_Mockups (or -SourceRoot),
+    Scans exported SKU folders under D:\_MOCKUPS\Web_Mockups (or -SourceRoot),
     copies .webp views (front, back, detail) into images\ with lowercase filenames,
     non-destructively merges SKU metadata into catalog.json (UTF-8 without BOM),
     and runs tests\verify_catalog.mjs as an automated release gate.
 
 .PARAMETER SourceRoot
     Root directory containing exported <SKU> folders with product.json manifests.
-    Defaults to "D:\3039 DTF Exports\Web_Mockups".
+    Defaults to "D:\_MOCKUPS\Web_Mockups".
 
 .PARAMETER Sku
     Optional single SKU folder to sync (e.g., "OMR-08-TEE"). If omitted, scans all
@@ -25,7 +25,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$SourceRoot = "D:\3039 DTF Exports\Web_Mockups",
+    [string]$SourceRoot = "D:\_MOCKUPS\Web_Mockups",
     [string]$Sku = "",
     [switch]$DryRun,
     [switch]$Deploy
