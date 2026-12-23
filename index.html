@@ -2437,7 +2437,7 @@
         <button class="icon-btn" id="downloadCatalogQrBtn" type="button">DOWNLOAD CATALOG QR PNG</button>
       </div>
       <div>
-        <div style="color:var(--accent);margin-bottom:6px;">ASSET HEALTH AUDITOR (./images/[sku]-(front|back|detail).webp)</div>
+        <div style="color:var(--accent);margin-bottom:6px;">ASSET HEALTH AUDITOR (LIVE catalog.json IMAGE PATHS)</div>
         <div class="ops-grid" id="opsAssetGrid"></div>
       </div>
       <div>
@@ -3397,36 +3397,46 @@
       return out;
     }
 
+    let catalogJsonSynced = false;
+    let activeLocalSyncPromise = null;
+
     async function syncLocalCatalogJson() {
       if (CONFIG.googleSheetCsvUrl) return;
-      try {
-        const res = await fetch("./catalog.json", { cache: "no-store" });
-        if (!res || !res.ok) return;
-        const data = await res.json();
-        const items = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
-        if (items.length) {
-          INVENTORY = items.map(item => ({
-            ...item,
-            price: (item.price === null || item.price === undefined) ? 0 : Number(item.price),
-            stock: item.stock || { S: 0, M: 0, L: 0, XL: 0, "2XL": 0 }
-          }));
-          renderFilters();
-          renderGrid();
-          renderFeaturedStrip();
-          updateStructuredData();
-          if (document.getElementById("opsModal")?.classList.contains("open")) {
-            openOpsConsole();
-          }
-          if (typeof applyRouteFromLocation === "function") {
-            const h = (location.hash || "").replace(/^#/, "");
-            if (h && INVENTORY.some(i => i.sku === decodeURIComponent(h))) {
-              applyRouteFromLocation();
+      if (activeLocalSyncPromise) return activeLocalSyncPromise;
+      activeLocalSyncPromise = (async () => {
+        try {
+          const res = await fetch("./catalog.json", { cache: "no-store" });
+          if (!res || !res.ok) return;
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+          if (items.length) {
+            INVENTORY = items.map(item => ({
+              ...item,
+              price: (item.price === null || item.price === undefined) ? 0 : Number(item.price),
+              stock: item.stock || { S: 0, M: 0, L: 0, XL: 0, "2XL": 0 }
+            }));
+            catalogJsonSynced = true;
+            renderFilters();
+            renderGrid();
+            renderFeaturedStrip();
+            updateStructuredData();
+            if (document.getElementById("opsModal")?.classList.contains("open")) {
+              renderOpsConsoleContents();
+            }
+            if (typeof applyRouteFromLocation === "function") {
+              const h = (location.hash || "").replace(/^#/, "");
+              if (h && INVENTORY.some(i => i.sku === decodeURIComponent(h))) {
+                applyRouteFromLocation();
+              }
             }
           }
+        } catch (_err) {
+          // Silently keep embedded Drop 01 INVENTORY fallback
+        } finally {
+          activeLocalSyncPromise = null;
         }
-      } catch (_err) {
-        // Silently keep embedded Drop 01 INVENTORY fallback
-      }
+      })();
+      return activeLocalSyncPromise;
     }
 
     async function syncGoogleSheet() {
@@ -3487,7 +3497,7 @@
     // =========================================================================
     // 12. OWNER OPS CONSOLE & ISO/IEC 18004 QR PNG GENERATOR
     // =========================================================================
-    function openOpsConsole() {
+    function renderOpsConsoleContents() {
       const grid = document.getElementById("opsAssetGrid");
       grid.innerHTML = "";
       INVENTORY.forEach(item => {
@@ -3504,7 +3514,7 @@
           const line = document.createElement("div");
           line.textContent = `${ang}: CHECKING...`;
           const img = new Image();
-          img.onload = () => { line.textContent = `${ang}: FOUND`; line.className = "status-ok"; };
+          img.onload = () => { line.textContent = `${ang}: OK`; line.className = "status-ok"; };
           img.onerror = () => { line.textContent = `${ang}: MISSING`; line.className = "status-miss"; };
           img.src = (item.images && item.images[ang]) ? item.images[ang] : `./images/${safeSkuFile}-${ang}.webp`;
           card.appendChild(line);
@@ -3516,6 +3526,13 @@
       document.getElementById("opsQrSkuSelect").innerHTML = INVENTORY
         .map(i => `<option value="${escapeHtml(i.sku)}">${escapeHtml(i.sku)} — ${escapeHtml(i.name)}</option>`)
         .join("");
+    }
+
+    async function openOpsConsole() {
+      if (!catalogJsonSynced && !CONFIG.googleSheetCsvUrl && typeof fetch === "function") {
+        await syncLocalCatalogJson();
+      }
+      renderOpsConsoleContents();
       document.getElementById("opsModal").classList.add("open");
       syncBodyScrollLock();
     }
@@ -4316,19 +4333,28 @@
       if (hdrEl) new ResizeObserver(syncHeaderHeight).observe(hdrEl);
     }
     saveClaimList();
-    renderFilters();
-    renderGrid();
-    renderFeaturedStrip();
-    updateStructuredData();
+    const isLiveHttp = typeof fetch === "function" && (location.protocol === "http:" || location.protocol === "https:") && !CONFIG.googleSheetCsvUrl && typeof window.matchMedia === "function";
+    if (!isLiveHttp) {
+      renderFilters();
+      renderGrid();
+      renderFeaturedStrip();
+      updateStructuredData();
+    }
     const localSyncPromise = syncLocalCatalogJson();
+    if (localSyncPromise && typeof localSyncPromise.finally === "function") {
+      localSyncPromise.finally(() => {
+        if (!catalogJsonSynced) {
+          renderFilters();
+          renderGrid();
+          renderFeaturedStrip();
+          updateStructuredData();
+        }
+      });
+    }
     syncGoogleSheet();
 
     if (new URLSearchParams(location.search).get("owner") === "1") {
-      if (localSyncPromise && typeof localSyncPromise.finally === "function") {
-        localSyncPromise.finally(() => openOpsConsole());
-      } else {
-        openOpsConsole();
-      }
+      openOpsConsole();
     }
     applyRouteFromLocation();
     window.addEventListener("hashchange", applyRouteFromLocation);
