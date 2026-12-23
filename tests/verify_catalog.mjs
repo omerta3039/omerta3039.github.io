@@ -807,6 +807,56 @@ record("07. Convert-CatalogImages.ps1 End-to-End 4:5 Crop (Wide 16:9 + Tall 9:16
   }
 });
 
+function verifyAdSenseAndSwBypass() {
+  const expectedAdsLine = "google.com, pub-5263556147642644, DIRECT, f08c47fec0942fa0";
+  const adsCandidates = [
+    path.join(ROOT, "ads.txt"),
+    path.join(ROOT, "public", "ads.txt")
+  ];
+  const adsPath = adsCandidates.find((p) => fs.existsSync(p));
+  assert.ok(adsPath, "ads.txt missing in published root (./ads.txt or public/ads.txt)");
+  const adsContent = fs.readFileSync(adsPath, "utf8").replace(/^\uFEFF/, "").trim();
+  assert.equal(adsContent, expectedAdsLine, `ads.txt content mismatch: got "${adsContent}"`);
+
+  const swPath = path.join(ROOT, "sw.js");
+  assert.ok(fs.existsSync(swPath), "sw.js missing");
+  const swCode = fs.readFileSync(swPath, "utf8");
+
+  assert.match(
+    swCode,
+    /pathname\s*===\s*['"]\/ads\.txt['"]/,
+    "sw.js must explicitly bypass pathname === '/ads.txt'"
+  );
+
+  const requiredBypassHosts = [
+    "googlesyndication.com",
+    "doubleclick.net",
+    "googleadservices.com",
+    "adtrafficquality.google"
+  ];
+  for (const host of requiredBypassHosts) {
+    assert.ok(swCode.includes(host), `sw.js missing AdSense bypass host: ${host}`);
+  }
+
+  const precacheArrayRe = /const\s+[A-Z0-9_]*ASSETS[A-Z0-9_]*\s*=\s*\[([\s\S]*?)\];/g;
+  let arrayMatch;
+  let checkedArrays = 0;
+  while ((arrayMatch = precacheArrayRe.exec(swCode)) !== null) {
+    checkedArrays++;
+    assert.ok(
+      !/ads\.txt/i.test(arrayMatch[1]),
+      "sw.js must not list ads.txt inside any precache asset array"
+    );
+  }
+  assert.ok(checkedArrays > 0, "Expected at least one precache asset array in sw.js");
+
+  const passMsg = "PASS: Check 8 - ads.txt and sw.js AdSense bypass verified";
+  console.log(passMsg);
+  return passMsg;
+}
+
+record("08. AdSense ads.txt & Service Worker Bypass", verifyAdSenseAndSwBypass);
+
 // ---------------------------------------------------------------------------
 // Print Summary & Exit Code
 // ---------------------------------------------------------------------------

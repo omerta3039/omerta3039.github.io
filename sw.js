@@ -1,4 +1,12 @@
-const CACHE_NAME = "omerta-3039-catalog-v7";
+const CACHE_NAME = "omerta-3039-catalog-v8";
+const AD_BYPASS_HOSTS = [
+  'googlesyndication.com',
+  'doubleclick.net',
+  'googleadservices.com',
+  'adtrafficquality.google',
+  'googletagservices.com',
+  'fundingchoicesmessages.google.com',
+];
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -26,9 +34,12 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (url.pathname === '/ads.txt') return;
+  if (AD_BYPASS_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith(`.${h}`))) return;
+
   const req = event.request;
   if (req.method !== "GET") return;
-  const url = new URL(req.url);
 
   // Network-first with offline cache fallback for HTML navigation, live CSV, and catalog.json
   if (
