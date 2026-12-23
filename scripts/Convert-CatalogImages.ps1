@@ -88,12 +88,32 @@ import sys
 from PIL import Image, ImageOps
 
 src, dst, max_w, qual, crop_4x5 = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5] == '1'
-im = ImageOps.exif_transpose(Image.open(src)).convert('RGBA')
+raw = ImageOps.exif_transpose(Image.open(src))
+has_alpha = ('A' in raw.getbands())
+im = raw.convert('RGBA')
 w, h = im.size
 if crop_4x5:
     tw = min(w, max_w)
     th = int(round(tw * 1.25))
-    im = ImageOps.fit(im, (tw, th), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    a = im.getchannel('A')
+    corners = [a.getpixel((0, 0)), a.getpixel((w - 1, 0)), a.getpixel((0, h - 1)), a.getpixel((w - 1, h - 1))]
+    if has_alpha and min(corners) < 16:
+        # Transparent garment cutout: trim to garment silhouette and fit uniformly inside 88% of 4:5 canvas (never crop sleeves)
+        bbox = a.point(lambda p: 255 if p > 12 else 0).getbbox()
+        if bbox:
+            im = im.crop(bbox)
+        tw = max_w
+        th = int(round(tw * 1.25))
+        pad_w = int(round(tw * 0.88))
+        pad_h = int(round(th * 0.88))
+        im.thumbnail((pad_w, pad_h), Image.Resampling.LANCZOS)
+        canvas = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+        ox = (tw - im.width) // 2
+        oy = (th - im.height) // 2
+        canvas.paste(im, (ox, oy), im)
+        im = canvas
+    else:
+        im = ImageOps.fit(im, (tw, th), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
 else:
     nw = min(w, max_w)
     nh = max(1, int(round(h * (nw / float(w)))))

@@ -1,7 +1,8 @@
-const CACHE_NAME = "omerta-3039-catalog-v1";
+const CACHE_NAME = "omerta-3039-catalog-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./catalog.json",
   "./manifest.webmanifest",
   "./inventory-template.csv",
   "./images/og-preview.jpg",
@@ -29,8 +30,15 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Network-first with offline cache fallback for live Google Sheets CSV sync
-  if (url.hostname.includes("google") || url.pathname.endsWith(".csv")) {
+  // Network-first with offline cache fallback for HTML navigation, live CSV, and catalog.json
+  if (
+    req.mode === "navigate" ||
+    url.pathname === "/" ||
+    url.pathname.endsWith(".html") ||
+    url.hostname.includes("google") ||
+    url.pathname.endsWith(".csv") ||
+    url.pathname.endsWith("/catalog.json")
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {

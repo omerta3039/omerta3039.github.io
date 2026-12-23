@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,44 +8,97 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="OMERTA 3039">
-  <title>OMERTA 3039 — Drop 01 Catalog</title>
-  <meta name="description" content="OMERTA 3039 — Silence is the uniform. View-only streetwear lookbook &amp; live inventory catalog. 904 · Local pickup &amp; shipping available.">
+  <title>Omerta 3039 | Heavyweight Bootleg Streetwear</title>
+  <meta name="description" content="Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. Oversized boxy cuts, vintage washes, and DTF halftone graphics.">
+  <link rel="canonical" href="https://omerta3039.shop/">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./images/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
-  <meta property="og:title" content="OMERTA 3039 — Drop 01 Catalog">
-  <meta property="og:description" content="Silence is the uniform. View-only streetwear lookbook &amp; live inventory catalog. 904 · Local pickup &amp; shipping available.">
+  <meta property="og:title" content="Omerta 3039 | Heavyweight Bootleg Streetwear">
+  <meta property="og:description" content="Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. Order via SMS (904) 701-1914 or DM @Omerta3039.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omerta3039.shop/">
   <meta property="og:image" content="./images/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OMERTA 3039 — Drop 01 Catalog">
-  <meta name="twitter:description" content="Silence is the uniform. 904 · Local pickup &amp; shipping available.">
+  <meta name="twitter:title" content="Omerta 3039 | Heavyweight Bootleg Streetwear">
+  <meta name="twitter:description" content="Jacksonville, FL heavyweight bootleg streetwear. 270–420 GSM tees, 420–500 GSM hoodies, pressed in-house.">
   <meta name="twitter:image" content="./images/og-preview.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json" id="omertaJsonLd">{}</script>
   <style>
-    @font-face {
-      font-family: 'UNUTTERABLE';
-      src: local('UNUTTERABLE'), local('Unutterable');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: #0B0B0D;
+      --bg-secondary: #22211E;
+      --bg-surface: #141418;
+      --bg-muted: #231715;
+      --hero-grad-top: #161619;
+      --hero-copy-bg: rgba(11, 11, 13, 0.88);
+      --text-primary: #ECECE9;
+      --text-bone: #E8D8B0;
+      --text-muted: #A1A198;
+      --primary: #C8341F;
+      --primary-hover: #DC3D26;
+      --primary-fg: #FFFFFF;
+      --accent: #E8D8B0;
+      --border: #414141;
+      --border-subtle: rgba(245, 245, 245, 0.14);
+      --img-outline: rgba(255, 255, 255, 0.08);
+      --status-ok: #10B981;
+      --status-warn: #F59E0B;
+      --status-err: #EF4444;
+      --font-heading: 'Anton', Impact, 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --container-max: 1248px;
+      --header-h: 68px;
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --easing: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    :root {
-      --bg-canvas: #0B0B0D;
-      --bg-surface: #161618;
-      --bg-surface-2: #1E1E22;
-      --text-primary: #F4F4F2;
-      --text-bone: #EDE6D6;
-      --text-muted: rgba(244, 244, 242, 0.58);
-      --accent-lime: #BFFF00;
-      --accent-plum: #6E4C6E;
-      --border-hairline: rgba(244, 244, 242, 0.12);
-      --border-strong: rgba(244, 244, 242, 0.24);
-      --font-display: 'UNUTTERABLE', 'Impact', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    [data-theme="light"] {
+      --bg-canvas: #F4F1EA;
+      --bg-secondary: #E7E2D6;
+      --bg-surface: #FAF8F3;
+      --bg-muted: #EFE5E1;
+      --hero-grad-top: #ECE7DC;
+      --hero-copy-bg: rgba(250, 248, 243, 0.92);
+      --text-primary: #141413;
+      --text-bone: #3D3528;
+      --text-muted: #52514B;
+      --primary: #A82816;
+      --primary-hover: #8E1F10;
+      --primary-fg: #FFFFFF;
+      --accent: #7A1D10;
+      --border: #3A3935;
+      --border-subtle: rgba(20, 20, 19, 0.16);
+      --img-outline: rgba(20, 20, 19, 0.12);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg-canvas: #F4F1EA;
+        --bg-secondary: #E7E2D6;
+        --bg-surface: #FAF8F3;
+        --bg-muted: #EFE5E1;
+        --hero-grad-top: #ECE7DC;
+        --hero-copy-bg: rgba(250, 248, 243, 0.92);
+        --text-primary: #141413;
+        --text-bone: #3D3528;
+        --text-muted: #52514B;
+        --primary: #A82816;
+        --primary-hover: #8E1F10;
+        --primary-fg: #FFFFFF;
+        --accent: #7A1D10;
+        --border: #3A3935;
+        --border-subtle: rgba(20, 20, 19, 0.16);
+        --img-outline: rgba(20, 20, 19, 0.12);
+      }
     }
 
     *, *::before, *::after {
@@ -58,6 +111,7 @@
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
@@ -67,7 +121,16 @@
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
     }
 
     button, input, select {
@@ -82,8 +145,25 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-lime);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -97,271 +177,898 @@
       }
     }
 
-    /* Header */
+    /* Brutalist Display & Halftone Motifs */
+    .font-heading {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .misprint {
+      text-shadow: 4px 3px 0 var(--primary);
+    }
+
+    .dot-edge-top {
+      position: relative;
+    }
+
+    .dot-edge-top::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 22px;
+      background: radial-gradient(circle, var(--primary) 1.1px, transparent 1.7px) 3px 4px / 7px 7px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .dot-edge-bottom {
+      position: relative;
+    }
+
+    .dot-edge-bottom::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 14px;
+      background: radial-gradient(circle, var(--primary) 1.1px, transparent 1.7px) 3px 2px / 7px 7px;
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 0;
+      border: 2px solid transparent;
+      transition: background var(--duration-fast) var(--easing),
+                  color var(--duration-fast) var(--easing),
+                  box-shadow var(--duration-fast) var(--easing),
+                  transform var(--duration-fast) var(--easing),
+                  border-color var(--duration-fast) var(--easing);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-canvas);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .btn-subtle {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-dark-on-red {
+      background: var(--bg-canvas);
+      border-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .btn-dark-on-red:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Fixed Header */
     .site-header {
-      border-bottom: 1px solid var(--border-hairline);
-      background: rgba(11, 11, 13, 0.94);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      background: var(--bg-canvas);
+      border-bottom: 2px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
     }
 
     .header-inner {
-      max-width: 1440px;
+      max-width: var(--container-max);
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 0 12px;
+      min-height: 64px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 12px;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 0 28px;
+        min-height: 72px;
+        gap: 12px;
+      }
     }
 
     .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      min-height: 44px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .brand-emblem {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .brand-text-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      gap: 1px;
     }
 
     .brand-wordmark {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
-      letter-spacing: 0.12em;
+      font-family: var(--font-heading);
+      font-size: clamp(1.18rem, 4.4vw, 1.5rem);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-primary);
       line-height: 1;
-      text-wrap: balance;
+      white-space: nowrap;
     }
 
     .brand-sub {
+      display: none;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
       text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .brand-sub {
+        display: block;
+      }
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 4px;
+      transition: color var(--duration-fast) var(--easing);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      max-width: 100%;
     }
 
     .sync-pill {
+      display: none;
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      padding: 5px 9px;
-      border: 1px solid var(--border-hairline);
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
       background: var(--bg-surface);
-      color: var(--text-bone);
+      color: var(--accent);
       white-space: nowrap;
     }
 
     .sync-pill.live {
-      border-color: rgba(191, 255, 0, 0.45);
-      color: var(--accent-lime);
+      border-color: var(--status-ok);
+      color: var(--status-ok);
+    }
+
+    @media (min-width: 1120px) {
+      .sync-pill {
+        display: inline-flex;
+      }
     }
 
     .claim-trigger {
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent);
+      color: var(--accent);
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      min-height: 44px;
-      padding: 10px 14px;
-      background: var(--accent-lime);
-      color: #0B0B0D;
+      font-size: 0.76rem;
       font-weight: 700;
-      border: 1px solid var(--accent-lime);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       white-space: nowrap;
+      transition: box-shadow var(--duration-fast) var(--easing);
     }
 
     .claim-trigger:hover {
-      filter: brightness(0.92);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .install-btn {
+      display: none;
+    }
+
+    .install-btn.ready {
+      display: inline-flex;
+    }
+
+    .menu-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--bg-canvas);
+      border-bottom: 2px solid var(--border);
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 49;
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    /* WCAG 2.2 AA Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 200;
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 2px solid var(--accent);
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Unified Hero + Built In-House Section */
+    .home-hero {
+      position: relative;
+      padding-top: calc(var(--header-h) + 32px);
+      padding-bottom: 52px;
+      background:
+        radial-gradient(ellipse 60% 55% at 72% 24%, rgba(200, 52, 31, 0.16), transparent 65%),
+        linear-gradient(180deg, var(--hero-grad-top) 0%, var(--bg-canvas) 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 40px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 6px 12px;
+      width: fit-content;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 11vw, 5.1rem);
+      line-height: 0.94;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .hero-copy-box {
+      background: var(--hero-copy-bg);
+      border-left: 3px solid var(--primary);
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      max-width: 60ch;
+    }
+
+    .hero-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-proof-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .proof-tile {
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .proof-tile strong {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-tile span {
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-shot {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      text-decoration: none;
+      overflow: hidden;
+      transition: border-color var(--duration-fast) var(--easing), box-shadow var(--duration-fast) var(--easing);
+    }
+
+    .hero-shot:hover {
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .hero-shot-media {
+      aspect-ratio: 4 / 5;
+      background: var(--bg-secondary);
+      outline: 1px solid var(--img-outline);
+      outline-offset: -1px;
+      overflow: hidden;
+    }
+
+    .hero-shot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-shot-meta {
+      padding: 8px 10px;
+      border-top: 2px solid var(--border);
+      background: var(--bg-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Featured Drop Strip on Home */
+    .featured-section {
+      padding: 52px 0;
+      background: var(--bg-secondary);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .featured-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .featured-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .featured-card {
+      border: 2px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color var(--duration-fast) var(--easing), box-shadow var(--duration-fast) var(--easing);
+    }
+
+    .featured-card:hover {
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .featured-card-media {
+      aspect-ratio: 4 / 5;
+      background: var(--bg-secondary);
+      outline: 1px solid var(--img-outline);
+      outline-offset: -1px;
+      overflow: hidden;
+    }
+
+    .featured-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .featured-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .featured-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdp-policy-note {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pdp-policy-note strong {
+      color: var(--accent);
+    }
+
+    /* Catalog Intro & Bundle Box */
+    .catalog-intro {
+      padding: 56px 0 36px;
+      background: var(--bg-canvas);
+      border-top: 2px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-primary);
+      max-width: 62ch;
+      margin-bottom: 12px;
+    }
+
+    .spec-line {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 22px;
+      max-width: 70ch;
+    }
+
+    .catalog-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .bundle-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .bundle-card-title {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 768px) {
+      .bundle-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
     }
 
     /* Sticky Filter Bar */
     .filter-bar {
       position: sticky;
-      top: var(--header-h, 69px);
+      top: var(--header-h);
       z-index: 35;
-      background: rgba(11, 11, 13, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-secondary);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 0;
     }
 
     .filter-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 10px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .filter-row {
+    .filter-scroll-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    @media (min-width: 900px) {
+      .filter-scroll-hint {
+        display: none;
+      }
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) var(--bg-canvas);
+    }
+
+    .cat-tab {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--duration-fast) var(--easing), border-color var(--duration-fast) var(--easing);
+    }
+
+    .cat-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cat-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .filter-meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 8px 16px;
+      font-size: 0.86rem;
     }
 
-    .tab-group, .pill-group {
+    .filter-count {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .refine-row {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .refine-row.open {
+      display: flex;
+    }
+
+    @media (min-width: 768px) {
+      .refine-row {
+        display: flex;
+      }
+    }
+
+    .refine-toggle-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      border: 1px solid var(--accent);
+      background: var(--bg-canvas);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .refine-toggle-btn {
+        display: none;
+      }
+    }
+
+    .pill-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
 
-    .cat-tab {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      min-height: 44px;
-      padding: 10px 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .cat-tab.active {
-      background: var(--text-primary);
-      color: #0B0B0D;
-      border-color: var(--text-primary);
-      font-weight: 700;
-    }
-
     .filter-pill {
+      min-height: 36px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      min-height: 44px;
-      min-width: 44px;
-      padding: 10px 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-hairline);
-      background: transparent;
-      color: var(--text-muted);
     }
 
     .filter-pill.active {
-      border-color: var(--accent-lime);
-      color: var(--accent-lime);
-      background: rgba(191, 255, 0, 0.08);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(232, 216, 176, 0.1);
     }
 
     .swatch-dot {
-      width: 44px;
-      height: 44px;
-      padding: 11px;
-      border-radius: 50%;
-      background-clip: content-box;
-      border: 1px solid rgba(244, 244, 242, 0.25);
-      position: relative;
-      transition: transform 0.12s ease;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--border);
+      padding: 0;
     }
 
     .swatch-dot.active {
-      outline: 2px solid var(--accent-lime);
-      outline-offset: 2px;
-      transform: scale(1.06);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--primary);
     }
 
-    /* Bundle Anchor Strip */
-    .bundle-anchor {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 8px 16px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-bone);
-    }
-
-    .bundle-anchor strong {
-      color: var(--accent-lime);
-    }
-
-    /* Main Grid */
+    /* Catalog Grid & Cards */
     .catalog-main {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
+      padding: 28px 0 64px;
     }
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
     @media (min-width: 640px) {
       .catalog-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 20px;
       }
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 1024px) {
       .catalog-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+        gap: 24px;
       }
     }
 
     .product-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 2px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      position: relative;
-      transition: border-color 0.18s ease;
-    }
-
-    .product-card:hover {
-      border-color: var(--border-strong);
+      gap: 12px;
+      min-width: 0;
     }
 
     .card-media {
       position: relative;
-      width: 100%;
       aspect-ratio: 4 / 5;
-      background: #101013;
+      background: var(--bg-secondary);
       overflow: hidden;
       cursor: pointer;
+      outline: 1px solid var(--img-outline);
+      outline-offset: -1px;
     }
 
     .card-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      outline: 1px solid rgba(255, 255, 255, 0.08);
-      outline-offset: -1px;
+      object-fit: contain;
     }
 
     .svg-fallback {
@@ -371,356 +1078,574 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      gap: 10px;
+      padding: 20px;
       text-align: center;
-      background: radial-gradient(circle at 50% 35%, #1c1c21 0%, #0d0d10 100%);
     }
 
     .svg-fallback svg {
-      width: 58%;
-      max-width: 165px;
+      width: 68%;
+      max-width: 200px;
       height: auto;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
     }
 
     .svg-fallback-file {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
       word-break: break-all;
     }
 
-    /* Live Tactical HUD Overlay */
-    .hud-overlay {
+    .scarcity-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      right: 10px;
-      max-width: 240px;
-      background: rgba(11, 11, 13, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(237, 230, 214, 0.22);
-      padding: 8px 10px;
-      pointer-events: none;
       z-index: 4;
-      transition: opacity 0.15s ease;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: rgba(14, 14, 13, 0.9);
+      color: var(--accent);
+    }
+
+    .scarcity-badge.soldout {
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      background: var(--primary);
+    }
+
+    /* Optional HUD Overlay */
+    .hud-overlay {
+      position: absolute;
+      inset: 8px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px;
+      background: linear-gradient(to top, rgba(14, 14, 13, 0.82) 0%, transparent 45%);
+      transition: opacity var(--duration-fast) var(--easing);
     }
 
     body.hud-off .hud-overlay {
       opacity: 0;
-      visibility: hidden;
     }
-
-    .hud-corner {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-color: var(--text-bone);
-      border-style: solid;
-    }
-    .hud-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-    .hud-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
-    .hud-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
-    .hud-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
     .hud-price-row {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .hud-price {
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent-lime);
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      color: var(--accent);
     }
 
     .hud-bundle {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.56rem;
-      color: var(--text-bone);
-      background: rgba(110, 76, 110, 0.5);
-      padding: 1px 4px;
-      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 2px 6px;
+      font-size: 0.64rem;
     }
 
     .hud-sizes {
       display: flex;
-      flex-wrap: wrap;
       gap: 4px;
-      margin-bottom: 5px;
+      margin-top: 4px;
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.62rem;
+      font-size: 0.66rem;
     }
 
     .hud-size {
+      padding: 1px 5px;
+      border: 1px solid rgba(232, 216, 176, 0.35);
+      background: rgba(14, 14, 13, 0.7);
       color: var(--text-primary);
     }
 
     .hud-size.out {
-      color: rgba(244, 244, 242, 0.58);
+      opacity: 0.38;
       text-decoration: line-through;
     }
 
     .hud-meta {
+      margin-top: 4px;
       font-family: var(--font-mono);
-      font-size: 0.55rem;
-      letter-spacing: 0.08em;
-      color: var(--text-bone);
-      opacity: 0.85;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
     }
 
-    /* Scarcity Badge */
-    .scarcity-badge {
-      position: absolute;
-      bottom: 58px;
-      left: 10px;
-      z-index: 4;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      padding: 3px 7px;
-      text-transform: uppercase;
-      font-weight: 700;
-      pointer-events: none;
-    }
-
-    .scarcity-badge.low {
-      background: var(--accent-lime);
-      color: #0B0B0D;
-    }
-
-    .scarcity-badge.soldout {
-      background: rgba(110, 76, 110, 0.92);
-      color: var(--text-primary);
-    }
-
-    /* Angle Switcher on Card */
+    /* Card View Switcher (Below Image, Airo Style) */
     .angle-bar {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
       display: flex;
-      gap: 4px;
-      z-index: 5;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .angle-btn {
-      flex: 1;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.08em;
       min-height: 44px;
-      padding: 8px 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(11, 11, 13, 0.86);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-muted);
+      padding: 6px 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
+    .angle-btn:hover {
+      border-color: var(--accent);
+    }
+
     .angle-btn.active {
-      border-color: var(--accent-lime);
-      color: var(--accent-lime);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
     .card-body {
-      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       flex: 1;
-      cursor: pointer;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
     }
 
     .card-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      letter-spacing: 0.06em;
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-primary);
-      line-height: 1.15;
-      text-wrap: balance;
+      cursor: pointer;
+    }
+
+    .card-sku {
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
     }
 
     .card-price {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.82rem;
-      color: var(--accent-lime);
+      font-size: 1.25rem;
       font-weight: 700;
-      white-space: nowrap;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
 
     .card-spec {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
     }
 
     .color-chip {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1px solid rgba(244, 244, 242, 0.35);
-      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
+    }
+
+    .card-bundle-note {
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-bundle-note strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .card-prod-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .card-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .copy-feedback {
+      min-height: 18px;
+      font-size: 0.78rem;
+      color: var(--status-ok);
+      font-family: var(--font-mono);
     }
 
     .empty-state {
       grid-column: 1 / -1;
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 40px 20px;
       text-align: center;
-      padding: 56px 16px;
-      border: 1px dashed var(--border-hairline);
-      font-family: var(--font-mono);
-      color: var(--text-muted);
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    /* About Section */
+    .about-section {
+      background: var(--bg-secondary);
+      padding: 64px 0;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .about-copy {
+      max-width: 68ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    /* How To Order & Policies */
+    .howto-section {
+      padding: 64px 0;
+      background: var(--bg-canvas);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .step-card {
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .policy-box {
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .policy-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .policy-item h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .policy-item p {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* Size Charts Section */
+    .sizecharts-section {
+      padding: 56px 0 64px;
+      border-top: 2px solid var(--border);
+      background: var(--bg-canvas);
+    }
+
+    .charts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .chart-block {
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 18px;
+    }
+
+    .chart-block-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chart-block h3 {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      text-transform: uppercase;
+    }
+
+    .chart-block-meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .size-table,
+    .measure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      min-width: 320px;
+    }
+
+    .size-table th,
+    .size-table td,
+    .measure-table th,
+    .measure-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .size-table th,
+    .measure-table th {
+      background: var(--bg-secondary);
+      color: var(--accent);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Closing Red Banner */
+    .closing-banner {
+      position: relative;
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 64px 0;
+      overflow: hidden;
+    }
+
+    .closing-numeral {
+      position: absolute;
+      right: 16px;
+      bottom: -16px;
+      font-family: var(--font-heading);
+      font-size: clamp(6rem, 18vw, 12rem);
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 1.2px, transparent 1.8px) 0 0 / 6px 6px;
+      -webkit-background-clip: text;
+      background-clip: text;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--border-hairline);
-      padding: 28px 16px calc(40px + env(safe-area-inset-bottom, 0px));
-      text-align: center;
+      background: var(--bg-canvas);
+      border-top: 2px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr 1.4fr;
+      }
+    }
+
+    .footer-links {
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 10px;
     }
 
-    .site-footer a {
-      display: inline-flex;
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .footer-accent-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 2px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      min-height: 44px;
-      padding: 0 8px;
-    }
-
-    .toast-banner {
-      position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--accent-lime);
-      color: #0B0B0D;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 9px 14px;
-      border: 1px solid #0B0B0D;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .toast-banner.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
     .footer-mark {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      letter-spacing: 0.24em;
-      color: var(--text-bone);
+      font-family: var(--font-heading);
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      cursor: pointer;
       user-select: none;
-      cursor: default;
     }
 
-    .footer-meta {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-    }
-
-    .footer-meta a {
-      color: var(--text-primary);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    /* Modals & Slide-Over Drawer */
+    .modal-backdrop,
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 80;
+      z-index: 90;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      overflow-y: auto;
     }
 
-    .modal-backdrop.open {
+    .drawer-backdrop {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .modal-backdrop.open,
+    .drawer-backdrop.open {
       display: flex;
     }
 
     .modal-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       max-height: 92vh;
       overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--bg-canvas);
+      border: 2px solid var(--border);
       display: grid;
       grid-template-columns: 1fr;
+      animation: dialogIn 0.2s var(--easing);
     }
 
     @media (min-width: 820px) {
       .modal-panel {
-        grid-template-columns: 1fr 1.1fr;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      }
+    }
+
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-media-col {
+      background: var(--bg-secondary);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .modal-media-col {
+        border-bottom: none;
+        border-right: 2px solid var(--border);
       }
     }
 
     .modal-media {
       position: relative;
-      background: #0D0D10;
       aspect-ratio: 4 / 5;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    @media (min-width: 820px) {
-      .modal-media {
-        border-bottom: none;
-        border-right: 1px solid var(--border-hairline);
-      }
+      background: var(--bg-canvas);
+      outline: 1px solid var(--img-outline);
+      outline-offset: -1px;
+      overflow: hidden;
     }
 
     .modal-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
+      object-fit: contain;
     }
 
     .modal-content {
@@ -728,90 +1653,96 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
 
     .modal-sku {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent-lime);
-      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
     }
 
     .modal-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      letter-spacing: 0.06em;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      line-height: 1.02;
       text-transform: uppercase;
-      line-height: 1.1;
+      margin-top: 2px;
     }
 
-    .icon-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 6px 10px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface-2);
+    .modal-price {
+      font-size: 1.2rem;
+      font-weight: 700;
       color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
     }
 
     .modal-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
     }
 
     .spec-box {
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-bone);
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 12px;
+      font-size: 0.84rem;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .size-grid {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
     }
 
     .size-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 7px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-canvas);
+      min-height: 44px;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
       color: var(--text-primary);
-    }
-
-    .size-pill.selected {
-      background: var(--accent-lime);
-      color: #0B0B0D;
-      border-color: var(--accent-lime);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .size-pill.soldout {
-      color: var(--text-muted);
-      text-decoration: line-through;
-      border-style: dashed;
-      border-color: rgba(110, 76, 110, 0.7);
+    .size-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
-    .size-pill.soldout.selected {
-      background: var(--accent-plum);
-      color: var(--text-primary);
-      text-decoration: none;
+    .size-pill.soldout {
+      opacity: 0.45;
+      text-decoration: line-through;
     }
 
     .split-set-row {
@@ -820,56 +1751,45 @@
       gap: 8px;
     }
 
-    .split-set-row select {
+    .split-set-row select,
+    .fit-finder-inputs select {
       width: 100%;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-strong);
+      min-height: 44px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
       padding: 8px;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-primary);
     }
 
     .primary-cta {
       width: 100%;
+      min-height: 48px;
       padding: 12px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      background: var(--primary);
+      border: 2px solid var(--primary);
+      color: var(--primary-fg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      background: var(--accent-lime);
-      color: #0B0B0D;
-      border: 1px solid var(--accent-lime);
+    }
+
+    .primary-cta:hover {
+      background: var(--primary-hover);
     }
 
     .primary-cta.restock {
-      background: var(--accent-plum);
-      border-color: var(--accent-plum);
-      color: var(--text-primary);
-    }
-
-    .measure-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-    }
-
-    .measure-table th, .measure-table td {
-      border: 1px solid var(--border-hairline);
-      padding: 5px 6px;
-      text-align: center;
-    }
-
-    .measure-table th {
       background: var(--bg-canvas);
-      color: var(--text-bone);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .fit-finder {
-      border: 1px solid var(--border-hairline);
-      padding: 10px;
-      background: var(--bg-canvas);
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -881,60 +1801,39 @@
       gap: 8px;
     }
 
-    .fit-finder-inputs select {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      padding: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-    }
-
-    /* Slide-over Claim Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 90;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .drawer-backdrop.open {
-      display: flex;
-    }
-
+    /* Claim Drawer */
     .drawer-panel {
       width: 100%;
-      max-width: 420px;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-strong);
+      max-width: 440px;
       height: 100%;
+      background: var(--bg-canvas);
+      border-left: 2px solid var(--border);
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px));
       gap: 14px;
       overflow-y: auto;
     }
 
     .claim-item {
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      padding: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.84rem;
     }
 
     .savings-banner {
-      background: rgba(191, 255, 0, 0.12);
-      border: 1px solid var(--accent-lime);
-      color: var(--accent-lime);
-      padding: 8px 10px;
+      background: rgba(200, 52, 31, 0.16);
+      border: 2px solid var(--primary);
+      color: var(--accent);
+      padding: 10px 12px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .drawer-actions {
@@ -945,30 +1844,35 @@
     }
 
     .action-link {
-      display: block;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
       text-decoration: none;
-      padding: 11px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      border: 1px solid var(--border-strong);
+      border: 2px solid var(--accent);
       background: var(--bg-canvas);
-      color: var(--text-primary);
+      color: var(--accent);
     }
 
-    .action-link.lime {
-      background: var(--accent-lime);
-      color: #0B0B0D;
-      border-color: var(--accent-lime);
+    .action-link:hover {
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .action-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
     }
 
     /* Owner Ops Modal */
     .ops-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--accent-lime);
+      background: var(--bg-canvas);
+      border: 2px solid var(--accent);
       width: 100%;
       max-width: 860px;
       max-height: 90vh;
@@ -978,7 +1882,7 @@
       flex-direction: column;
       gap: 16px;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
     }
 
     .ops-grid {
@@ -988,76 +1892,439 @@
     }
 
     .ops-card {
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
       padding: 10px;
     }
 
-    .status-ok { color: var(--accent-lime); }
-    .status-miss { color: #ff6b6b; }
+    .status-ok { color: var(--status-ok); }
+    .status-miss { color: var(--status-err); }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: var(--bg-secondary);
+      border: 2px solid var(--accent);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-fast) var(--easing), transform var(--duration-fast) var(--easing);
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <a class="skip-link" href="#top">Skip to main content</a>
+
+  <!-- Fixed Header -->
+  <header class="site-header" id="site-header">
     <div class="header-inner">
-      <div class="brand-lockup">
-        <div class="brand-wordmark" id="headerBrand">OMERTA 3039</div>
-        <div class="brand-sub" id="headerTagline">SILENCE IS THE UNIFORM · 904</div>
-      </div>
+      <a class="brand-lockup" href="#top" aria-label="Omerta 3039 Home">
+        <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" stroke="#F5F5F5" stroke-width="2.4" />
+          <path d="M20 5 L10 35 M20 5 L30 35 M7 25 L33 21" stroke="#F5F5F5" stroke-width="2.6" stroke-linecap="square" />
+          <circle cx="31" cy="9" r="2.2" fill="#C8341F" />
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-wordmark" id="headerBrand">OMERTA 3039</span>
+          <span class="brand-sub" id="headerTagline">JACKSONVILLE, FL · 904</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="#top">Home</a>
+        <a class="nav-link" data-nav="catalog" href="#catalog">Catalog</a>
+        <a class="nav-link" data-nav="how-to-order" href="#how-to-order">How to Order</a>
+        <a class="btn btn-outline btn-sm" id="headerSmsBtn" href="sms:+19047011914">ORDER VIA SMS</a>
+      </nav>
+
       <div class="header-actions">
-        <button class="icon-btn" id="installAppBtn" type="button" style="display:none;border-color:var(--accent-lime);color:var(--accent-lime);">INSTALL APP</button>
+        <button class="btn btn-outline btn-sm install-btn" id="installAppBtn" type="button">INSTALL APP</button>
         <span class="sync-pill" id="syncStatusPill">● ARCHIVE READY</span>
         <button class="claim-trigger" id="openClaimDrawerBtn" type="button">
-          CLAIM LIST (<span id="claimCount">0</span>)
+          CLAIM (<span id="claimCount">0</span>)
+        </button>
+        <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
+
+    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="#top">Home</a>
+      <a class="nav-link" href="#catalog">Catalog</a>
+      <a class="nav-link" href="#how-to-order">How to Order</a>
+      <a class="nav-link" href="#catalog-size-charts">Size Charts</a>
+      <a class="btn btn-outline btn-block" href="sms:+19047011914">ORDER VIA SMS, (904) 701-1914</a>
+    </nav>
   </header>
 
-  <section class="filter-bar" aria-label="Catalog Filters">
-    <div class="filter-inner">
-      <div class="filter-row">
-        <div class="tab-group" id="categoryTabs"></div>
-        <div class="pill-group">
-          <button class="filter-pill" id="inStockToggle" type="button">IN STOCK ONLY</button>
-          <button class="filter-pill active" id="globalHudToggle" type="button">HUD: ON</button>
+  <main id="top" tabindex="-1">
+    <!-- ==================== HOME VIEW (COMBINED OMERTA 3039 + BUILT IN-HOUSE) ==================== -->
+    <div id="viewHome" class="page-view">
+      <!-- Unified Hero + Built In-House Brand Story -->
+      <section class="home-hero dot-edge-bottom" id="home-hero" aria-label="Omerta 3039 — Built In-House">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-eyebrow">JACKSONVILLE, FL · INDEPENDENT STREETWEAR</div>
+              <h1 class="font-heading misprint hero-title">OMERTA 3039</h1>
+              <p class="hero-subtitle">BUILT IN-HOUSE. BUILT HEAVY.</p>
+              <p class="hero-copy-box" id="about">
+                Rooted in raw 1990s concert bootleg aesthetics and heavyweight garment construction. Every piece—from 270–420 GSM boxy tees and 420–500 GSM drop-shoulder hoodies to 330–420 GSM heavyweight fleece shorts and 400–480 GSM barrel-leg sweatpants—is pressed in-house in Jacksonville, FL using breathable 1-bit DTF halftone transfers scaled up to 22&quot; × 26&quot;. No thin blanks, no mass-market markups.
+              </p>
+              <div class="hero-proof-grid" aria-label="Garment specifications">
+                <div class="proof-tile">
+                  <strong>270–500 GSM</strong>
+                  <span>Heavyweight Blanks</span>
+                </div>
+                <div class="proof-tile">
+                  <strong>1-BIT DTF</strong>
+                  <span>Pressed In-House</span>
+                </div>
+                <div class="proof-tile">
+                  <strong>S – 5XL</strong>
+                  <span>Boxy Oversized Fit</span>
+                </div>
+                <div class="proof-tile">
+                  <strong>$40 / $70 / $99</strong>
+                  <span>1 / 2 / 3 Tee Packs</span>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#catalog">BROWSE THE CATALOG</a>
+                <a class="btn btn-outline" href="sms:+19047011914">ORDER VIA SMS, (904) 701-1914</a>
+              </div>
+            </div>
+
+            <div class="hero-showcase" aria-label="Featured in-house pieces">
+              <a class="hero-shot" href="#OMR-02-TEE">
+                <div class="hero-shot-media">
+                  <img src="./images/omr-02-tee-back.webp" alt="Seize the Day Boxy Tee back graphic" fetchpriority="high">
+                </div>
+                <div class="hero-shot-meta">
+                  <span>SEIZE THE DAY</span>
+                  <span>$40</span>
+                </div>
+              </a>
+              <a class="hero-shot" href="#OMR-12-SET">
+                <div class="hero-shot-media">
+                  <img src="./images/omr-12-set-front.webp" alt="F!@# Love Heavyweight Tee and Shorts Set" fetchpriority="high">
+                </div>
+                <div class="hero-shot-meta">
+                  <span>F!@# LOVE SET</span>
+                  <span>$90</span>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="filter-row">
-        <div class="pill-group" id="sizeFilters"></div>
-        <div class="pill-group" id="colorFilters"></div>
-      </div>
+      </section>
+
+      <!-- Featured Drop Preview Strip -->
+      <section class="featured-section" aria-labelledby="featuredHeading">
+        <div class="container">
+          <div class="featured-header">
+            <div>
+              <h2 class="font-heading misprint section-title" id="featuredHeading" style="margin-bottom:4px;">LATEST DROP</h2>
+              <p class="section-lead" style="margin-bottom:0;">Tap any piece for front/back views, flat measurements, and direct SMS/DM ordering.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="#catalog">VIEW FULL CATALOG →</a>
+          </div>
+          <div class="featured-grid" id="featuredGrid"></div>
+        </div>
+      </section>
+
+      <!-- How To Lock In Your Piece & Policies -->
+      <section class="howto-section" id="how-to-order" aria-labelledby="howtoHeading">
+        <div class="container">
+          <h2 class="font-heading misprint section-title" id="howtoHeading">HOW TO LOCK IN YOUR PIECE</h2>
+          <p class="section-lead">
+            All prices are listed directly in the catalog. To place an order, reach out directly by text or DM:
+          </p>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>Pick Your Piece &amp; Size</h3>
+              <p>Browse the catalog, note the garment name, colorway, and your preferred size (or add pieces to your Claim List for automatic tee bundle math).</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>Send Your Order</h3>
+              <p>Text (904) 701-1914 or DM @Omerta3039 on Instagram with the item name, SKU, and size you want.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>Confirm &amp; Fulfill</h3>
+              <p>We&rsquo;ll reply to confirm availability, sizing details, and payment/fulfillment options so your order moves straight to press.</p>
+            </div>
+          </div>
+
+          <div class="policy-box">
+            <div class="policy-item">
+              <h3>In-House Production</h3>
+              <p>Pressed in-house in Jacksonville, FL on heavyweight blanks; turnaround window confirmed when you text or DM.</p>
+            </div>
+            <div class="policy-item">
+              <h3>Transparent Totals</h3>
+              <p>Item/bundle pricing plus shipping or local Jacksonville pickup is confirmed upfront via SMS/DM before any payment is collected.</p>
+            </div>
+            <div class="policy-item">
+              <h3>Sizing &amp; Quality Guarantee</h3>
+              <p>Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash, hang dry) before locking in your size. If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+            </div>
+          </div>
+
+          <div class="catalog-jump-row">
+            <a class="btn btn-primary" href="sms:+19047011914">TEXT (904) 701-1914</a>
+            <a class="btn btn-outline" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM @OMERTA3039</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Red CTA Banner -->
+      <section class="closing-banner" id="home-closing" aria-label="Browse the Catalog">
+        <div class="closing-numeral" aria-hidden="true">3039</div>
+        <div class="container closing-inner">
+          <h2 class="font-heading section-title" style="margin-bottom:0;">READY TO SEE THE DROP?</h2>
+          <p style="font-size:1.05rem;">Browse the catalog, then text or DM your pick.</p>
+          <a class="btn btn-dark-on-red" href="#catalog">BROWSE THE CATALOG</a>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <div class="bundle-anchor">
-    <strong>1 TEE $40</strong> · <strong>TWIN PACK $70</strong> · <strong>3-PACK $99</strong> · MIX GRAPHICS &amp; SIZES
-  </div>
+    <!-- ==================== CATALOG VIEW ==================== -->
+    <div id="viewCatalog" class="page-view hidden-view">
+      <!-- Catalog Intro & Bundle Pricing -->
+      <section class="catalog-intro dot-edge-bottom" id="catalog" style="padding-top:calc(var(--header-h) + 40px);border-top:none;" aria-labelledby="catalogHeading">
+        <div class="container">
+          <h1 class="font-heading misprint section-title" id="catalogHeading">THE CATALOG</h1>
+          <p class="section-lead">
+            Heavyweight bootleg pieces, printed in-house. Pick a piece, note its name or SKU and your size, then text or DM to lock it in.
+          </p>
+          <p class="spec-line">
+            270–420 GSM tees · 420–500 GSM hoodies · 330–420 GSM shorts · 400–480 GSM vintage-wash fleece sweatpants
+          </p>
 
-  <main class="catalog-main">
-    <div class="catalog-grid" id="catalogGrid"></div>
+          <div class="catalog-jump-row">
+            <a class="btn btn-primary btn-sm" href="sms:+19047011914">ORDER VIA SMS</a>
+            <a class="btn btn-outline btn-sm" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM @OMERTA3039</a>
+            <a class="btn btn-outline btn-sm" href="#catalog-size-charts">SIZE CHARTS</a>
+            <a class="btn btn-outline btn-sm" href="#catalog-policies">SHIPPING &amp; REPLACEMENT</a>
+          </div>
+
+          <div class="bundle-card">
+            <h2 class="font-heading bundle-card-title">BUNDLE PRICING</h2>
+            <div class="bundle-grid">
+              <div>Single tee: <strong>$40.00</strong></div>
+              <div>Twin pack (2 tees): <strong>$70.00 ($35 each)</strong></div>
+              <div>Three pack (3 tees): <strong>$99.00 ($33 each)</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Filter Bar + Catalog Grid (scoped so filter bar unsticks after catalog) -->
+      <div class="catalog-zone">
+        <section class="filter-bar" aria-label="Catalog filters">
+          <div class="container filter-inner">
+            <div class="filter-scroll-hint">Scroll for more filters →</div>
+            <div class="tab-group" id="categoryTabs" role="group" aria-label="Filter by category"></div>
+            <div class="filter-meta-row">
+              <span>Every piece is heavyweight cotton, pressed in-house.</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="filter-count" id="catalogCount">Showing 6 pieces</span>
+                <button class="refine-toggle-btn" id="refineToggleBtn" type="button" aria-expanded="false" aria-controls="refineRow">REFINE</button>
+              </div>
+            </div>
+            <div class="refine-row" id="refineRow">
+              <div class="pill-group" id="sizeFilters" aria-label="Filter by size"></div>
+              <div class="pill-group" id="colorFilters" aria-label="Filter by colorway"></div>
+              <div class="pill-group">
+                <button class="filter-pill" id="inStockToggle" type="button">IN STOCK ONLY</button>
+                <button class="filter-pill active" id="globalHudToggle" type="button">HUD: ON</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Catalog Product Grid -->
+        <section class="catalog-main" aria-label="Catalog pieces">
+          <div class="container">
+            <div class="catalog-grid" id="catalogGrid"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Shipping & Replacement (Catalog View) -->
+      <section class="howto-section" id="catalog-policies" style="border-top:2px solid var(--border);padding:48px 0;" aria-label="Shipping and Replacement">
+        <div class="container">
+          <h2 class="font-heading misprint section-title">SHIPPING &amp; REPLACEMENT</h2>
+          <div class="policy-box" style="margin-bottom:0;">
+            <div class="policy-item">
+              <h3>In-House Production</h3>
+              <p>Pressed in-house in Jacksonville, FL on heavyweight blanks; turnaround window confirmed when you text or DM.</p>
+            </div>
+            <div class="policy-item">
+              <h3>Transparent Totals</h3>
+              <p>Item/bundle pricing plus shipping or local Jacksonville pickup is confirmed upfront via SMS/DM before any payment is collected.</p>
+            </div>
+            <div class="policy-item">
+              <h3>Sizing &amp; Quality Guarantee</h3>
+              <p>Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash, hang dry) before locking in your size. If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full S-5XL Size Charts -->
+      <section class="sizecharts-section" id="catalog-size-charts" aria-labelledby="sizeChartsHeading">
+        <div class="container">
+          <h2 class="font-heading misprint section-title" id="sizeChartsHeading">SIZE CHARTS</h2>
+          <p class="section-lead">
+            Flat garment measurements in inches (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length). Oversized boxy fit—true to size for boxy drape, or size down one for a standard cut.
+          </p>
+
+          <div class="charts-stack">
+            <div class="chart-block">
+              <div class="chart-block-header">
+                <h3>Boxy Tees</h3>
+                <span class="chart-block-meta">270–420 GSM Heavyweight Cotton · S–5XL</span>
+              </div>
+              <div class="table-scroll">
+                <table class="size-table">
+                  <thead>
+                    <tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th><th>Shoulder (in)</th><th>Sleeve (in)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>S</td><td>22.5</td><td>27.5</td><td>21.5</td><td>8.5</td></tr>
+                    <tr><td>M</td><td>23.8</td><td>28.5</td><td>22.5</td><td>9.0</td></tr>
+                    <tr><td>L</td><td>25.2</td><td>29.5</td><td>23.6</td><td>9.5</td></tr>
+                    <tr><td>XL</td><td>26.8</td><td>30.8</td><td>24.8</td><td>10.0</td></tr>
+                    <tr><td>2XL</td><td>28.4</td><td>32.0</td><td>26.0</td><td>10.5</td></tr>
+                    <tr><td>3XL</td><td>30.0</td><td>33.0</td><td>27.2</td><td>11.0</td></tr>
+                    <tr><td>4XL</td><td>31.7</td><td>34.0</td><td>28.5</td><td>11.5</td></tr>
+                    <tr><td>5XL</td><td>33.4</td><td>35.0</td><td>29.8</td><td>12.0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="chart-block">
+              <div class="chart-block-header">
+                <h3>Drop-Shoulder Hoodies</h3>
+                <span class="chart-block-meta">420–500 GSM Heavyweight Fleece · S–5XL</span>
+              </div>
+              <div class="table-scroll">
+                <table class="size-table">
+                  <thead>
+                    <tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th><th>Shoulder (in)</th><th>Sleeve (in)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>S</td><td>24.5</td><td>26.8</td><td>23.5</td><td>22.5</td></tr>
+                    <tr><td>M</td><td>26.0</td><td>27.8</td><td>24.8</td><td>23.2</td></tr>
+                    <tr><td>L</td><td>27.6</td><td>28.8</td><td>26.2</td><td>24.0</td></tr>
+                    <tr><td>XL</td><td>29.2</td><td>29.8</td><td>27.6</td><td>24.8</td></tr>
+                    <tr><td>2XL</td><td>31.0</td><td>30.8</td><td>29.0</td><td>25.5</td></tr>
+                    <tr><td>3XL</td><td>32.9</td><td>31.8</td><td>30.4</td><td>26.2</td></tr>
+                    <tr><td>4XL</td><td>34.8</td><td>32.9</td><td>31.9</td><td>27.0</td></tr>
+                    <tr><td>5XL</td><td>36.8</td><td>34.0</td><td>33.4</td><td>27.8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="chart-block">
+              <div class="chart-block-header">
+                <h3>Heavyweight Shorts &amp; Barrel-Leg Sweatpants</h3>
+                <span class="chart-block-meta">330–480 GSM Cotton / Vintage-Wash Fleece · Extended Fit</span>
+              </div>
+              <div class="table-scroll">
+                <table class="size-table">
+                  <thead>
+                    <tr><th>Garment / Size</th><th>Waist (in)</th><th>Hip (in)</th><th>Outseam (in)</th><th>Leg Opening (in)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Shorts — 4XL</td><td>21.5</td><td>27.5</td><td>21.0</td><td>14.5</td></tr>
+                    <tr><td>Shorts — 5XL</td><td>23.0</td><td>29.0</td><td>21.5</td><td>15.2</td></tr>
+                    <tr><td>Sweatpants — 4XL</td><td>21.5</td><td>28.5</td><td>44.0</td><td>11.5</td></tr>
+                    <tr><td>Sweatpants — 5XL</td><td>23.0</td><td>30.0</td><td>45.0</td><td>12.0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-mark" id="footerMark" title="MMMXXXIX">MMMXXXIX</div>
-    <div class="footer-meta">
-      904 · LOCAL PICKUP &amp; SHIPPING AVAILABLE ·
-      <a href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a> ·
-      <a href="sms:+19047011914">(904) 701-1914</a>
+  <!-- 3-Column Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="font-heading" style="font-size:1.6rem;margin-bottom:6px;">OMERTA 3039</div>
+          <p style="color:var(--text-muted);font-size:0.92rem;">Heavyweight bootleg streetwear.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#how-to-order">How to Order</a>
+          <a href="#catalog-size-charts">Size Charts</a>
+          <button type="button" id="openPrivacyBtn" style="text-align:left;color:var(--accent);text-decoration:underline;font-size:0.9rem;padding:2px 0;">Privacy &amp; Direct-Order Policy</button>
+        </div>
+        <div>
+          <p style="font-size:0.94rem;line-height:1.6;">
+            Questions on sizing or drops? Text
+            <a class="footer-accent-link" href="sms:+19047011914">(904) 701-1914</a>
+            or follow
+            <a class="footer-accent-link" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a>.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Jacksonville, FL</span>
+        <span class="footer-mark" id="footerMark" title="MMMXXXIX">MMMXXXIX</span>
+        <span>&copy; 2026 Omerta 3039 · omerta3039.shop</span>
+      </div>
     </div>
   </footer>
 
   <!-- Garment Inspection Modal -->
   <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
-      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-media-col" id="modalMediaCol">
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="angle-bar" id="modalAngleBar" role="group" aria-label="Product views"></div>
+      </div>
       <div class="modal-content">
         <div class="modal-header">
           <div>
             <div class="modal-sku" id="modalSku"></div>
             <h2 class="modal-title" id="modalTitle"></h2>
-            <div id="modalPrice" style="font-family:var(--font-mono);color:var(--accent-lime);font-weight:700;margin-top:4px;"></div>
+            <div class="modal-price" id="modalPrice"></div>
           </div>
           <button class="icon-btn" id="closeModalBtn" type="button">CLOSE [X]</button>
         </div>
@@ -1070,7 +2337,7 @@
         <div class="spec-box" id="modalSpecs"></div>
 
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-bottom:6px;">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">
             SELECT SIZE (STRUCK-THROUGH = REQUEST RESTOCK):
           </div>
           <div id="modalSizeArea"></div>
@@ -1078,25 +2345,36 @@
 
         <button class="primary-cta" id="modalPrimaryCta" type="button">ADD TO CLAIM LIST</button>
 
+        <div class="card-actions-row">
+          <a class="btn btn-outline btn-sm" id="modalSmsDirect" href="sms:+19047011914">TEXT TO ORDER</a>
+          <a class="btn btn-outline btn-sm" id="modalDmDirect" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM @OMERTA3039</a>
+        </div>
+
+        <div class="pdp-policy-note">
+          <strong>SHIPPING, PICKUP &amp; REPLACEMENT:</strong> Pressed in-house in Jacksonville, FL. Item/bundle totals plus shipping or local pickup are confirmed via SMS/DM before any payment is collected. Cold wash inside-out, hang dry. Text (904) 701-1914 for any blank or print defect replacement.
+        </div>
+
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-bone);">FLAT MEASUREMENTS</span>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);">FLAT MEASUREMENTS</span>
             <button class="icon-btn" id="unitToggleBtn" type="button">UNIT: IN</button>
           </div>
-          <table class="measure-table" id="measureTable"></table>
-          <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-top:4px;">
+          <div class="table-scroll">
+            <table class="measure-table" id="measureTable"></table>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-top:4px;">
             True to size for boxy drape; size down one for standard fit.
           </div>
         </div>
 
         <div class="fit-finder">
-          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-lime);">2-INPUT FIT FINDER</div>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);">2-INPUT FIT FINDER</div>
           <div class="fit-finder-inputs">
             <select id="fitBuildSelect" aria-label="Build and Height">
-              <option value="S">5'4"–5'8" / Slim-Avg</option>
-              <option value="M" selected>5'8"–5'11" / Average</option>
-              <option value="L">5'11"–6'2" / Athletic</option>
-              <option value="XL">6'1"–6'4" / Broad</option>
+              <option value="S">5'4"&ndash;5'8" / Slim-Avg</option>
+              <option value="M" selected>5'8"&ndash;5'11" / Average</option>
+              <option value="L">5'11"&ndash;6'2" / Athletic</option>
+              <option value="XL">6'1"&ndash;6'4" / Broad</option>
               <option value="2XL">6'2"+ / Heavy</option>
             </select>
             <select id="fitDrapeSelect" aria-label="Preferred Drape">
@@ -1105,7 +2383,7 @@
               <option value="1">Oversized Boxy</option>
             </select>
           </div>
-          <div id="fitResult" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-bone);"></div>
+          <div id="fitResult" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-primary);"></div>
         </div>
       </div>
     </div>
@@ -1115,25 +2393,43 @@
   <div class="drawer-backdrop" id="claimDrawer" role="dialog" aria-modal="true" aria-label="Claim List">
     <div class="drawer-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-family:var(--font-display);letter-spacing:0.1em;">CLAIM LIST</h2>
+        <h2 class="font-heading" style="font-size:1.8rem;">CLAIM LIST</h2>
         <button class="icon-btn" id="closeDrawerBtn" type="button">CLOSE [X]</button>
       </div>
       <div id="claimItemsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
       <div id="claimSavingsBox"></div>
-      <div id="claimTotalBox" style="font-family:var(--font-mono);font-size:0.85rem;font-weight:700;color:var(--accent-lime);"></div>
+      <div id="claimTotalBox" class="tabular" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:var(--accent);"></div>
+      <div class="pdp-policy-note">
+        <strong>TRANSPARENT TOTALS &amp; PRIVACY:</strong> No card data is collected on this site. Final totals (including shipping or Jacksonville pickup) are confirmed upfront via SMS/DM before payment. Claim List stays locally on your device with zero tracking cookies.
+      </div>
       <div class="drawer-actions">
         <button class="primary-cta" id="copyInquiryBtn" type="button">COPY FORMATTED INQUIRY</button>
         <a class="action-link" id="dmInstagramLink" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM ON INSTAGRAM (@Omerta3039)</a>
-        <a class="action-link lime" id="smsClaimLink" href="sms:+19047011914">TEXT TO CLAIM (904) 701-1914</a>
+        <a class="action-link primary" id="smsClaimLink" href="sms:+19047011914">TEXT TO CLAIM (904) 701-1914</a>
       </div>
     </div>
   </div>
 
-  <!-- Hidden Owner Ops Console -->
+  <!-- Privacy & Direct-Order Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="ops-panel" style="max-width:640px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="font-heading" id="privacyTitle" style="font-size:1.6rem;color:var(--accent);">PRIVACY &amp; DIRECT-ORDER POLICY</h2>
+        <button class="icon-btn" id="closePrivacyBtn" type="button">CLOSE [X]</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-family:var(--font-sans);font-size:0.9rem;line-height:1.6;color:var(--text-primary);">
+        <p><strong>Zero Tracking Cookies &amp; Zero Stored Card Data:</strong> Omerta 3039 (<code>omerta3039.shop</code>) is a view-only mobile catalog. We do not use advertising trackers, third-party analytics cookies, or on-site credit card forms. Your Claim List is stored strictly in your browser&rsquo;s local storage.</p>
+        <p><strong>Direct Order Confirmation:</strong> Orders are confirmed directly via SMS at <a class="footer-accent-link" href="sms:+19047011914">(904) 701-1914</a> or Instagram DM at <a class="footer-accent-link" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a>. Exact item/bundle pricing, turnaround window, and shipping or local Jacksonville, FL pickup totals are confirmed before any payment is collected.</p>
+        <p><strong>Quality &amp; Defect Resolution:</strong> Review the flat-measurement S–5XL size charts before locking in your size (cold wash inside-out, hang dry). If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Ops Console (Triple-click MMMXXXIX or ?owner=1) -->
   <div class="modal-backdrop" id="opsModal" role="dialog" aria-modal="true" aria-label="Owner Ops Console">
     <div class="ops-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-family:var(--font-display);letter-spacing:0.1em;color:var(--accent-lime);">OWNER OPS CONSOLE // MMMXXXIX</h2>
+        <h2 class="font-heading" style="font-size:1.6rem;color:var(--accent);">OWNER OPS CONSOLE // MMMXXXIX</h2>
         <button class="icon-btn" id="closeOpsBtn" type="button">CLOSE [X]</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -1141,24 +2437,24 @@
         <button class="icon-btn" id="downloadCatalogQrBtn" type="button">DOWNLOAD CATALOG QR PNG</button>
       </div>
       <div>
-        <div style="color:var(--text-bone);margin-bottom:6px;">ASSET HEALTH AUDITOR (./images/[sku]-(front|back|detail).webp)</div>
+        <div style="color:var(--accent);margin-bottom:6px;">ASSET HEALTH AUDITOR (./images/[sku]-(front|back|detail).webp)</div>
         <div class="ops-grid" id="opsAssetGrid"></div>
       </div>
       <div>
-        <div style="color:var(--text-bone);margin-bottom:6px;">ZERO-COOKIE DEMAND &amp; RESTOCK TELEMETRY (LOCALSTORAGE)</div>
+        <div style="color:var(--accent);margin-bottom:6px;">ZERO-COOKIE DEMAND &amp; RESTOCK TELEMETRY (LOCALSTORAGE)</div>
         <div id="opsTelemetryBox" class="ops-card"></div>
       </div>
       <div>
-        <div style="color:var(--text-bone);margin-bottom:6px;">PER-SKU QR GENERATOR</div>
+        <div style="color:var(--accent);margin-bottom:6px;">PER-SKU QR GENERATOR</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="opsQrSkuSelect" style="background:var(--bg-canvas);border:1px solid var(--border-hairline);padding:6px;"></select>
+          <select id="opsQrSkuSelect" style="background:var(--bg-surface);border:2px solid var(--border);padding:8px;color:var(--text-primary);"></select>
           <button class="icon-btn" id="downloadSkuQrBtn" type="button">DOWNLOAD #SKU QR PNG</button>
         </div>
       </div>
     </div>
   </div>
 
-    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script>
     // =========================================================================
@@ -1167,11 +2463,11 @@
     const CONFIG = {
       brandName: "OMERTA 3039",
       footerMark: "MMMXXXIX",
-      tagline: "SILENCE IS THE UNIFORM",
+      tagline: "HEAVYWEIGHT BOOTLEG STREETWEAR",
       instagramHandle: "Omerta3039",
       smsPhone: "+19047011914",
       smsDisplay: "(904) 701-1914",
-      siteUrl: "", // Fill after Netlify Drop / Cloudflare Pages deploy
+      siteUrl: "https://omerta3039.shop",
       googleSheetCsvUrl: "", // Paste published Google Sheets CSV URL for live mobile stock sync
       showPrices: true,
       hudDefaultOn: true,
@@ -1183,7 +2479,10 @@
     // =========================================================================
     const COLORWAY_SWATCHES = {
       "Obsidian Black": "#111111",
+      "Washed Charcoal": "#363739",
+      "Vintage White": "#EAEAE6",
       "Heather Grey": "#9E9E9E",
+      "Navy Blue": "#263C63",
       "Coastal Sage": "#9CAF9E",
       "Forest Green": "#233D2C",
       "Olive": "#4B533E",
@@ -1220,6 +2519,29 @@
           "2XL": { chest: 27.5, length: 32.0 }
         }
       },
+      TEE_270_SOLID: {
+        label: "100% Cotton • 270 GSM • Heavyweight Combed Cotton • Oversized Boxy Fit",
+        sizesNote: "Sizes: XS–5XL; runs large",
+        measurementsIn: {
+          S: { chest: 21.5, length: 28.0 },
+          M: { chest: 23.0, length: 29.0 },
+          L: { chest: 24.5, length: 30.0 },
+          XL: { chest: 26.0, length: 31.0 },
+          "2XL": { chest: 27.5, length: 32.0 }
+        }
+      },
+      SHORTS_380: {
+        label: "100% Cotton Heavyweight Fleece • 330–420 GSM • Relaxed Above-Knee Fit • Elastic Drawstring Waist",
+        sizesNote: "Sizes: S–5XL",
+        primaryColLabel: "WAIST",
+        measurementsIn: {
+          S: { chest: 14.5, length: 18.5 },
+          M: { chest: 15.5, length: 19.0 },
+          L: { chest: 16.5, length: 19.5 },
+          XL: { chest: 17.5, length: 20.0 },
+          "2XL": { chest: 18.5, length: 20.5 }
+        }
+      },
       HOODIE_400: {
         label: "60/40 Cotton-Poly Fleece • 400 GSM • Boxy Drop-Shoulder Fit",
         sizesNote: "Sizes: XS–4XLT/5XB; runs large",
@@ -1240,6 +2562,17 @@
           L: { chest: 26.0, length: 28.5, inseam: 30.0 },
           XL: { chest: 27.5, length: 29.5, inseam: 30.0 },
           "2XL": { chest: 29.0, length: 30.5, inseam: 30.0 }
+        }
+      },
+      SET_TEE_SHT: {
+        label: "100% Cotton • 270 GSM Boxy Tee + 330–420 GSM Heavyweight Shorts",
+        sizesNote: "Split top & bottom sizing available",
+        measurementsIn: {
+          S: { chest: 22.5, length: 27.5 },
+          M: { chest: 23.8, length: 28.5 },
+          L: { chest: 25.2, length: 29.5 },
+          XL: { chest: 26.8, length: 30.8 },
+          "2XL": { chest: 28.4, length: 32.0 }
         }
       },
       DENIM_14OZ: {
@@ -1269,7 +2602,7 @@
     };
 
     // =========================================================================
-    // 4. DROP 01 INVENTORY (Embedded Fallback + Google Sheets Override Target)
+    // 4. DROP 01 INVENTORY (Embedded Fallback + catalog.json / Sheets Override)
     // =========================================================================
     let INVENTORY = [
       {
@@ -1368,7 +2701,7 @@
     }
 
     function formatPrice(val) {
-      return `$${Number(val).toFixed(2)} USD`;
+      return `$${Number(val).toFixed(2)}`;
     }
 
     function escapeHtml(val) {
@@ -1391,6 +2724,13 @@
       return `sms:${phone}${sep}${encodeURIComponent(bodyText)}`;
     }
 
+    function buildItemOrderText(item, sizeLabel = "?") {
+      const bundleNote = item.category === "shirts"
+        ? " (Tee bundles: 1/$40, 2/$70, 3/$99)"
+        : "";
+      return `${item.name} - SKU: ${item.sku} - Colorway: ${item.colorway} - Size: ${sizeLabel} - $${Number(item.price).toFixed(2)}${bundleNote}`;
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toastBanner");
@@ -1401,15 +2741,132 @@
       toastTimer = setTimeout(() => el.classList.remove("visible"), 2200);
     }
 
+    function renderFeaturedStrip() {
+      const box = document.getElementById("featuredGrid");
+      if (!box) return;
+      const preferred = ["OMR-02-TEE", "OMR-04-HDY", "OMR-12-SET", "OMR-14-TEE"];
+      const picks = preferred
+        .map(sku => INVENTORY.find(i => i.sku === sku))
+        .filter(Boolean);
+      const list = picks.length ? picks : INVENTORY.slice(0, 4);
+      box.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "featured-card";
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Inspect ${item.name}`);
+        const views = getItemViews(item);
+        const firstView = views[0] || "front";
+        const src = (item.images && item.images[firstView]) ? item.images[firstView] : `./images/${String(item.sku).toLowerCase()}-front.webp`;
+        card.innerHTML = `
+          <div class="featured-card-media">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy">
+          </div>
+          <h3 class="featured-card-title">${escapeHtml(item.name)}</h3>
+          <div class="featured-card-meta">
+            <span>${escapeHtml(item.colorway)}</span>
+            <strong>${CONFIG.showPrices ? formatPrice(item.price) : ""}</strong>
+          </div>
+        `;
+        const openIt = () => {
+          setPageView("catalog");
+          openModal(item.sku);
+        };
+        card.addEventListener("click", openIt);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openIt();
+          }
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function updateStructuredData() {
+      const el = document.getElementById("omertaJsonLd");
+      if (!el) return;
+      const base = (CONFIG.siteUrl || "https://omerta3039.shop").replace(/\/$/, "");
+      const graph = [
+        {
+          "@type": "Organization",
+          "name": "Omerta 3039",
+          "url": base + "/",
+          "sameAs": [`https://instagram.com/${CONFIG.instagramHandle}`],
+          "telephone": CONFIG.smsPhone,
+          "address": { "@type": "PostalAddress", "addressLocality": "Jacksonville", "addressRegion": "FL", "addressCountry": "US" }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Omerta 3039 Catalog",
+          "itemListElement": INVENTORY.map((item, idx) => {
+            const avail = totalStock(item) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
+            const firstView = getItemViews(item)[0] || "front";
+            const relImg = (item.images && item.images[firstView]) ? item.images[firstView].replace(/^\.\//, "") : `images/${String(item.sku).toLowerCase()}-front.webp`;
+            return {
+              "@type": "ListItem",
+              "position": idx + 1,
+              "item": {
+                "@type": "Product",
+                "name": item.name,
+                "sku": item.sku,
+                "color": item.colorway,
+                "description": item.placement || "",
+                "image": `${base}/${relImg}`,
+                "brand": { "@type": "Brand", "name": "Omerta 3039" },
+                "offers": {
+                  "@type": "Offer",
+                  "url": `${base}/#${encodeURIComponent(item.sku)}`,
+                  "priceCurrency": "USD",
+                  "price": Number(item.price).toFixed(2),
+                  "availability": avail
+                }
+              }
+            };
+          })
+        }
+      ];
+      el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+    }
+
+    let lastFocusedEl = null;
+    function captureFocus() {
+      if (typeof document !== "undefined" && document.activeElement) {
+        lastFocusedEl = document.activeElement;
+      }
+    }
+    function restoreFocus() {
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
     function syncBodyScrollLock() {
-      const anyOpen = ["itemModal", "claimDrawer", "opsModal"].some(
+      const anyOpen = ["itemModal", "claimDrawer", "opsModal", "privacyModal"].some(
         id => document.getElementById(id)?.classList.contains("open")
       );
       document.body.style.overflow = anyOpen ? "hidden" : "";
     }
 
     const ANGLES = ["front", "back", "detail"];
-    function bindAngleSwipe(surfaceEl, getAngle, setAngle) {
+    function getItemViews(item) {
+      if (item && item.images) {
+        const keys = Object.keys(item.images).filter(k => Boolean(item.images[k]));
+        if (keys.length) return keys;
+      }
+      return ["front", "back", "detail"];
+    }
+
+    function formatViewLabel(viewKey, viewsList) {
+      const hasShorts = viewsList.some(v => v.startsWith("shorts"));
+      if (hasShorts && viewKey === "front") return "TEE FRONT";
+      if (hasShorts && viewKey === "back") return "TEE BACK";
+      return String(viewKey).replace(/-/g, " ").toUpperCase();
+    }
+
+    function bindAngleSwipe(surfaceEl, getAngle, setAngle, viewsList = ANGLES) {
       let startX = 0;
       let startY = 0;
       let tracking = false;
@@ -1425,9 +2882,10 @@
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          const list = viewsList.length ? viewsList : ANGLES;
           const cur = getAngle();
-          const idx = Math.max(0, ANGLES.indexOf(cur));
-          const next = ANGLES[(idx + (dx < 0 ? 1 : ANGLES.length - 1)) % ANGLES.length];
+          const idx = Math.max(0, list.indexOf(cur));
+          const next = list[(idx + (dx < 0 ? 1 : list.length - 1)) % list.length];
           setAngle(next);
         }
       }, { passive: true });
@@ -1448,12 +2906,12 @@
       return `
         <div class="svg-fallback">
           <svg viewBox="0 0 200 200" aria-hidden="true">
-            <path d="${path}" fill="${escapeHtml(hex)}" stroke="rgba(244,244,242,0.3)" stroke-width="2.5" />
-            <text x="100" y="106" text-anchor="middle" fill="rgba(237,230,214,0.55)" font-family="monospace" font-size="11" letter-spacing="2">
+            <path d="${path}" fill="${escapeHtml(hex)}" stroke="rgba(232,216,176,0.4)" stroke-width="2.5" />
+            <text x="100" y="106" text-anchor="middle" fill="rgba(232,216,176,0.7)" font-family="monospace" font-size="11" letter-spacing="2">
               ${angle === "back" ? "MMMXXXIX" : angle === "detail" ? "1-BIT DTF" : "OMERTA 3039"}
             </text>
           </svg>
-          <div class="svg-fallback-file">${escapeHtml(file)}</div>
+          <div class="svg-fallback-file">Photo ready slot · ${escapeHtml(file)}</div>
         </div>
       `;
     }
@@ -1487,16 +2945,12 @@
       const bundleBadge = item.category === "shirts" ? `<span class="hud-bundle">2/$70 · 3/$99</span>` : "";
       return `
         <div class="hud-overlay">
-          <span class="hud-corner hud-tl"></span>
-          <span class="hud-corner hud-tr"></span>
-          <span class="hud-corner hud-bl"></span>
-          <span class="hud-corner hud-br"></span>
           <div class="hud-price-row">
-            <span class="hud-price">${CONFIG.showPrices ? formatPrice(item.price) : "VIEW ONLY"}</span>
+            <span class="hud-price">${CONFIG.showPrices ? `${formatPrice(item.price)} USD` : "VIEW ONLY"}</span>
             ${bundleBadge}
           </div>
           <div class="hud-sizes">${sizeHtml}</div>
-          <div class="hud-meta">ITEM NO. ${escapeHtml(item.sku)} // ${escapeHtml(CONFIG.tagline)}</div>
+          <div class="hud-meta">SKU: ${escapeHtml(item.sku)} // ${escapeHtml(CONFIG.tagline)}</div>
         </div>
       `;
     }
@@ -1509,14 +2963,18 @@
         all: INVENTORY.length,
         shirts: INVENTORY.filter(i => i.category === "shirts").length,
         hoodies: INVENTORY.filter(i => i.category === "hoodies").length,
-        sets: INVENTORY.filter(i => i.category === "sets").length
+        sets: INVENTORY.filter(i => i.category === "sets").length,
+        shorts: INVENTORY.filter(i => i.category === "shorts").length,
+        sweatpants: INVENTORY.filter(i => i.category === "sweatpants").length
       };
 
       const cats = [
-        { id: "all", label: `ALL (${counts.all})` },
-        { id: "shirts", label: `SHIRTS (${counts.shirts})` },
-        { id: "hoodies", label: `HOODIES (${counts.hoodies})` },
-        { id: "sets", label: `SETS (${counts.sets})` }
+        { id: "all", label: `All (${counts.all})` },
+        { id: "shirts", label: `Boxy Tees (${counts.shirts})` },
+        { id: "hoodies", label: `Drop-Shoulder Hoodies (${counts.hoodies})` },
+        { id: "sets", label: `Heavyweight Sets (${counts.sets})` },
+        { id: "shorts", label: `Heavyweight Shorts (${counts.shorts})` },
+        { id: "sweatpants", label: `Barrel-Leg Sweatpants (${counts.sweatpants})` }
       ];
 
       document.getElementById("categoryTabs").innerHTML = cats.map(c =>
@@ -1545,8 +3003,13 @@
         return true;
       });
 
+      const countEl = document.getElementById("catalogCount");
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"}`;
+      }
+
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">NO GARMENTS MATCH CURRENT FILTERS.</div>`;
+        grid.innerHTML = `<div class="empty-state">NO GARMENTS MATCH CURRENT FILTERS YET. TEXT (904) 701-1914 FOR UPCOMING DROP DATES.</div>`;
         return;
       }
 
@@ -1555,41 +3018,67 @@
         const card = document.createElement("article");
         card.className = "product-card";
         const tot = totalStock(item);
+        const preset = getPreset(item);
+        const smsHref = buildSmsHref(CONFIG.smsPhone, buildItemOrderText(item, "?"));
         const scarcity = tot === 0
           ? `<div class="scarcity-badge soldout">ARCHIVED / SOLD OUT</div>`
           : tot <= 3
             ? `<div class="scarcity-badge low">LOW STOCK · ${tot} LEFT</div>`
             : "";
 
+        const bundleHtml = item.category === "shirts"
+          ? `<div class="card-bundle-note">
+               <strong>Bundle pricing</strong>
+               Single tee: $40.00 · Twin pack: $70.00 ($35 ea) · 3-pack: $99.00 ($33 ea)
+             </div>`
+          : "";
+
+        const viewsToRender = getItemViews(item);
+        const angleButtonsHtml = viewsToRender.map((v, vi) =>
+          `<button class="angle-btn ${vi === 0 ? "active" : ""}" data-angle="${escapeHtml(v)}" aria-pressed="${vi === 0 ? "true" : "false"}" type="button">${escapeHtml(formatViewLabel(v, viewsToRender))}</button>`
+        ).join("");
+
         card.innerHTML = `
           <div class="card-media" data-sku="${escapeHtml(item.sku)}">
             <div class="media-slot" style="width:100%;height:100%;"></div>
             ${buildHudHtml(item)}
             ${scarcity}
-            <div class="angle-bar">
-              <button class="angle-btn active" data-angle="front" type="button">FRONT</button>
-              <button class="angle-btn" data-angle="back" type="button">BACK</button>
-              <button class="angle-btn" data-angle="detail" type="button">DETAIL</button>
-            </div>
           </div>
-          <div class="card-body" data-sku="${escapeHtml(item.sku)}">
-            <div class="card-top">
-              <h3 class="card-title">${escapeHtml(item.name)}</h3>
-              <span class="card-price">${CONFIG.showPrices ? `$${Number(item.price)}` : ""}</span>
-            </div>
+          <div class="angle-bar" role="group" aria-label="Product views">
+            ${angleButtonsHtml}
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-sku="${escapeHtml(item.sku)}">${escapeHtml(item.name)}</h3>
+            <div class="card-sku">SKU: ${escapeHtml(item.sku)}</div>
+            <div class="card-price">${CONFIG.showPrices ? formatPrice(item.price) : "VIEW ONLY"}</div>
             <div class="card-spec">
               <span class="color-chip" style="background:${escapeHtml(COLORWAY_SWATCHES[item.colorway] || "#333")}"></span>
-              <span>${escapeHtml(item.colorway)} · ${escapeHtml(item.sku)}</span>
+              <span>${escapeHtml(item.colorway)} · ${escapeHtml(preset.label.split("•")[1]?.trim() || "Heavyweight")}</span>
+            </div>
+            ${bundleHtml}
+            <p class="card-prod-note">${escapeHtml(item.placement || "Pressed in-house with DTF transfers and halftone distress textures. We confirm availability and fulfillment when you text or DM.")}</p>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm btn-block" data-sku="${escapeHtml(item.sku)}" type="button">VIEW DETAILS</button>
+              <a class="btn btn-primary btn-sm btn-block" href="${escapeHtml(smsHref)}">TEXT TO ORDER</a>
+              <div class="card-actions-row">
+                <a class="btn btn-outline btn-sm" data-dm-sku="${escapeHtml(item.sku)}" href="https://instagram.com/${escapeHtml(CONFIG.instagramHandle)}" target="_blank" rel="noopener">DM @OMERTA3039</a>
+                <button class="btn btn-outline btn-sm" data-copy-sku="${escapeHtml(item.sku)}" type="button">COPY DETAILS</button>
+              </div>
+              <div class="copy-feedback" data-copy-status="${escapeHtml(item.sku)}"></div>
             </div>
           </div>
         `;
 
         const mediaSlot = card.querySelector(".media-slot");
-        renderMediaElement(mediaSlot, item, "front", idx < 2);
+        renderMediaElement(mediaSlot, item, viewsToRender[0], idx < 2);
 
         const angleBtns = card.querySelectorAll(".angle-btn");
         const setCardAngle = (ang) => {
-          angleBtns.forEach(b => b.classList.toggle("active", b.dataset.angle === ang));
+          angleBtns.forEach(b => {
+            const active = b.dataset.angle === ang;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
           renderMediaElement(mediaSlot, item, ang, idx < 2);
         };
         angleBtns.forEach(btn => {
@@ -1602,17 +3091,18 @@
         const cardMedia = card.querySelector(".card-media");
         bindAngleSwipe(
           cardMedia,
-          () => card.querySelector(".angle-btn.active")?.dataset.angle || "front",
-          setCardAngle
+          () => card.querySelector(".angle-btn.active")?.dataset.angle || viewsToRender[0],
+          setCardAngle,
+          viewsToRender
         );
 
-        card.querySelector(".card-media").addEventListener("mouseenter", () => {
-          if (window.matchMedia("(hover: hover)").matches) {
+        cardMedia.addEventListener("mouseenter", () => {
+          if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) {
             renderMediaElement(mediaSlot, item, "back", idx < 2);
           }
         });
-        card.querySelector(".card-media").addEventListener("mouseleave", () => {
-          if (window.matchMedia("(hover: hover)").matches) {
+        cardMedia.addEventListener("mouseleave", () => {
+          if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) {
             const active = card.querySelector(".angle-btn.active")?.dataset.angle || "front";
             renderMediaElement(mediaSlot, item, active, idx < 2);
           }
@@ -1622,6 +3112,25 @@
           el.addEventListener("click", () => openModal(item.sku));
         });
 
+        const copyBtn = card.querySelector("[data-copy-sku]");
+        const copyStatus = card.querySelector("[data-copy-status]");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(buildItemOrderText(item, "?"));
+            if (copyStatus) copyStatus.textContent = "Order details copied.";
+            showToast(`COPIED // ${item.sku}`);
+            setTimeout(() => { if (copyStatus) copyStatus.textContent = ""; }, 2200);
+          });
+        }
+
+        const dmBtn = card.querySelector("[data-dm-sku]");
+        if (dmBtn) {
+          dmBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(buildItemOrderText(item, "?"));
+            showToast("ORDER DETAILS COPIED — PASTE IN IG DM");
+          });
+        }
+
         grid.appendChild(card);
       });
     }
@@ -1629,6 +3138,16 @@
     // =========================================================================
     // 9. GARMENT INSPECTION MODAL
     // =========================================================================
+    function updateModalDirectLinks(item) {
+      const sizeLabel = item.category === "sets"
+        ? `${state.splitTopSize} Top / ${state.splitBottomSize} Bottom`
+        : (state.selectedSize || "?");
+      const smsEl = document.getElementById("modalSmsDirect");
+      if (smsEl) {
+        smsEl.href = buildSmsHref(CONFIG.smsPhone, buildItemOrderText(item, sizeLabel));
+      }
+    }
+
     function openModal(sku) {
       const item = INVENTORY.find(i => i.sku === sku);
       if (!item) return;
@@ -1640,44 +3159,59 @@
       const firstInStock = SIZES.find(s => (item.stock[s] || 0) > 0) || "L";
       state.selectedSize = firstInStock;
 
-      document.getElementById("modalSku").textContent = `ITEM NO. ${item.sku}`;
+      document.getElementById("modalSku").textContent = `SKU: ${item.sku}`;
       document.getElementById("modalTitle").textContent = item.name;
-      document.getElementById("modalPrice").textContent = CONFIG.showPrices ? formatPrice(item.price) : "";
+      document.getElementById("modalPrice").textContent = CONFIG.showPrices ? `${formatPrice(item.price)} USD` : "";
 
       const preset = getPreset(item);
       document.getElementById("modalSpecs").innerHTML = `
         <div><strong>BLANK:</strong> ${escapeHtml(preset.label)}</div>
-        <div><strong>PRINT:</strong> Breathable 1-bit DTF halftone texture · Cold wash inside-out, hang dry</div>
-        <div><strong>DROP 01 AUDIT:</strong> ${escapeHtml(item.placement)}</div>
+        <div><strong>COLORWAY:</strong> ${escapeHtml(item.colorway)}</div>
+        <div><strong>PRINT &amp; CARE:</strong> Pressed in-house with 1-bit DTF halftone textures · Cold wash inside-out, hang dry</div>
+        <div><strong>PLACEMENT SPEC:</strong> ${escapeHtml(item.placement)}</div>
       `;
 
+      const modalViews = getItemViews(item);
+      const modalBtnsHtml = modalViews.map((v, vi) =>
+        `<button class="angle-btn ${vi === 0 ? "active" : ""}" data-mangle="${escapeHtml(v)}" aria-pressed="${vi === 0 ? "true" : "false"}" type="button">${escapeHtml(formatViewLabel(v, modalViews))}</button>`
+      ).join("");
       const mediaEl = document.getElementById("modalMedia");
-      mediaEl.innerHTML = `<div id="modalMediaSlot" style="width:100%;height:100%;"></div>${buildHudHtml(item)}
-        <div class="angle-bar">
-          <button class="angle-btn active" data-mangle="front" type="button">FRONT</button>
-          <button class="angle-btn" data-mangle="back" type="button">BACK</button>
-          <button class="angle-btn" data-mangle="detail" type="button">DETAIL</button>
-        </div>`;
+      const angleBarEl = document.getElementById("modalAngleBar");
+      mediaEl.innerHTML = `<div id="modalMediaSlot" style="width:100%;height:100%;"></div>${buildHudHtml(item)}`;
+      if (angleBarEl) angleBarEl.innerHTML = modalBtnsHtml;
       const slot = document.getElementById("modalMediaSlot");
-      renderMediaElement(slot, item, "front", true);
+      renderMediaElement(slot, item, modalViews[0], true);
       const setModalAngle = (ang) => {
-        mediaEl.querySelectorAll("[data-mangle]").forEach(b => b.classList.toggle("active", b.dataset.mangle === ang));
+        if (angleBarEl) {
+          angleBarEl.querySelectorAll("[data-mangle]").forEach(b => {
+            const active = b.dataset.mangle === ang;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
         renderMediaElement(slot, item, ang, true);
       };
-      mediaEl.querySelectorAll("[data-mangle]").forEach(btn => {
-        btn.addEventListener("click", () => setModalAngle(btn.dataset.mangle));
-      });
+      if (angleBarEl) {
+        angleBarEl.querySelectorAll("[data-mangle]").forEach(btn => {
+          btn.addEventListener("click", () => setModalAngle(btn.dataset.mangle));
+        });
+      }
       bindAngleSwipe(
         mediaEl,
-        () => mediaEl.querySelector(".angle-btn.active")?.dataset.mangle || "front",
-        setModalAngle
+        () => angleBarEl?.querySelector(".angle-btn.active")?.dataset.mangle || modalViews[0],
+        setModalAngle,
+        modalViews
       );
 
       renderModalSizes(item);
       renderMeasurements(item);
       updateFitFinder();
+      updateModalDirectLinks(item);
+      captureFocus();
       document.getElementById("itemModal").classList.add("open");
       syncBodyScrollLock();
+      const closeBtn = document.getElementById("closeModalBtn");
+      if (closeBtn && typeof closeBtn.focus === "function") closeBtn.focus();
       if (location.hash !== `#${sku}`) {
         history.replaceState(null, "", `#${sku}`);
       }
@@ -1691,21 +3225,21 @@
         area.innerHTML = `
           <div class="split-set-row">
             <div>
-              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-bottom:4px;">TOP SIZE</div>
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-bottom:4px;">TOP SIZE</div>
               <select id="splitTopSelect">
                 ${SIZES.map(s => `<option value="${s}" ${s === state.splitTopSize ? "selected" : ""}>${s} (${item.stock[s] || 0} left)</option>`).join("")}
               </select>
             </div>
             <div>
-              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);margin-bottom:4px;">BOTTOM SIZE</div>
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-bottom:4px;">BOTTOM SIZE</div>
               <select id="splitBottomSelect">
                 ${SIZES.map(s => `<option value="${s}" ${s === state.splitBottomSize ? "selected" : ""}>${s} (${item.stock[s] || 0} left)</option>`).join("")}
               </select>
             </div>
           </div>
         `;
-        document.getElementById("splitTopSelect").onchange = (e) => { state.splitTopSize = e.target.value; updateSetCta(item); };
-        document.getElementById("splitBottomSelect").onchange = (e) => { state.splitBottomSize = e.target.value; updateSetCta(item); };
+        document.getElementById("splitTopSelect").onchange = (e) => { state.splitTopSize = e.target.value; updateSetCta(item); updateModalDirectLinks(item); };
+        document.getElementById("splitBottomSelect").onchange = (e) => { state.splitBottomSize = e.target.value; updateSetCta(item); updateModalDirectLinks(item); };
         updateSetCta(item);
         return;
       }
@@ -1721,6 +3255,7 @@
         btn.addEventListener("click", () => {
           state.selectedSize = btn.dataset.msize;
           renderModalSizes(item);
+          updateModalDirectLinks(item);
         });
       });
 
@@ -1807,13 +3342,13 @@
     function renderClaimDrawer() {
       const box = document.getElementById("claimItemsContainer");
       if (!state.claimList.length) {
-        box.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">No garments in Claim List yet.</div>`;
+        box.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">No garments in Claim List yet. Tap any piece to add sizes or build a 2/$70 or 3/$99 tee pack.</div>`;
       } else {
         box.innerHTML = state.claimList.map((item, idx) => `
           <div class="claim-item">
             <div>
-              <div>${escapeHtml(item.name)}</div>
-              <div style="color:var(--text-muted);font-size:0.65rem;">${escapeHtml(item.sku)} · ${escapeHtml(item.colorway)} · ${escapeHtml(item.sizeLabel)}</div>
+              <div><strong>${escapeHtml(item.name)}</strong></div>
+              <div style="color:var(--text-muted);font-size:0.72rem;">${escapeHtml(item.sku)} · ${escapeHtml(item.colorway)} · ${escapeHtml(item.sizeLabel)}</div>
             </div>
             <button class="icon-btn" data-remove="${idx}" type="button">RM</button>
           </div>
@@ -1877,6 +3412,17 @@
           }));
           renderFilters();
           renderGrid();
+          renderFeaturedStrip();
+          updateStructuredData();
+          if (document.getElementById("opsModal")?.classList.contains("open")) {
+            openOpsConsole();
+          }
+          if (typeof applyRouteFromLocation === "function") {
+            const h = (location.hash || "").replace(/^#/, "");
+            if (h && INVENTORY.some(i => i.sku === decodeURIComponent(h))) {
+              applyRouteFromLocation();
+            }
+          }
         }
       } catch (_err) {
         // Silently keep embedded Drop 01 INVENTORY fallback
@@ -1921,6 +3467,17 @@
           pill.classList.add("live");
           renderFilters();
           renderGrid();
+          renderFeaturedStrip();
+          updateStructuredData();
+          if (document.getElementById("opsModal")?.classList.contains("open")) {
+            openOpsConsole();
+          }
+          if (typeof applyRouteFromLocation === "function") {
+            const h = (location.hash || "").replace(/^#/, "");
+            if (h && INVENTORY.some(i => i.sku === decodeURIComponent(h))) {
+              applyRouteFromLocation();
+            }
+          }
         }
       } catch (_) {
         // Silent fallback to embedded INVENTORY
@@ -1942,13 +3499,14 @@
         titleEl.appendChild(strongEl);
         card.appendChild(titleEl);
         const safeSkuFile = String(item.sku || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
-        ["front", "back", "detail"].forEach(ang => {
+        const viewsToCheck = getItemViews(item);
+        viewsToCheck.forEach(ang => {
           const line = document.createElement("div");
           line.textContent = `${ang}: CHECKING...`;
           const img = new Image();
           img.onload = () => { line.textContent = `${ang}: FOUND`; line.className = "status-ok"; };
           img.onerror = () => { line.textContent = `${ang}: MISSING`; line.className = "status-miss"; };
-          img.src = `./images/${safeSkuFile}-${ang}.webp`;
+          img.src = (item.images && item.images[ang]) ? item.images[ang] : `./images/${safeSkuFile}-${ang}.webp`;
           card.appendChild(line);
         });
         grid.appendChild(card);
@@ -2261,7 +3819,6 @@
         }
       }
 
-      // Reserve format & version regions before zigzag data placement
       qrWriteFormatAndVersion(baseModules, isFunc, spec.v, 0);
 
       let bitCursor = 0;
@@ -2347,8 +3904,34 @@
     }
 
     // =========================================================================
-    // 13. EVENT WIRING, PWA SHELL & INIT
+    // 13. EVENT WIRING, MOBILE MENU, PWA SHELL & INIT
     // =========================================================================
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+    if (menuToggleBtn && mobileNavDrawer) {
+      menuToggleBtn.addEventListener("click", () => {
+        const isOpen = mobileNavDrawer.classList.toggle("open");
+        menuToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        menuToggleBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      });
+      mobileNavDrawer.addEventListener("click", (e) => {
+        if (e.target && e.target.tagName === "A") {
+          mobileNavDrawer.classList.remove("open");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    const refineToggleBtn = document.getElementById("refineToggleBtn");
+    const refineRow = document.getElementById("refineRow");
+    if (refineToggleBtn && refineRow) {
+      refineToggleBtn.addEventListener("click", () => {
+        const isOpen = refineRow.classList.toggle("open");
+        refineToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        refineToggleBtn.textContent = isOpen ? "HIDE FILTERS" : "REFINE";
+      });
+    }
+
     document.getElementById("categoryTabs").addEventListener("click", e => {
       if (e.target.dataset.cat) {
         state.category = e.target.dataset.cat;
@@ -2394,17 +3977,47 @@
     function closeItemModal() {
       document.getElementById("itemModal").classList.remove("open");
       syncBodyScrollLock();
-      history.replaceState(null, "", location.pathname + location.search);
+      restoreFocus();
+      const catEl = document.getElementById("viewCatalog");
+      const inCatalog = catEl && !catEl.classList.contains("hidden-view");
+      history.replaceState(null, "", location.pathname + location.search + (inCatalog ? "#catalog" : ""));
     }
 
     function closeClaimDrawer() {
       document.getElementById("claimDrawer").classList.remove("open");
       syncBodyScrollLock();
+      restoreFocus();
     }
 
     function closeOpsModal() {
       document.getElementById("opsModal").classList.remove("open");
       syncBodyScrollLock();
+      restoreFocus();
+    }
+
+    function closePrivacyModal() {
+      document.getElementById("privacyModal")?.classList.remove("open");
+      syncBodyScrollLock();
+      restoreFocus();
+    }
+
+    const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+    if (openPrivacyBtn) {
+      openPrivacyBtn.addEventListener("click", () => {
+        captureFocus();
+        document.getElementById("privacyModal")?.classList.add("open");
+        syncBodyScrollLock();
+        const cb = document.getElementById("closePrivacyBtn");
+        if (cb && typeof cb.focus === "function") cb.focus();
+      });
+    }
+    const closePrivacyBtn = document.getElementById("closePrivacyBtn");
+    if (closePrivacyBtn) closePrivacyBtn.addEventListener("click", closePrivacyModal);
+    const privacyModalEl = document.getElementById("privacyModal");
+    if (privacyModalEl) {
+      privacyModalEl.addEventListener("click", e => {
+        if (e.target.id === "privacyModal") closePrivacyModal();
+      });
     }
 
     document.getElementById("closeModalBtn").addEventListener("click", closeItemModal);
@@ -2421,30 +4034,44 @@
 
     document.addEventListener("keydown", e => {
       const opsOpen = document.getElementById("opsModal").classList.contains("open");
+      const privacyOpen = document.getElementById("privacyModal")?.classList.contains("open");
       const drawerOpen = document.getElementById("claimDrawer").classList.contains("open");
       const modalOpen = document.getElementById("itemModal").classList.contains("open");
       if (e.key === "Escape") {
-        if (opsOpen) closeOpsModal();
+        if (privacyOpen) closePrivacyModal();
+        else if (opsOpen) closeOpsModal();
         else if (drawerOpen) closeClaimDrawer();
         else if (modalOpen) closeItemModal();
       } else if (modalOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-        const angles = ["front", "back", "detail"];
-        const mediaEl = document.getElementById("modalMedia");
-        const cur = mediaEl.querySelector(".angle-btn.active")?.dataset.mangle || "front";
-        const delta = e.key === "ArrowRight" ? 1 : -1;
-        const next = angles[(angles.indexOf(cur) + delta + angles.length) % angles.length];
-        const targetBtn = mediaEl.querySelector(`[data-mangle="${next}"]`);
-        if (targetBtn) targetBtn.click();
+        const angleBarEl = document.getElementById("modalAngleBar");
+        const btns = angleBarEl ? Array.from(angleBarEl.querySelectorAll("[data-mangle]")) : [];
+        if (btns.length > 1) {
+          const curIdx = Math.max(0, btns.findIndex(b => b.classList.contains("active")));
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          btns[(curIdx + delta + btns.length) % btns.length].click();
+        }
       }
     });
 
     document.getElementById("copySkuLinkBtn").addEventListener("click", () => {
-      const url = `${location.origin}${location.pathname}#${state.activeSku}`;
+      const url = `${CONFIG.siteUrl || (location.origin + location.pathname)}#${state.activeSku}`;
       navigator.clipboard?.writeText(url);
       document.getElementById("copySkuLinkBtn").textContent = "COPIED!";
       showToast(`LINK COPIED // #${state.activeSku}`);
       setTimeout(() => { document.getElementById("copySkuLinkBtn").textContent = "COPY #SKU LINK"; }, 1200);
     });
+
+    const modalDmDirect = document.getElementById("modalDmDirect");
+    if (modalDmDirect) {
+      modalDmDirect.addEventListener("click", () => {
+        const item = INVENTORY.find(i => i.sku === state.activeSku);
+        if (item) {
+          const sz = item.category === "sets" ? `${state.splitTopSize} Top / ${state.splitBottomSize} Bottom` : (state.selectedSize || "?");
+          navigator.clipboard?.writeText(buildItemOrderText(item, sz));
+          showToast("ORDER COPIED — PASTE IN IG DM");
+        }
+      });
+    }
 
     document.getElementById("unitToggleBtn").addEventListener("click", () => {
       state.unit = state.unit === "IN" ? "CM" : "IN";
@@ -2511,7 +4138,7 @@
 
     document.getElementById("dmInstagramLink").addEventListener("click", () => {
       navigator.clipboard?.writeText(buildInquiryText());
-      showToast("CLAIM COPIED - PASTE IN IG DM");
+      showToast("CLAIM COPIED — PASTE IN IG DM");
     });
 
     // Triple-click footer MMMXXXIX or ?owner=1
@@ -2622,6 +4249,65 @@
       }
     }
 
+    function setPageView(viewName, scrollTargetId = null) {
+      const homeEl = document.getElementById("viewHome");
+      const catEl = document.getElementById("viewCatalog");
+      const isCatalog = viewName === "catalog";
+      if (homeEl) homeEl.classList.toggle("hidden-view", isCatalog);
+      if (catEl) catEl.classList.toggle("hidden-view", !isCatalog);
+
+      if (typeof document.querySelectorAll === "function") {
+        document.querySelectorAll("[data-nav]").forEach(a => {
+          const key = a.getAttribute("data-nav");
+          const active = isCatalog
+            ? key === "catalog"
+            : (scrollTargetId ? key === scrollTargetId : key === "home");
+          a.classList.toggle("active", active);
+          if (active) a.setAttribute("aria-current", "page");
+          else if (typeof a.removeAttribute === "function") a.removeAttribute("aria-current");
+        });
+      }
+
+      if (typeof window.scrollTo === "function") {
+        if (scrollTargetId) {
+          const targetEl = document.getElementById(scrollTargetId);
+          if (targetEl && typeof targetEl.scrollIntoView === "function") {
+            targetEl.scrollIntoView({ behavior: "smooth" });
+          } else {
+            window.scrollTo(0, 0);
+          }
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+    }
+
+    function applyRouteFromLocation() {
+      const itemParam = new URLSearchParams(location.search).get("item");
+      const rawHash = (location.hash || "").replace(/^#/, "");
+      const decodedHash = rawHash ? decodeURIComponent(rawHash) : "";
+
+      if (itemParam) {
+        setPageView("catalog");
+        openModal(itemParam);
+        return;
+      }
+      if (decodedHash && INVENTORY.some(i => i.sku === decodedHash)) {
+        setPageView("catalog");
+        openModal(decodedHash);
+        return;
+      }
+      if (decodedHash === "catalog") {
+        setPageView("catalog");
+      } else if (decodedHash === "catalog-size-charts" || decodedHash === "catalog-policies") {
+        setPageView("catalog", decodedHash);
+      } else if (decodedHash === "about" || decodedHash === "how-to-order") {
+        setPageView("home", decodedHash);
+      } else {
+        setPageView("home");
+      }
+    }
+
     // Boot
     syncHeaderHeight();
     window.addEventListener("resize", syncHeaderHeight);
@@ -2632,20 +4318,20 @@
     saveClaimList();
     renderFilters();
     renderGrid();
-    syncLocalCatalogJson();
+    renderFeaturedStrip();
+    updateStructuredData();
+    const localSyncPromise = syncLocalCatalogJson();
     syncGoogleSheet();
 
     if (new URLSearchParams(location.search).get("owner") === "1") {
-      openOpsConsole();
-    }
-    if (location.hash && location.hash.length > 1) {
-      openModal(decodeURIComponent(location.hash.slice(1)));
-    }
-    window.addEventListener("hashchange", () => {
-      if (location.hash && location.hash.length > 1) {
-        openModal(decodeURIComponent(location.hash.slice(1)));
+      if (localSyncPromise && typeof localSyncPromise.finally === "function") {
+        localSyncPromise.finally(() => openOpsConsole());
+      } else {
+        openOpsConsole();
       }
-    });
+    }
+    applyRouteFromLocation();
+    window.addEventListener("hashchange", applyRouteFromLocation);
   </script>
 </body>
 </html>

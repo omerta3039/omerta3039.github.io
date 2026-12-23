@@ -1,7 +1,7 @@
 {
-  "name": "OMERTA 3039 - Drop 01 Mobile Catalog",
+  "name": "OMERTA 3039 — Heavyweight Bootleg Streetwear Catalog",
   "short_name": "OMERTA 3039",
-  "description": "Silence is the uniform. View-only streetwear lookbook, fit finder, and live inventory claim catalog.",
+  "description": "Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. View-only mobile catalog & SMS/DM order guide.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

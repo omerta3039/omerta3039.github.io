@@ -1,98 +1,207 @@
 [
   {
-    "sku": "OMR-01-SET",
-    "name": "OMERTA 3039 HEAVY FLEECE SET",
-    "category": "sets",
-    "preset": "SET_400",
-    "colorway": "Obsidian Black",
-    "price": 160,
+    "sku": "OMR-02-TEE",
+    "name": "SEIZE THE DAY BOXY TEE",
+    "category": "shirts",
+    "preset": "TEE_270",
+    "colorway": "Washed Charcoal",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Distressed burnt-orange MMMXXXIX chest wordmark. Back: Oversized MEMENTO MORI / SEIZE THE DAY burnt-orange type framing a white raven on ribcage graphic. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-02-tee-front.webp",
+      "back": "./images/omr-02-tee-back.webp",
+      "detail": "./images/omr-02-tee-detail.webp"
+    }
+  },
+  {
+    "sku": "OMR-04-HDY",
+    "name": "VESPERA DROP-SHOULDER HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Navy Blue",
+    "price": 95,
     "stock": {
       "S": 1,
       "M": 2,
       "L": 3,
-      "XL": 1,
-      "2XL": 0
-    },
-    "placement": "OMERTA 3039 front chest hit / MMMXXXIX back & outer-leg hit / Zero sleeve hits"
-  },
-  {
-    "sku": "OMR-02-HD",
-    "name": "SILENCE 400GSM BOXY HOODIE",
-    "category": "hoodies",
-    "preset": "HOODIE_400",
-    "colorway": "Forest Green",
-    "price": 95,
-    "stock": {
-      "S": 0,
-      "M": 2,
-      "L": 2,
-      "XL": 1,
+      "XL": 2,
       "2XL": 1
     },
-    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+    "placement": "Front: Left-chest 3039 cream & crimson barbed emblem. Back: Full-back EX UMBRA IN SOLEM · VESPERA skull nun with serpent cross and MMMXXXIX · ARCHIVES banner. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-04-hdy-front.webp",
+      "back": "./images/omr-04-hdy-back.webp"
+    }
   },
   {
-    "sku": "OMR-03-HD",
-    "name": "904 ARCHIVE FLEECE HOODIE",
+    "sku": "OMR-08-TEE",
+    "name": "MORTAL FLESH IMMORTAL LEGACY TEE",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Vintage White",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Burnt-orange MORTAL FLESH / IMMORTAL LEGACY two-line chest print. Back: Oversized chained skull & raven over stacked burnt-orange MMMXXXIX wordmarks (EST 2025 hem hit). Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-08-tee-front.webp",
+      "back": "./images/omr-08-tee-back.webp",
+      "detail": "./images/omr-08-tee-detail.webp"
+    }
+  },
+  {
+    "sku": "OMR-09-HDY",
+    "name": "DISAPPOINTED BY LOVED ONES HOODIE",
     "category": "hoodies",
     "preset": "HOODIE_400",
-    "colorway": "Suede Brown",
+    "colorway": "Heather Grey",
     "price": 95,
     "stock": {
       "S": 1,
-      "M": 1,
-      "L": 0,
-      "XL": 1,
-      "2XL": 0
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
     },
-    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+    "placement": "Front: Full-chest black brush 3039 over distressed MMMXXXIX ARCHIVES bar. Back: DISAPPOINTED by LOVED ONES tattooed fallen angel with $30.39 URBAN! STREETWEAR CONCEPT tag & crimson accents. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-09-hdy-front.webp",
+      "back": "./images/omr-09-hdy-back.webp"
+    }
   },
   {
-    "sku": "OMR-04-TEE",
-    "name": "UNIFORM 270GSM MINERAL TEE",
+    "sku": "OMR-10-TEE",
+    "name": "UNDEFEATED BOXY TEE",
     "category": "shirts",
     "preset": "TEE_270",
+    "colorway": "Washed Charcoal",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Oversized warped distressed off-white MMMXXXIX chest graphic. Back: Distressed UNDEFEATED header with smoking skeleton skull & \"Smoke kills the vibe. Permanently.\" caption. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-10-tee-front.webp",
+      "back": "./images/omr-10-tee-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-11-TEE",
+    "name": "LAUNDRY DAY BOXY TEE (GMF CLOTHING × 3039 MEDIA)",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
     "colorway": "Obsidian Black",
     "price": 40,
     "stock": {
       "S": 2,
-      "M": 4,
-      "L": 3,
-      "XL": 2,
-      "2XL": 0
-    },
-    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
-  },
-  {
-    "sku": "OMR-05-TEE",
-    "name": "COASTAL PEACHED BOXY TEE",
-    "category": "shirts",
-    "preset": "TEE_240",
-    "colorway": "Coastal Sage",
-    "price": 40,
-    "stock": {
-      "S": 1,
       "M": 3,
-      "L": 2,
-      "XL": 0,
+      "L": 4,
+      "XL": 2,
       "2XL": 1
     },
-    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+    "placement": "Front: Neon-lime GMF + white script Clothing with $100 bill on clothespins & 3039 Media globe badge. Back: 3039 Media · LAUNDRY Day dual cash-loaded washers & \"CLEANLINESS IS NEXT TO GODLINESS...\" in white/lime. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-11-tee-front.webp",
+      "back": "./images/omr-11-tee-back.webp"
+    }
   },
   {
-    "sku": "OMR-06-TEE",
-    "name": "DUSTY ROSE ARCHIVE TEE",
+    "sku": "OMR-12-SET",
+    "name": "F!@# LOVE HEAVYWEIGHT SET",
+    "category": "sets",
+    "preset": "SET_TEE_SHT",
+    "colorway": "Vintage White",
+    "price": 90,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Matched 2-Piece Set (OMR-12-TEE + OMR-12-SHT): Resting cherub target tee (CUPID SHOT straight at your HEART back) paired with HEARTLESS front / crimson F!@# Love back-pocket heavyweight fleece shorts.",
+    "images": {
+      "set": "./images/omr-12-set-front.webp",
+      "front": "./images/omr-12-tee-front.webp",
+      "back": "./images/omr-12-tee-back.webp",
+      "shorts-front": "./images/omr-12-sht-front.webp",
+      "shorts-back": "./images/omr-12-sht-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-12-TEE",
+    "name": "F!@# LOVE BOXY TEE",
     "category": "shirts",
-    "preset": "TEE_240",
-    "colorway": "Dusty Rose",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Vintage White",
     "price": 40,
     "stock": {
-      "S": 0,
-      "M": 2,
-      "L": 2,
-      "XL": 1,
-      "2XL": 0
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
     },
-    "placement": "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits"
+    "placement": "Front: Winged cherub over crimson bullseye heart target with F!@# Love & MMMXXXIX. Back: CUPID SHOT straight at your HEART black/crimson armed cherub graphic. Pairs with OMR-12-SHT.",
+    "images": {
+      "front": "./images/omr-12-tee-front.webp",
+      "back": "./images/omr-12-tee-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-12-SHT",
+    "name": "F!@# LOVE HEAVYWEIGHT SHORTS",
+    "category": "shorts",
+    "preset": "SHORTS_380",
+    "colorway": "Vintage White",
+    "price": 55,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Oversized black HEARTLESS typography with crimson broken-heart A. Back: Crimson F!@# Love hit beneath right rear welt pocket. Elastic drawstring waist; pairs with OMR-12-TEE.",
+    "images": {
+      "front": "./images/omr-12-sht-front.webp",
+      "back": "./images/omr-12-sht-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-14-TEE",
+    "name": "WHO ARE YOU BOXY TEE (OMERTA 3039 × GMF PRODUCTIONS)",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Vintage White",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Left-chest black haloed devil-cherub (GMF mark). Back: Crimson devil \"WHO ARE YOU?\" newspaper portrait over GMF PRODUCTIONS typography & distressed crimson MMMXXXIX hem wordmark. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-14-tee-front.webp",
+      "back": "./images/omr-14-tee-back.webp"
+    }
   }
 ]
