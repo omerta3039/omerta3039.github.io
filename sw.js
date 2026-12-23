@@ -1,4 +1,4 @@
-const CACHE_NAME = "omerta-3039-catalog-v6";
+const CACHE_NAME = "omerta-3039-catalog-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -35,7 +35,8 @@ self.addEventListener("fetch", (event) => {
     req.mode === "navigate" ||
     url.pathname === "/" ||
     url.pathname.endsWith(".html") ||
-    url.hostname.includes("google") ||
+    url.hostname === "docs.google.com" ||
+    url.hostname.endsWith(".googleusercontent.com") ||
     url.pathname.endsWith(".csv") ||
     url.pathname.endsWith("/catalog.json")
   ) {
