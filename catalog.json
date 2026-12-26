@@ -38,7 +38,16 @@
     "images": {
       "front": "./images/omr-04-hdy-front.webp",
       "back": "./images/omr-04-hdy-back.webp"
-    }
+    },
+    "reviews": [
+      {
+        "author": "Jordan W.",
+        "ratingValue": 5,
+        "datePublished": "2026-12-26",
+        "reviewBody": "The hoodie is very warm & comfortable, not too tight, and the print is smooth with no peeling after the first wear. (Size worn: S)",
+        "verifiedPurchase": true
+      }
+    ]
   },
   {
     "sku": "OMR-08-TEE",

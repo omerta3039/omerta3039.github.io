@@ -1081,34 +1081,59 @@ function verifyReviewsArchitecture() {
   const liveCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog.json"), "utf8"));
 
   try {
-    // 1. Live catalog.json with 0 reviews must omit BOTH aggregateRating and review completely
+    // 1. Live catalog.json: OMR-04-HDY emits aggregateRating + review, other 9 SKUs omit both
     env.api.setInventory(liveCatalog);
     env.api.renderGrid();
     env.api.updateStructuredData();
 
     const liveLd = JSON.parse(env.doc.getElementById("omertaJsonLd").textContent);
     const liveItems = liveLd["@graph"].find((n) => n["@type"] === "ItemList").itemListElement;
-    let totalLiveReviews = 0;
+    let reviewedLiveCount = 0;
+    let zeroReviewLiveCount = 0;
     for (const entry of liveItems) {
       const prod = entry.item;
       const src = liveCatalog.find((c) => c.sku === prod.sku);
       const validSrc = env.api.getValidReviews(src);
-      totalLiveReviews += validSrc.length;
       if (validSrc.length === 0) {
+        zeroReviewLiveCount++;
         assert.equal("aggregateRating" in prod, false, `0-review SKU ${prod.sku} must omit aggregateRating`);
         assert.equal("review" in prod, false, `0-review SKU ${prod.sku} must omit review`);
       } else {
+        reviewedLiveCount++;
         assert.equal(prod.aggregateRating.reviewCount, validSrc.length);
         assert.equal(prod.review.length, validSrc.length);
       }
     }
-    if (totalLiveReviews === 0) {
-      assert.equal(
-        env.doc.getElementById("catalogReviewsSection").classList.contains("hidden-view"),
-        true,
-        "#catalogReviewsSection must stay hidden when 0 reviews exist"
-      );
-    }
+
+    const hdyProd = liveItems.find((e) => e.item.sku === "OMR-04-HDY")?.item;
+    assert.ok(hdyProd, "OMR-04-HDY must exist in live catalog JSON-LD");
+    assert.deepEqual(hdyProd.aggregateRating, {
+      "@type": "AggregateRating",
+      ratingValue: "5.0",
+      reviewCount: 1,
+      bestRating: "5",
+      worstRating: "1"
+    });
+    assert.equal(hdyProd.review.length, 1);
+    assert.equal(hdyProd.review[0].author.name, "Jordan W.");
+    assert.equal(hdyProd.review[0].datePublished, "2026-12-26");
+    assert.equal(hdyProd.review[0].reviewRating.ratingValue, 5);
+    assert.equal(reviewedLiveCount, 1, "Expected exactly 1 live reviewed SKU (OMR-04-HDY)");
+    assert.equal(zeroReviewLiveCount, liveCatalog.length - 1, "Expected other 9 SKUs to emit 0 review tags");
+
+    // Verify OMR-04-HDY renders visibly on catalog section and modal
+    assert.equal(
+      env.doc.getElementById("catalogReviewsSection").classList.contains("hidden-view"),
+      false,
+      "#catalogReviewsSection must be visible when OMR-04-HDY has a verified review"
+    );
+    const liveRevHtml = env.doc.getElementById("catalogReviewsGrid").innerHTML;
+    assert.ok(liveRevHtml.includes("Jordan W."), "Visible catalog reviews must include Jordan W.");
+    assert.ok(liveRevHtml.includes("Dec 26, 2026"), "Visible catalog reviews must include Dec 26, 2026");
+
+    env.api.openModal("OMR-04-HDY");
+    assert.equal(env.doc.getElementById("modalRatingSummary").textContent, "★ 5.0 (1 review)");
+    assert.ok(env.doc.getElementById("modalReviewsSection").innerHTML.includes("Jordan W."));
 
     // 2. Synthetic in-memory reviews: 1-review, multi-review averaging, empty [], invalid filtering & XSS escaping
     const fixtureInv = [
@@ -1212,11 +1237,13 @@ function verifyReviewsArchitecture() {
       "Modal rating summary must stay hidden for 0-review SKUs"
     );
 
-    // 3. Verify review.html (/review landing page) & sitemap.xml entry
+    // 3. Verify review.html (/review landing page), empty placeholder default, & sitemap.xml entry
     const reviewHtmlPath = path.join(ROOT, "review.html");
     assert.ok(fs.existsSync(reviewHtmlPath), "review.html missing for /review insert-card QR");
     const reviewHtml = fs.readFileSync(reviewHtmlPath, "utf8");
     assert.match(reviewHtml, /id="reviewSkuSelect"/);
+    assert.match(reviewHtml, /<option value="" selected disabled>Select your piece\.\.\.<\/option>/);
+    assert.match(reviewHtml, /Select the piece you bought first\./);
     assert.match(reviewHtml, /ca-pub-5263556147642644/);
     assert.match(reviewHtml, /https:\/\/omerta3039\.shop\/review/);
     assert.match(reviewHtml, /\$5 coupon/i);

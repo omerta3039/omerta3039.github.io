@@ -325,8 +325,8 @@
       <section class="card" aria-label="Submit a product review">
         <div class="field-group">
           <label class="field-label" for="reviewSkuSelect">1. Select Your Piece (SKU)</label>
-          <select id="reviewSkuSelect" class="control-select tabular">
-            <option value="OMR-02-TEE">OMR-02-TEE — SEIZE THE DAY BOXY TEE</option>
+          <select id="reviewSkuSelect" class="control-select tabular" required>
+            <option value="" selected disabled>Select your piece...</option>
           </select>
         </div>
 
@@ -449,8 +449,10 @@
     }
 
     function buildReviewMessage() {
-      const sku = skuSelect.value || "OMR-SKU";
-      const label = skuSelect.options[skuSelect.selectedIndex]?.textContent || sku;
+      const sku = skuSelect.value || "";
+      const label = sku
+        ? (skuSelect.options[skuSelect.selectedIndex]?.textContent || sku)
+        : "(Select your piece above)";
       const author = (authorInput.value || "").trim() || "(Your Name)";
       const size = sizeSelect.value || "L";
       const body = (bodyInput.value || "").trim() || "(Add a brief note on fit, blank weight, and print feel)";
@@ -463,10 +465,25 @@
       ].join("\n");
     }
 
+    function requireSelectedPiece(e) {
+      if (!skuSelect.value) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        statusEl.textContent = "Select the piece you bought first.";
+        statusEl.style.color = "var(--primary-hover)";
+        skuSelect.focus();
+        return false;
+      }
+      statusEl.style.color = "var(--status-ok)";
+      return true;
+    }
+
     function syncOutputs() {
       const msg = buildReviewMessage();
       previewBox.textContent = msg;
-      smsLink.href = buildSmsHref(SMS_PHONE, msg);
+      smsLink.href = skuSelect.value ? buildSmsHref(SMS_PHONE, msg) : "#reviewSkuSelect";
+      if (skuSelect.value && statusEl.textContent === "Select the piece you bought first.") {
+        statusEl.textContent = "";
+      }
     }
 
     document.getElementById("ratingGrid").addEventListener("click", (e) => {
@@ -486,13 +503,19 @@
       el.addEventListener("change", syncOutputs);
     });
 
+    smsLink.addEventListener("click", (e) => {
+      if (!requireSelectedPiece(e)) return;
+    });
+
     copyBtn.addEventListener("click", () => {
+      if (!requireSelectedPiece()) return;
       const msg = buildReviewMessage();
       navigator.clipboard?.writeText(msg);
       statusEl.textContent = "Review copied — paste into SMS (904) 701-1914 or IG DM @Omerta3039.";
     });
 
-    dmLink.addEventListener("click", () => {
+    dmLink.addEventListener("click", (e) => {
+      if (!requireSelectedPiece(e)) return;
       const msg = buildReviewMessage();
       navigator.clipboard?.writeText(msg);
       statusEl.textContent = "Review copied to clipboard — paste in your IG DM to @Omerta3039.";
@@ -505,14 +528,19 @@
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items) || !items.length) return;
-        skuSelect.innerHTML = items.map((item) => {
+        const hasValidMatch = Boolean(
+          requestedSku && items.some((item) => String(item.sku || "").trim().toUpperCase() === requestedSku)
+        );
+        const placeholderOpt = `<option value=""${hasValidMatch ? "" : " selected"} disabled>Select your piece...</option>`;
+        const itemOpts = items.map((item) => {
           const sku = String(item.sku || "").trim();
           const name = String(item.name || sku).trim();
-          const sel = requestedSku && sku.toUpperCase() === requestedSku ? " selected" : "";
+          const sel = hasValidMatch && sku.toUpperCase() === requestedSku ? " selected" : "";
           return `<option value="${sku.replace(/"/g, "&quot;")}"${sel}>${sku} — ${name}</option>`;
         }).join("");
+        skuSelect.innerHTML = placeholderOpt + itemOpts;
       } catch (_err) {
-        // Keep fallback option if offline
+        // Keep placeholder option if offline
       } finally {
         syncOutputs();
       }
