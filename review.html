@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0D">
+  <title>Rate Your Piece | Omerta 3039 Customer Feedback</title>
+  <meta name="description" content="Leave an honest 1–5 star fit and fabric review for your Omerta 3039 heavyweight streetwear piece and secure $5 off your next drop.">
+  <link rel="canonical" href="https://omerta3039.shop/review">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="google-adsense-account" content="ca-pub-5263556147642644">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5263556147642644" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-canvas: #0B0B0D;
+      --bg-secondary: #22211E;
+      --bg-surface: #141418;
+      --text-primary: #ECECE9;
+      --text-bone: #E8D8B0;
+      --text-muted: #A1A198;
+      --primary: #C8341F;
+      --primary-hover: #DC3D26;
+      --primary-fg: #FFFFFF;
+      --accent: #E8D8B0;
+      --border: #414141;
+      --border-subtle: rgba(245, 245, 245, 0.14);
+      --status-ok: #10B981;
+      --font-heading: 'Anton', Impact, 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --duration-fast: 150ms;
+      --easing: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: var(--text-bone); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--primary-hover); }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-canvas);
+      border-bottom: 2px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 0;
+    }
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a { text-decoration: none; color: var(--text-muted); min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text-bone); }
+
+    main { padding: 36px 0 64px; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      letter-spacing: 0.03em;
+      line-height: 1.02;
+      text-transform: uppercase;
+      text-shadow: 3px 2px 0 var(--primary);
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 1rem;
+      color: var(--text-primary);
+      max-width: 60ch;
+      margin-bottom: 18px;
+    }
+    .promo-strip {
+      border: 2px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--bg-secondary);
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .control-input,
+    .control-select,
+    .control-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      background: var(--bg-canvas);
+      border: 2px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .control-textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .rating-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .rating-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .rating-btn {
+      min-height: 54px;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: border-color var(--duration-fast) var(--easing), background var(--duration-fast) var(--easing);
+    }
+    .rating-btn:hover { border-color: var(--accent); }
+    .rating-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .rating-btn strong {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .rating-btn span {
+      font-size: 0.7rem;
+      opacity: 0.92;
+      line-height: 1.2;
+    }
+    .field-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .field-split { grid-template-columns: 2fr 1fr; }
+    }
+    .preview-box {
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      color: var(--text-bone);
+      line-height: 1.55;
+    }
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .action-stack { flex-direction: row; flex-wrap: wrap; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 2px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      flex: 1 1 auto;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-fg); }
+    .btn-outline { background: var(--bg-canvas); border-color: var(--accent); color: var(--accent); }
+    .btn-outline:hover { box-shadow: 3px 3px 0 var(--primary); color: var(--accent); }
+    .feedback-status {
+      min-height: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--status-ok);
+    }
+    .care-summary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .care-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .care-tile {
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 12px;
+    }
+    .care-tile strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .care-tile span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .site-footer {
+      border-top: 2px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 28px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
+    .footer-nav a { color: var(--text-bone); text-decoration: none; }
+    .footer-nav a:hover { text-decoration: underline; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">OMERTA <span>3039</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Catalog</a>
+        <a href="./about.html">About</a>
+        <a href="./guides/heavyweight-gsm-fit-guide.html">GSM &amp; Fit Guide</a>
+        <a href="./guides/dtf-garment-care-guide.html">DTF Care Guide</a>
+        <a href="./review.html" aria-current="page">Rate Your Piece</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="eyebrow">OMERTA 3039 // CUSTOMER FEEDBACK // JACKSONVILLE, FL 904</div>
+      <h1>TELL US HOW IT FEELS.</h1>
+      <p class="lead">We press every piece to order in Jacksonville, FL on heavyweight blanks. Honest feedback keeps our standards sharp.</p>
+      <div class="promo-strip tabular">
+        ALL REVIEWS — GOOD OR BAD — RECEIVE A $5 COUPON FOR OUR NEXT DROP.
+      </div>
+
+      <section class="card" aria-label="Submit a product review">
+        <div class="field-group">
+          <label class="field-label" for="reviewSkuSelect">1. Select Your Piece (SKU)</label>
+          <select id="reviewSkuSelect" class="control-select tabular">
+            <option value="OMR-02-TEE">OMR-02-TEE — SEIZE THE DAY BOXY TEE</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">2. Rate the Fit &amp; Print (1–5 Stars)</span>
+          <div class="rating-grid" id="ratingGrid" role="radiogroup" aria-label="Star rating">
+            <button type="button" class="rating-btn" data-rating="1" aria-checked="false" role="radio">
+              <strong>1★</strong><span>Not the fit</span>
+            </button>
+            <button type="button" class="rating-btn" data-rating="2" aria-checked="false" role="radio">
+              <strong>2★</strong><span>Sizing off</span>
+            </button>
+            <button type="button" class="rating-btn" data-rating="3" aria-checked="false" role="radio">
+              <strong>3★</strong><span>Decent</span>
+            </button>
+            <button type="button" class="rating-btn" data-rating="4" aria-checked="false" role="radio">
+              <strong>4★</strong><span>Solid print</span>
+            </button>
+            <button type="button" class="rating-btn active" data-rating="5" aria-checked="true" role="radio">
+              <strong>5★</strong><span>Heavyweight · Best piece yet</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-split">
+          <div class="field-group">
+            <label class="field-label" for="reviewAuthorInput">3. Your Name / Initials</label>
+            <input id="reviewAuthorInput" class="control-input" type="text" placeholder="e.g. Marcus J." autocomplete="name" maxlength="60">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reviewSizeSelect">Size Worn</label>
+            <select id="reviewSizeSelect" class="control-select">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L" selected>L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+              <option value="3XL">3XL</option>
+              <option value="4XL">4XL</option>
+              <option value="5XL">5XL</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reviewBodyInput">4. Brief Fit, Blank Weight &amp; Print Note</label>
+          <textarea id="reviewBodyInput" class="control-textarea" placeholder="How does the boxy cut drape, how heavy does the blank feel, and how is the 1-bit DTF print holding up?"></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Formatted Review Preview</span>
+          <div class="preview-box" id="reviewPreviewBox"></div>
+        </div>
+
+        <div class="action-stack">
+          <a class="btn btn-primary" id="smsReviewLink" href="sms:+19047011914">TEXT REVIEW — (904) 701-1914</a>
+          <a class="btn btn-outline" id="dmReviewLink" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener noreferrer">DM @OMERTA3039</a>
+          <button type="button" class="btn btn-outline" id="copyReviewBtn">COPY REVIEW</button>
+        </div>
+        <div class="feedback-status" id="reviewFeedbackStatus" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-label="DTF garment care quick reference">
+        <div class="field-label">GARMENT CARE QUICK GUIDE (KEEP YOUR 1-BIT DTF PRINT SHARP)</div>
+        <div class="care-summary">
+          <div class="care-tile">
+            <strong>WASH COLD</strong>
+            <span>Machine wash cold (30°C / 85°F max). No bleach, fabric softener, or harsh powders.</span>
+          </div>
+          <div class="care-tile">
+            <strong>INSIDE OUT</strong>
+            <span>Turn garment inside-out before washing to protect front chest &amp; oversized back prints.</span>
+          </div>
+          <div class="care-tile">
+            <strong>AIR DRY</strong>
+            <span>Hang dry or lay flat. Avoid high-heat dryers and never iron directly onto the graphic.</span>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">
+          Full instructions: <a href="./guides/dtf-garment-care-guide.html">DTF Streetwear Garment Care Guide</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="./index.html">Drop 01 Catalog</a>
+        <a href="./about.html">About Omerta 3039</a>
+        <a href="./guides/heavyweight-gsm-fit-guide.html">Heavyweight GSM &amp; Fit Guide</a>
+        <a href="./guides/dtf-garment-care-guide.html">DTF Garment Care Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>Jacksonville, FL &middot; 904</span>
+        <span>MMMXXXIX</span>
+        <span>&copy; 2026 Omerta 3039 &middot; omerta3039.shop</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SMS_PHONE = "+19047011914";
+    let selectedRating = 5;
+
+    const skuSelect = document.getElementById("reviewSkuSelect");
+    const authorInput = document.getElementById("reviewAuthorInput");
+    const sizeSelect = document.getElementById("reviewSizeSelect");
+    const bodyInput = document.getElementById("reviewBodyInput");
+    const previewBox = document.getElementById("reviewPreviewBox");
+    const smsLink = document.getElementById("smsReviewLink");
+    const dmLink = document.getElementById("dmReviewLink");
+    const copyBtn = document.getElementById("copyReviewBtn");
+    const statusEl = document.getElementById("reviewFeedbackStatus");
+
+    function buildSmsHref(phone, text) {
+      const isIos = /iPad|iPhone|iPod/i.test(navigator.userAgent || "");
+      return `sms:${phone}${isIos ? "?&body=" : "?body="}${encodeURIComponent(text)}`;
+    }
+
+    function buildReviewMessage() {
+      const sku = skuSelect.value || "OMR-SKU";
+      const label = skuSelect.options[skuSelect.selectedIndex]?.textContent || sku;
+      const author = (authorInput.value || "").trim() || "(Your Name)";
+      const size = sizeSelect.value || "L";
+      const body = (bodyInput.value || "").trim() || "(Add a brief note on fit, blank weight, and print feel)";
+      return [
+        "OMERTA 3039 // VERIFIED REVIEW ($5 NEXT-DROP COUPON)",
+        `Piece: ${label}`,
+        `Rating: ${selectedRating}/5 (${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)})`,
+        `Name: ${author} | Size Worn: ${size}`,
+        `Review: ${body}`
+      ].join("\n");
+    }
+
+    function syncOutputs() {
+      const msg = buildReviewMessage();
+      previewBox.textContent = msg;
+      smsLink.href = buildSmsHref(SMS_PHONE, msg);
+    }
+
+    document.getElementById("ratingGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-rating]");
+      if (!btn) return;
+      selectedRating = Number(btn.dataset.rating) || 5;
+      document.querySelectorAll("#ratingGrid [data-rating]").forEach((b) => {
+        const active = Number(b.dataset.rating) === selectedRating;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-checked", active ? "true" : "false");
+      });
+      syncOutputs();
+    });
+
+    [skuSelect, authorInput, sizeSelect, bodyInput].forEach((el) => {
+      el.addEventListener("input", syncOutputs);
+      el.addEventListener("change", syncOutputs);
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const msg = buildReviewMessage();
+      navigator.clipboard?.writeText(msg);
+      statusEl.textContent = "Review copied — paste into SMS (904) 701-1914 or IG DM @Omerta3039.";
+    });
+
+    dmLink.addEventListener("click", () => {
+      const msg = buildReviewMessage();
+      navigator.clipboard?.writeText(msg);
+      statusEl.textContent = "Review copied to clipboard — paste in your IG DM to @Omerta3039.";
+    });
+
+    async function loadSkusFromCatalog() {
+      const requestedSku = (new URLSearchParams(location.search).get("sku") || "").trim().toUpperCase();
+      try {
+        const res = await fetch("./catalog.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const items = await res.json();
+        if (!Array.isArray(items) || !items.length) return;
+        skuSelect.innerHTML = items.map((item) => {
+          const sku = String(item.sku || "").trim();
+          const name = String(item.name || sku).trim();
+          const sel = requestedSku && sku.toUpperCase() === requestedSku ? " selected" : "";
+          return `<option value="${sku.replace(/"/g, "&quot;")}"${sel}>${sku} — ${name}</option>`;
+        }).join("");
+      } catch (_err) {
+        // Keep fallback option if offline
+      } finally {
+        syncOutputs();
+      }
+    }
+
+    syncOutputs();
+    loadSkusFromCatalog();
+  </script>
+</body>
+</html>

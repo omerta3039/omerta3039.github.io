@@ -1076,6 +1076,164 @@ function verifyMerchantStructuredDataAndPolicy() {
 
 record("09. Merchant JSON-LD (Product + Organization) & Fulfillment Policy Parity", verifyMerchantStructuredDataAndPolicy);
 
+function verifyReviewsArchitecture() {
+  const originalInv = env.api.getInventory();
+  const liveCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog.json"), "utf8"));
+
+  try {
+    // 1. Live catalog.json with 0 reviews must omit BOTH aggregateRating and review completely
+    env.api.setInventory(liveCatalog);
+    env.api.renderGrid();
+    env.api.updateStructuredData();
+
+    const liveLd = JSON.parse(env.doc.getElementById("omertaJsonLd").textContent);
+    const liveItems = liveLd["@graph"].find((n) => n["@type"] === "ItemList").itemListElement;
+    let totalLiveReviews = 0;
+    for (const entry of liveItems) {
+      const prod = entry.item;
+      const src = liveCatalog.find((c) => c.sku === prod.sku);
+      const validSrc = env.api.getValidReviews(src);
+      totalLiveReviews += validSrc.length;
+      if (validSrc.length === 0) {
+        assert.equal("aggregateRating" in prod, false, `0-review SKU ${prod.sku} must omit aggregateRating`);
+        assert.equal("review" in prod, false, `0-review SKU ${prod.sku} must omit review`);
+      } else {
+        assert.equal(prod.aggregateRating.reviewCount, validSrc.length);
+        assert.equal(prod.review.length, validSrc.length);
+      }
+    }
+    if (totalLiveReviews === 0) {
+      assert.equal(
+        env.doc.getElementById("catalogReviewsSection").classList.contains("hidden-view"),
+        true,
+        "#catalogReviewsSection must stay hidden when 0 reviews exist"
+      );
+    }
+
+    // 2. Synthetic in-memory reviews: 1-review, multi-review averaging, empty [], invalid filtering & XSS escaping
+    const fixtureInv = [
+      {
+        sku: "OMR-REV-MULTI",
+        name: "SEIZE THE DAY BOXY TEE",
+        category: "shirts",
+        preset: "TEE_270",
+        colorway: "Washed Charcoal",
+        price: 40,
+        stock: { L: 2 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits",
+        reviews: [
+          {
+            author: "Marcus J.",
+            ratingValue: 5,
+            datePublished: "2026-12-20",
+            reviewBody: "Heavyweight blank is no joke, boxy cut sits right at the waist.",
+            verifiedPurchase: true
+          },
+          {
+            author: "Devon <script>alert(1)</script> K.",
+            ratingValue: 4,
+            datePublished: "2026-12-22",
+            reviewBody: "Solid 1-bit DTF print & thick collar.",
+            verifiedPurchase: false
+          },
+          // Invalid entries that must be filtered out safely
+          { author: "Bad Rating", ratingValue: 6, reviewBody: "Out of bounds" },
+          { author: "", ratingValue: 5, reviewBody: "Missing author" }
+        ]
+      },
+      {
+        sku: "OMR-REV-EMPTY",
+        name: "ZERO REVIEW TEE",
+        category: "shirts",
+        preset: "TEE_270",
+        colorway: "Obsidian Black",
+        price: 40,
+        stock: { L: 2 },
+        placement: "OMERTA 3039 front hit / MMMXXXIX back hit / Zero sleeve hits",
+        reviews: []
+      }
+    ];
+
+    env.api.setInventory(fixtureInv);
+    env.api.renderGrid();
+    env.api.updateStructuredData();
+
+    const synthLd = JSON.parse(env.doc.getElementById("omertaJsonLd").textContent);
+    const synthList = synthLd["@graph"].find((n) => n["@type"] === "ItemList").itemListElement;
+    const multiProd = synthList.find((e) => e.item.sku === "OMR-REV-MULTI").item;
+    const emptyProd = synthList.find((e) => e.item.sku === "OMR-REV-EMPTY").item;
+
+    // Multi-review math: (5 + 4) / 2 = 4.5, reviewCount = 2
+    assert.deepEqual(multiProd.aggregateRating, {
+      "@type": "AggregateRating",
+      ratingValue: "4.5",
+      reviewCount: 2,
+      bestRating: "5",
+      worstRating: "1"
+    });
+    assert.equal(multiProd.review.length, 2);
+    assert.equal(multiProd.review[0]["@type"], "Review");
+    assert.equal(multiProd.review[0].author["@type"], "Person");
+    assert.equal(multiProd.review[0].author.name, "Marcus J.");
+    assert.equal(multiProd.review[0].datePublished, "2026-12-20");
+    assert.deepEqual(multiProd.review[0].reviewRating, {
+      "@type": "Rating",
+      ratingValue: 5,
+      bestRating: "5",
+      worstRating: "1"
+    });
+
+    // Empty reviews[] must omit aggregateRating & review
+    assert.equal("aggregateRating" in emptyProd, false);
+    assert.equal("review" in emptyProd, false);
+
+    // Crawl-visible #catalogReviewsSection must unhide when >=1 valid review exists and escape XSS
+    const catRevSec = env.doc.getElementById("catalogReviewsSection");
+    assert.equal(catRevSec.classList.contains("hidden-view"), false);
+    const catRevHtml = env.doc.getElementById("catalogReviewsGrid").innerHTML;
+    assert.ok(catRevHtml.includes("Marcus J."));
+    assert.ok(catRevHtml.includes("Dec 20, 2026"));
+    assert.ok(!catRevHtml.includes("<script>"), "XSS payload in review author must be escaped");
+
+    // Modal UI integration: rating summary + scrollable CUSTOMER FEEDBACK
+    env.api.openModal("OMR-REV-MULTI");
+    const ratingSummaryEl = env.doc.getElementById("modalRatingSummary");
+    assert.equal(ratingSummaryEl.classList.contains("hidden-view"), false);
+    assert.equal(ratingSummaryEl.textContent, "★ 4.5 (2 reviews)");
+    const modalRevHtml = env.doc.getElementById("modalReviewsSection").innerHTML;
+    assert.ok(modalRevHtml.includes("CUSTOMER FEEDBACK (2)"));
+    assert.ok(modalRevHtml.includes("./review.html?sku=OMR-REV-MULTI"));
+    assert.ok(!modalRevHtml.includes("<script>"), "Modal review HTML must escape XSS");
+
+    env.api.openModal("OMR-REV-EMPTY");
+    assert.equal(
+      env.doc.getElementById("modalRatingSummary").classList.contains("hidden-view"),
+      true,
+      "Modal rating summary must stay hidden for 0-review SKUs"
+    );
+
+    // 3. Verify review.html (/review landing page) & sitemap.xml entry
+    const reviewHtmlPath = path.join(ROOT, "review.html");
+    assert.ok(fs.existsSync(reviewHtmlPath), "review.html missing for /review insert-card QR");
+    const reviewHtml = fs.readFileSync(reviewHtmlPath, "utf8");
+    assert.match(reviewHtml, /id="reviewSkuSelect"/);
+    assert.match(reviewHtml, /ca-pub-5263556147642644/);
+    assert.match(reviewHtml, /https:\/\/omerta3039\.shop\/review/);
+    assert.match(reviewHtml, /\$5 coupon/i);
+
+    const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+    assert.match(sitemapXml, /https:\/\/omerta3039\.shop\/review/);
+  } finally {
+    env.api.setInventory(originalInv);
+    env.api.renderGrid();
+    env.api.updateStructuredData();
+  }
+
+  return "0-review omission, AggregateRating/Review math, XSS escaping, modal UI, and /review page verified";
+}
+
+record("10. Reviews Architecture: Schema, Zero-Review Omission, Modal UI & /review Page", verifyReviewsArchitecture);
+
 // ---------------------------------------------------------------------------
 // Print Summary & Exit Code
 // ---------------------------------------------------------------------------

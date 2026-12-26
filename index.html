@@ -1244,6 +1244,127 @@
       margin-top: 2px;
     }
 
+    .card-rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .modal-rating-summary {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-reviews-section {
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-reviews-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-reviews-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .modal-reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+    }
+
+    .review-stars {
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .review-date {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-verified-badge {
+      border: 1px solid var(--status-ok);
+      color: var(--status-ok);
+      padding: 1px 6px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .review-body-quote {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .catalog-reviews-section {
+      padding: 48px 0;
+      border-top: 2px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    .catalog-reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .catalog-reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     .card-spec {
       display: flex;
       align-items: center;
@@ -2215,6 +2336,20 @@
         </section>
       </div>
 
+      <!-- Visible Verified Customer Reviews (auto-hidden when 0 reviews exist) -->
+      <section class="catalog-reviews-section hidden-view" id="catalogReviewsSection" aria-labelledby="catalogReviewsHeading">
+        <div class="container">
+          <div class="featured-header" style="margin-bottom:12px;">
+            <div>
+              <h2 class="font-heading misprint section-title" id="catalogReviewsHeading" style="margin-bottom:4px;">CUSTOMER FEEDBACK</h2>
+              <p class="section-lead" style="margin-bottom:0;">Verified Omerta 3039 customer reviews on heavyweight fit, GSM feel, and DTF print durability.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="./review.html">RATE YOUR PIECE ($5 OFF)</a>
+          </div>
+          <div class="catalog-reviews-grid" id="catalogReviewsGrid"></div>
+        </div>
+      </section>
+
       <!-- Shipping & Replacement (Catalog View) -->
       <section class="howto-section" id="catalog-policies" style="border-top:2px solid var(--border);padding:48px 0;" aria-label="Shipping and Replacement">
         <div class="container">
@@ -2370,6 +2505,7 @@
             <div class="modal-sku" id="modalSku"></div>
             <h2 class="modal-title" id="modalTitle"></h2>
             <div class="modal-price" id="modalPrice"></div>
+            <div class="modal-rating-summary hidden-view tabular" id="modalRatingSummary"></div>
           </div>
           <button class="icon-btn" id="closeModalBtn" type="button">CLOSE [X]</button>
         </div>
@@ -2398,6 +2534,8 @@
         <div class="pdp-policy-note" id="modalPolicyNote">
           <strong>SHIPPING, PICKUP &amp; RETURNS:</strong> Pressed to order in Jacksonville, FL (48–72 hrs / 2–3 business days). USPS Ground Advantage (2–5 business days): $9.00 flat rate ($0.00–$98.99), FREE US shipping at $99.00+, or Free Local Pickup in Jacksonville, FL (904). Pressed to order — all sales final; 7-day defect/misprint replacement with photo proof via SMS (904) 701-1914.
         </div>
+
+        <div class="modal-reviews-section" id="modalReviewsSection"></div>
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -2481,6 +2619,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button class="icon-btn" id="exportCsvBtn" type="button">DOWNLOAD inventory-template.csv</button>
         <button class="icon-btn" id="downloadCatalogQrBtn" type="button">DOWNLOAD CATALOG QR PNG</button>
+        <button class="icon-btn" id="downloadReviewQrBtn" type="button">DOWNLOAD /REVIEW INSERT QR PNG</button>
       </div>
       <div>
         <div style="color:var(--accent);margin-bottom:6px;">ASSET HEALTH AUDITOR (LIVE catalog.json IMAGE PATHS)</div>
@@ -2563,6 +2702,124 @@
         "applicableCountry": FULFILLMENT_POLICY.country,
         "returnPolicyCategory": FULFILLMENT_POLICY.returnPolicyCategory
       };
+    }
+
+    function getValidReviews(item) {
+      if (!item || !Array.isArray(item.reviews) || !item.reviews.length) return [];
+      return item.reviews
+        .filter((r) => {
+          if (!r || typeof r !== "object") return false;
+          const author = String(r.author || "").trim();
+          const body = String(r.reviewBody || "").trim();
+          const rating = Number(r.ratingValue);
+          return author.length > 0 && body.length > 0 && Number.isFinite(rating) && rating >= 1 && rating <= 5;
+        })
+        .map((r) => ({
+          author: String(r.author).trim(),
+          ratingValue: Math.round(Number(r.ratingValue) * 10) / 10,
+          datePublished: String(r.datePublished || "").trim(),
+          reviewBody: String(r.reviewBody).trim(),
+          verifiedPurchase: Boolean(r.verifiedPurchase)
+        }));
+    }
+
+    function computeReviewSummary(reviews) {
+      const list = Array.isArray(reviews) ? reviews : [];
+      if (!list.length) return { reviewCount: 0, ratingValue: null };
+      const sum = list.reduce((acc, r) => acc + Number(r.ratingValue), 0);
+      return {
+        reviewCount: list.length,
+        ratingValue: (sum / list.length).toFixed(1)
+      };
+    }
+
+    function formatReviewDate(isoDate) {
+      const raw = String(isoDate || "").trim();
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+      if (!m) return raw;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mo = months[Number(m[2]) - 1];
+      if (!mo) return raw;
+      return `${mo} ${Number(m[3])}, ${m[1]}`;
+    }
+
+    function renderStarsText(ratingValue) {
+      const filled = Math.max(1, Math.min(5, Math.round(Number(ratingValue) || 5)));
+      return "★".repeat(filled) + "☆".repeat(5 - filled);
+    }
+
+    function buildProductReviewSchema(item) {
+      const valid = getValidReviews(item);
+      if (!valid.length) return {};
+      const { reviewCount, ratingValue } = computeReviewSummary(valid);
+      return {
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": ratingValue,
+          "reviewCount": reviewCount,
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": valid.map((r) => {
+          const revObj = {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": r.author
+            },
+            "reviewBody": r.reviewBody,
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": r.ratingValue,
+              "bestRating": "5",
+              "worstRating": "1"
+            }
+          };
+          if (r.datePublished) {
+            revObj.datePublished = r.datePublished;
+          }
+          return revObj;
+        })
+      };
+    }
+
+    function renderCatalogReviewsSection() {
+      const sec = document.getElementById("catalogReviewsSection");
+      const grid = document.getElementById("catalogReviewsGrid");
+      if (!sec || !grid) return;
+
+      const entries = [];
+      INVENTORY.forEach((item) => {
+        getValidReviews(item).forEach((r) => {
+          entries.push({ sku: item.sku, itemName: item.name, ...r });
+        });
+      });
+
+      if (!entries.length) {
+        sec.classList.add("hidden-view");
+        grid.innerHTML = "";
+        return;
+      }
+
+      sec.classList.remove("hidden-view");
+      grid.innerHTML = entries.map((r) => {
+        const dateStr = formatReviewDate(r.datePublished);
+        const verifiedHtml = r.verifiedPurchase
+          ? `<span class="review-verified-badge">Verified</span>`
+          : "";
+        return `
+          <article class="review-card">
+            <div class="review-card-head">
+              <strong>${escapeHtml(r.author)}</strong>
+              <span class="review-stars" aria-label="${escapeHtml(r.ratingValue)} out of 5 stars">${renderStarsText(r.ratingValue)}</span>
+              ${dateStr ? `<span class="review-date">&mdash; ${escapeHtml(dateStr)}</span>` : ""}
+              ${verifiedHtml}
+            </div>
+            <div class="review-date" style="font-family:var(--font-mono);font-size:0.7rem;">${escapeHtml(r.itemName)} (${escapeHtml(r.sku)})</div>
+            <p class="review-body-quote">&ldquo;${escapeHtml(r.reviewBody)}&rdquo;</p>
+          </article>
+        `;
+      }).join("");
     }
 
     function buildOfferShippingDetails(unitPriceUsd) {
@@ -3059,6 +3316,7 @@
             const firstView = getItemViews(item)[0] || "front";
             const relImg = (item.images && item.images[firstView]) ? item.images[firstView].replace(/^\.\//, "") : `images/${String(item.sku).toLowerCase()}-front.webp`;
             const unitPrice = Number(item.price);
+            const reviewSchema = buildProductReviewSchema(item);
             return {
               "@type": "ListItem",
               "position": idx + 1,
@@ -3079,7 +3337,8 @@
                   "itemCondition": "https://schema.org/NewCondition",
                   "shippingDetails": buildOfferShippingDetails(unitPrice),
                   "hasMerchantReturnPolicy": buildMerchantReturnPolicy()
-                }
+                },
+                ...reviewSchema
               }
             };
           })
@@ -3291,6 +3550,12 @@
              </div>`
           : "";
 
+        const validRevs = getValidReviews(item);
+        const revSum = computeReviewSummary(validRevs);
+        const cardRatingHtml = revSum.reviewCount > 0
+          ? `<div class="card-rating-badge">★ ${escapeHtml(revSum.ratingValue)} (${revSum.reviewCount} ${revSum.reviewCount === 1 ? "review" : "reviews"})</div>`
+          : "";
+
         const viewsToRender = getItemViews(item);
         const angleButtonsHtml = viewsToRender.map((v, vi) =>
           `<button class="angle-btn ${vi === 0 ? "active" : ""}" data-angle="${escapeHtml(v)}" aria-pressed="${vi === 0 ? "true" : "false"}" type="button">${escapeHtml(formatViewLabel(v, viewsToRender))}</button>`
@@ -3309,6 +3574,7 @@
             <h3 class="card-title" data-sku="${escapeHtml(item.sku)}">${escapeHtml(item.name)}</h3>
             <div class="card-sku">SKU: ${escapeHtml(item.sku)}</div>
             <div class="card-price">${CONFIG.showPrices ? formatPrice(item.price) : "VIEW ONLY"}</div>
+            ${cardRatingHtml}
             <div class="card-spec">
               <span class="color-chip" style="background:${escapeHtml(COLORWAY_SWATCHES[item.colorway] || "#333")}"></span>
               <span>${escapeHtml(item.colorway)} · ${escapeHtml(preset.label.split("•")[1]?.trim() || "Heavyweight")}</span>
@@ -3391,6 +3657,7 @@
 
         grid.appendChild(card);
       });
+      renderCatalogReviewsSection();
     }
 
     // =========================================================================
@@ -3420,6 +3687,59 @@
       document.getElementById("modalSku").textContent = `SKU: ${item.sku}`;
       document.getElementById("modalTitle").textContent = item.name;
       document.getElementById("modalPrice").textContent = CONFIG.showPrices ? `${formatPrice(item.price)} USD` : "";
+
+      const validModalReviews = getValidReviews(item);
+      const modalRevSummary = computeReviewSummary(validModalReviews);
+      const ratingSummaryEl = document.getElementById("modalRatingSummary");
+      if (ratingSummaryEl) {
+        if (modalRevSummary.reviewCount > 0) {
+          const revWord = modalRevSummary.reviewCount === 1 ? "review" : "reviews";
+          ratingSummaryEl.textContent = `★ ${modalRevSummary.ratingValue} (${modalRevSummary.reviewCount} ${revWord})`;
+          ratingSummaryEl.classList.remove("hidden-view");
+        } else {
+          ratingSummaryEl.textContent = "";
+          ratingSummaryEl.classList.add("hidden-view");
+        }
+      }
+
+      const modalRevBox = document.getElementById("modalReviewsSection");
+      if (modalRevBox) {
+        const reviewHref = `./review.html?sku=${encodeURIComponent(item.sku)}`;
+        if (validModalReviews.length > 0) {
+          const cardsHtml = validModalReviews.map((r) => {
+            const dateStr = formatReviewDate(r.datePublished);
+            const verifiedHtml = r.verifiedPurchase
+              ? `<span class="review-verified-badge">Verified</span>`
+              : "";
+            return `
+              <div class="review-card">
+                <div class="review-card-head">
+                  <strong>${escapeHtml(r.author)}</strong>
+                  <span class="review-stars" aria-label="${escapeHtml(r.ratingValue)} out of 5 stars">${renderStarsText(r.ratingValue)}</span>
+                  ${dateStr ? `<span class="review-date">&mdash; ${escapeHtml(dateStr)}</span>` : ""}
+                  ${verifiedHtml}
+                </div>
+                <p class="review-body-quote">&ldquo;${escapeHtml(r.reviewBody)}&rdquo;</p>
+              </div>
+            `;
+          }).join("");
+          modalRevBox.innerHTML = `
+            <div class="modal-reviews-header">
+              <span class="modal-reviews-title">CUSTOMER FEEDBACK (${validModalReviews.length})</span>
+              <a class="icon-btn" href="${escapeHtml(reviewHref)}" style="text-decoration:none;">RATE THIS PIECE ($5 OFF)</a>
+            </div>
+            <div class="modal-reviews-list">${cardsHtml}</div>
+          `;
+        } else {
+          modalRevBox.innerHTML = `
+            <div class="modal-reviews-header">
+              <span class="modal-reviews-title">CUSTOMER FEEDBACK</span>
+              <a class="icon-btn" href="${escapeHtml(reviewHref)}" style="text-decoration:none;">RATE THIS PIECE ($5 OFF)</a>
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-muted);">Own this piece? Share an honest 1–5★ fit &amp; fabric review for $5 off your next drop.</div>
+          `;
+        }
+      }
 
       const preset = getPreset(item);
       document.getElementById("modalSpecs").innerHTML = `
@@ -4500,6 +4820,14 @@
       downloadQrPng(CONFIG.siteUrl || location.href.split("#")[0], "omerta-3039-catalog-qr.png");
     });
 
+    const downloadReviewQrBtn = document.getElementById("downloadReviewQrBtn");
+    if (downloadReviewQrBtn) {
+      downloadReviewQrBtn.addEventListener("click", () => {
+        const base = (CONFIG.siteUrl || location.href.split("#")[0]).replace(/\/$/, "");
+        downloadQrPng(`${base}/review`, "omerta-3039-review-qr.png");
+      });
+    }
+
     document.getElementById("downloadSkuQrBtn").addEventListener("click", () => {
       const sku = document.getElementById("opsQrSkuSelect").value;
       const base = CONFIG.siteUrl || location.href.split("#")[0];
@@ -4548,6 +4876,11 @@
       resolveShippingRateForAmount,
       computeClaimTotals,
       buildInquiryText,
+      getValidReviews,
+      computeReviewSummary,
+      formatReviewDate,
+      buildProductReviewSchema,
+      renderCatalogReviewsSection,
       updateStructuredData,
       renderFulfillmentPolicyUI,
       parseCsvLine,

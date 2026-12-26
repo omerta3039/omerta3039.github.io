@@ -151,6 +151,8 @@ function Convert-CatalogEntryToOrdered {
                 $imgMap[$ip.Name] = $ip.Value
             }
             $ordered["images"] = $imgMap
+        } elseif ($p.Name -eq "reviews" -and $null -ne $p.Value) {
+            $ordered["reviews"] = @($p.Value)
         } else {
             $ordered[$p.Name] = $p.Value
         }
