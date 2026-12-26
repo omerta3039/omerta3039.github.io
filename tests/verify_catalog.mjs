@@ -857,6 +857,225 @@ function verifyAdSenseAndSwBypass() {
 
 record("08. AdSense ads.txt & Service Worker Bypass", verifyAdSenseAndSwBypass);
 
+function verifyMerchantStructuredDataAndPolicy() {
+  const policy = env.api.FULFILLMENT_POLICY;
+  assert.ok(policy, "FULFILLMENT_POLICY single source of truth must be exposed");
+  assert.equal(policy.flatShippingRateUsd, 9, "Flat US shipping rate must be $9.00");
+  assert.equal(policy.flatShippingMaxOrderUsd, 98.99, "Flat shipping upper cap must be $98.99");
+  assert.equal(policy.freeShippingThresholdUsd, 99, "Free shipping threshold must be $99.00");
+  assert.deepEqual(
+    { min: policy.handlingTime.minDays, max: policy.handlingTime.maxDays, unit: policy.handlingTime.unitCode },
+    { min: 2, max: 3, unit: "DAY" },
+    "handlingTime must be 2–3 DAY"
+  );
+  assert.deepEqual(
+    { min: policy.transitTime.minDays, max: policy.transitTime.maxDays, unit: policy.transitTime.unitCode },
+    { min: 2, max: 5, unit: "DAY" },
+    "transitTime must be 2–5 DAY"
+  );
+  assert.equal(policy.returnPolicyCategory, "https://schema.org/MerchantReturnNotPermitted");
+
+  function assertValidMerchantGraph(expectedSkus) {
+    const ldEl = env.doc.getElementById("omertaJsonLd");
+    assert.ok(ldEl, "#omertaJsonLd script element missing");
+    const rawText = ldEl.textContent;
+    assert.ok(!rawText.includes("[https://"), "JSON-LD must never contain Markdown link brackets");
+
+    const parsed = JSON.parse(rawText);
+    assert.equal(parsed["@context"], "https://schema.org");
+    assert.ok(Array.isArray(parsed["@graph"]) && parsed["@graph"].length >= 2, "Expected @graph with Organization and ItemList");
+
+    const org = parsed["@graph"].find((n) => n["@type"] === "Organization");
+    assert.ok(org, "Organization node missing in @graph");
+
+    // Organization.hasMerchantReturnPolicy
+    assert.ok(org.hasMerchantReturnPolicy, "Organization.hasMerchantReturnPolicy missing");
+    assert.equal(org.hasMerchantReturnPolicy["@type"], "MerchantReturnPolicy");
+    assert.equal(org.hasMerchantReturnPolicy.applicableCountry, "US");
+    assert.equal(
+      org.hasMerchantReturnPolicy.returnPolicyCategory,
+      "https://schema.org/MerchantReturnNotPermitted"
+    );
+
+    // Organization.hasShippingService (USPS Ground Advantage, 2-3 DAY handling, 2 US tiers)
+    const svc = org.hasShippingService;
+    assert.ok(svc, "Organization.hasShippingService missing");
+    assert.equal(svc["@type"], "ShippingService");
+    assert.equal(svc.name, "USPS Ground Advantage (Standard US Shipping)");
+    assert.equal(svc.fulfillmentType, "https://schema.org/FulfillmentTypeDelivery");
+    assert.equal(svc.handlingTime["@type"], "ServicePeriod");
+    assert.equal(svc.handlingTime.duration["@type"], "QuantitativeValue");
+    assert.equal(svc.handlingTime.duration.minValue, 2);
+    assert.equal(svc.handlingTime.duration.maxValue, 3);
+    assert.equal(svc.handlingTime.duration.unitCode, "DAY");
+
+    assert.ok(Array.isArray(svc.shippingConditions) && svc.shippingConditions.length === 2, "Organization.hasShippingService.shippingConditions must define 2 US tiers");
+    const [tier1, tier2] = svc.shippingConditions;
+
+    // Tier 1: $0–$98.99 USD -> $9.00 USD, 2–5 DAY
+    assert.equal(tier1["@type"], "ShippingConditions");
+    assert.equal(tier1.shippingDestination.addressCountry, "US");
+    assert.equal(tier1.orderValue.minValue, 0);
+    assert.equal(tier1.orderValue.maxValue, 98.99);
+    assert.equal(tier1.orderValue.currency, "USD");
+    assert.equal(tier1.shippingRate.value, 9);
+    assert.equal(tier1.shippingRate.currency, "USD");
+    assert.equal(tier1.transitTime["@type"], "ServicePeriod");
+    assert.equal(tier1.transitTime.duration.minValue, 2);
+    assert.equal(tier1.transitTime.duration.maxValue, 5);
+    assert.equal(tier1.transitTime.duration.unitCode, "DAY");
+
+    // Tier 2: $99.00+ USD -> $0 USD, 2–5 DAY
+    assert.equal(tier2["@type"], "ShippingConditions");
+    assert.equal(tier2.shippingDestination.addressCountry, "US");
+    assert.equal(tier2.orderValue.minValue, 99);
+    assert.equal(tier2.orderValue.currency, "USD");
+    assert.equal(tier2.shippingRate.value, 0);
+    assert.equal(tier2.shippingRate.currency, "USD");
+    assert.equal(tier2.transitTime["@type"], "ServicePeriod");
+    assert.equal(tier2.transitTime.duration.minValue, 2);
+    assert.equal(tier2.transitTime.duration.maxValue, 5);
+    assert.equal(tier2.transitTime.duration.unitCode, "DAY");
+
+    // ItemList & Product offers
+    const itemList = parsed["@graph"].find((n) => n["@type"] === "ItemList");
+    assert.ok(itemList && Array.isArray(itemList.itemListElement), "ItemList missing in @graph");
+    assert.equal(itemList.itemListElement.length, expectedSkus.length, "Product JSON-LD count mismatch");
+
+    for (const entry of itemList.itemListElement) {
+      const prod = entry.item;
+      assert.equal(prod["@type"], "Product");
+      const offer = prod.offers;
+      assert.ok(offer && offer["@type"] === "Offer", `Offer missing for ${prod.sku}`);
+      assert.equal(offer.url, `https://omerta3039.shop/#${encodeURIComponent(prod.sku)}`, `Offer url must deep-link #SKU for ${prod.sku}`);
+      assert.equal(offer.priceCurrency, "USD");
+      assert.match(offer.price, /^\d+\.\d{2}$/, `Offer price must be 2 decimals for ${prod.sku}`);
+      assert.equal(offer.itemCondition, "https://schema.org/NewCondition");
+
+      const ship = offer.shippingDetails;
+      assert.ok(ship && ship["@type"] === "OfferShippingDetails", `shippingDetails missing for ${prod.sku}`);
+      const expectedRate = Number(offer.price) >= 99 ? 0 : 9;
+      assert.equal(ship.shippingRate["@type"], "MonetaryAmount");
+      assert.equal(ship.shippingRate.value, expectedRate, `Unexpected shippingRate for ${prod.sku} ($${offer.price})`);
+      assert.equal(ship.shippingRate.currency, "USD");
+      assert.equal(ship.shippingDestination["@type"], "DefinedRegion");
+      assert.equal(ship.shippingDestination.addressCountry, "US");
+
+      assert.ok(ship.deliveryTime && !Array.isArray(ship.deliveryTime), `OfferShippingDetails must have ONE deliveryTime object for ${prod.sku}`);
+      assert.equal(ship.deliveryTime["@type"], "ShippingDeliveryTime");
+      assert.deepEqual(ship.deliveryTime.handlingTime, {
+        "@type": "QuantitativeValue",
+        minValue: 2,
+        maxValue: 3,
+        unitCode: "DAY"
+      });
+      assert.deepEqual(ship.deliveryTime.transitTime, {
+        "@type": "QuantitativeValue",
+        minValue: 2,
+        maxValue: 5,
+        unitCode: "DAY"
+      });
+
+      const ret = offer.hasMerchantReturnPolicy;
+      assert.ok(ret && ret["@type"] === "MerchantReturnPolicy", `hasMerchantReturnPolicy missing for ${prod.sku}`);
+      assert.equal(ret.applicableCountry, "US");
+      assert.equal(ret.returnPolicyCategory, "https://schema.org/MerchantReturnNotPermitted");
+    }
+  }
+
+  // 1. Validate embedded fallback inventory (includes $160 OMR-01-SET >= $99 and $40/$95 SKUs < $99)
+  const originalInv = env.api.getInventory();
+  env.api.updateStructuredData();
+  assertValidMerchantGraph(originalInv);
+
+  // 2. Validate live root catalog.json + synthetic $98.99 / $99.00 boundary SKUs
+  const liveCatalogPath = path.join(ROOT, "catalog.json");
+  assert.ok(fs.existsSync(liveCatalogPath), "Root catalog.json missing");
+  const liveCatalog = JSON.parse(fs.readFileSync(liveCatalogPath, "utf8"));
+  assert.ok(Array.isArray(liveCatalog) && liveCatalog.length > 0, "catalog.json must be a non-empty array");
+
+  const boundaryItems = [
+    ...liveCatalog,
+    {
+      sku: "OMR-TEST-9899",
+      name: "Boundary $98.99 Test",
+      category: "sets",
+      colorway: "Obsidian Black",
+      price: 98.99,
+      stock: { L: 1 },
+      placement: "Test"
+    },
+    {
+      sku: "OMR-TEST-9900",
+      name: "Boundary $99.00 Pack Test",
+      category: "sets",
+      colorway: "Obsidian Black",
+      price: 99,
+      stock: { L: 1 },
+      placement: "Test"
+    }
+  ];
+
+  try {
+    env.api.setInventory(boundaryItems);
+    env.api.updateStructuredData();
+    assertValidMerchantGraph(boundaryItems);
+  } finally {
+    env.api.setInventory(originalInv);
+    env.api.updateStructuredData();
+  }
+
+  // 3. Validate Claim List Drawer $99 shipping threshold feedback
+  env.api.state.claimList = [
+    { sku: "OMR-02-TEE", name: "Tee", category: "shirts", colorway: "Washed Charcoal", price: 40, sizeLabel: "L" }
+  ];
+  env.api.renderClaimDrawer();
+  const under99Totals = env.api.computeClaimTotals();
+  assert.equal(under99Totals.shippingRate, 9);
+  assert.equal(under99Totals.freeShippingQualified, false);
+  assert.equal(under99Totals.freeShippingRemaining, 59);
+  assert.ok(
+    env.doc.getElementById("claimShippingBox").innerHTML.includes("Add $59 more for FREE US shipping (or choose FREE Jax 904 local pickup)"),
+    "Claim drawer must display exact remaining amount below $99"
+  );
+
+  env.api.state.claimList = [1, 2, 3].map((i) => ({
+    sku: `OMR-0${i}-TEE`,
+    name: "Tee",
+    category: "shirts",
+    colorway: "Washed Charcoal",
+    price: 40,
+    sizeLabel: "L"
+  }));
+  env.api.renderClaimDrawer();
+  const at99Totals = env.api.computeClaimTotals();
+  assert.equal(at99Totals.total, 99);
+  assert.equal(at99Totals.shippingRate, 0);
+  assert.equal(at99Totals.freeShippingQualified, true);
+  assert.equal(at99Totals.freeShippingRemaining, 0);
+  assert.ok(
+    env.doc.getElementById("claimShippingBox").innerHTML.includes("FREE US SHIPPING UNLOCKED (or FREE Jax 904 local pickup)"),
+    "Claim drawer must display unlocked FREE US shipping message at $99+"
+  );
+  env.api.state.claimList = [];
+  env.api.renderClaimDrawer();
+
+  // 4. Validate on-page policy strip & about.html parity
+  const strip = env.doc.getElementById("howtoPolicyStrip").textContent;
+  assert.equal(strip, policy.stripText);
+  const aboutHtml = fs.readFileSync(path.join(ROOT, "about.html"), "utf8");
+  assert.match(aboutHtml, /48–72 hour/i);
+  assert.match(aboutHtml, /USPS Ground Advantage/i);
+  assert.match(aboutHtml, /\$9\.00 flat rate/i);
+  assert.match(aboutHtml, /\$99\.00\+/i);
+  assert.match(aboutHtml, /all sales are final/i);
+  assert.match(aboutHtml, /7 days/i);
+
+  return `Organization (hasMerchantReturnPolicy + 2-tier hasShippingService), ${liveCatalog.length} live SKUs + $98.99/$99.00 boundaries, Claim List progress, and on-page policy parity verified`;
+}
+
+record("09. Merchant JSON-LD (Product + Organization) & Fulfillment Policy Parity", verifyMerchantStructuredDataAndPolicy);
+
 // ---------------------------------------------------------------------------
 // Print Summary & Exit Code
 // ---------------------------------------------------------------------------

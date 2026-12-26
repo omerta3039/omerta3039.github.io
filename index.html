@@ -1382,6 +1382,22 @@
       margin-bottom: 24px;
     }
 
+    .policy-strip {
+      border: 2px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--bg-secondary);
+      padding: 10px 14px;
+      margin: 14px 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.55;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
     @media (min-width: 768px) {
       .policy-box {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1838,6 +1854,23 @@
       font-weight: 700;
     }
 
+    .shipping-progress-banner {
+      border: 2px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--accent);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shipping-progress-banner.unlocked {
+      border-color: var(--status-ok);
+      color: var(--status-ok);
+    }
+
     .drawer-actions {
       display: flex;
       flex-direction: column;
@@ -2064,6 +2097,9 @@
           <p class="section-lead">
             All prices are listed directly in the catalog. To place an order, reach out directly by text or DM:
           </p>
+          <div class="policy-strip" id="howtoPolicyStrip">
+            48–72 HR PRESSING TURNAROUND &bull; $9 FLAT-RATE US SHIPPING &bull; FREE US SHIPPING $99+ &bull; FREE LOCAL PICKUP (JAX 904) &bull; PRESSED TO ORDER — ALL SALES FINAL
+          </div>
 
           <div class="steps-grid">
             <div class="step-card">
@@ -2079,22 +2115,22 @@
             <div class="step-card">
               <span class="step-num">3</span>
               <h3>Confirm &amp; Fulfill</h3>
-              <p>We&rsquo;ll reply to confirm availability, sizing details, and payment/fulfillment options so your order moves straight to press.</p>
+              <p id="howtoStep3Copy">We&rsquo;ll reply to confirm stock, sizing, and your upfront total. Orders are pressed to order, cured, and QC-inspected in Jacksonville, FL in 48–72 hours (2–3 business days), then ship via USPS Ground Advantage (2–5 business days) at $9.00 flat rate (FREE on orders $99+) or free Jacksonville (904) local pickup.</p>
             </div>
           </div>
 
-          <div class="policy-box">
+          <div class="policy-box" id="homePolicyBox">
             <div class="policy-item">
-              <h3>In-House Production</h3>
-              <p>Pressed in-house in Jacksonville, FL on heavyweight blanks; turnaround window confirmed when you text or DM.</p>
+              <h3>In-House Production (48–72 Hrs)</h3>
+              <p>Pressed to order, cured, and QC-inspected in Jacksonville, FL in 48–72 hours (2–3 business days) on heavyweight blanks.</p>
             </div>
             <div class="policy-item">
-              <h3>Transparent Totals</h3>
-              <p>Item/bundle pricing plus shipping or local Jacksonville pickup is confirmed upfront via SMS/DM before any payment is collected.</p>
+              <h3>USPS Shipping &amp; Local Pickup</h3>
+              <p>USPS Ground Advantage (2–5 business days): $9.00 flat-rate US shipping on orders $0.00–$98.99; FREE US shipping on orders $99.00+. Free Local Pickup in Jacksonville, FL (904) — same 48–72 hour pressing turnaround.</p>
             </div>
             <div class="policy-item">
-              <h3>Sizing &amp; Quality Guarantee</h3>
-              <p>Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash, hang dry) before locking in your size. If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+              <h3>All Sales Final &amp; 7-Day Defect Clause</h3>
+              <p>Pressed to order — all sales final. Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash inside-out, hang dry) before ordering. If an item arrives with a blank defect or misprint, text (904) 701-1914 within 7 days with photo proof for a replacement.</p>
             </div>
           </div>
 
@@ -2183,18 +2219,21 @@
       <section class="howto-section" id="catalog-policies" style="border-top:2px solid var(--border);padding:48px 0;" aria-label="Shipping and Replacement">
         <div class="container">
           <h2 class="font-heading misprint section-title">SHIPPING &amp; REPLACEMENT</h2>
-          <div class="policy-box" style="margin-bottom:0;">
+          <div class="policy-strip" id="catalogPolicyStrip">
+            48–72 HR PRESSING TURNAROUND &bull; $9 FLAT-RATE US SHIPPING &bull; FREE US SHIPPING $99+ &bull; FREE LOCAL PICKUP (JAX 904) &bull; PRESSED TO ORDER — ALL SALES FINAL
+          </div>
+          <div class="policy-box" id="catalogPolicyBox" style="margin-bottom:0;">
             <div class="policy-item">
-              <h3>In-House Production</h3>
-              <p>Pressed in-house in Jacksonville, FL on heavyweight blanks; turnaround window confirmed when you text or DM.</p>
+              <h3>In-House Production (48–72 Hrs)</h3>
+              <p>Pressed to order, cured, and QC-inspected in Jacksonville, FL in 48–72 hours (2–3 business days) on heavyweight blanks.</p>
             </div>
             <div class="policy-item">
-              <h3>Transparent Totals</h3>
-              <p>Item/bundle pricing plus shipping or local Jacksonville pickup is confirmed upfront via SMS/DM before any payment is collected.</p>
+              <h3>USPS Shipping &amp; Local Pickup</h3>
+              <p>USPS Ground Advantage (2–5 business days): $9.00 flat-rate US shipping on orders $0.00–$98.99; FREE US shipping on orders $99.00+. Free Local Pickup in Jacksonville, FL (904) — same 48–72 hour pressing turnaround.</p>
             </div>
             <div class="policy-item">
-              <h3>Sizing &amp; Quality Guarantee</h3>
-              <p>Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash, hang dry) before locking in your size. If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+              <h3>All Sales Final &amp; 7-Day Defect Clause</h3>
+              <p>Pressed to order — all sales final. Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash inside-out, hang dry) before ordering. If an item arrives with a blank defect or misprint, text (904) 701-1914 within 7 days with photo proof for a replacement.</p>
             </div>
           </div>
         </div>
@@ -2356,8 +2395,8 @@
           <a class="btn btn-outline btn-sm" id="modalDmDirect" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">DM @OMERTA3039</a>
         </div>
 
-        <div class="pdp-policy-note">
-          <strong>SHIPPING, PICKUP &amp; REPLACEMENT:</strong> Pressed in-house in Jacksonville, FL. Item/bundle totals plus shipping or local pickup are confirmed via SMS/DM before any payment is collected. Cold wash inside-out, hang dry. Text (904) 701-1914 for any blank or print defect replacement.
+        <div class="pdp-policy-note" id="modalPolicyNote">
+          <strong>SHIPPING, PICKUP &amp; RETURNS:</strong> Pressed to order in Jacksonville, FL (48–72 hrs / 2–3 business days). USPS Ground Advantage (2–5 business days): $9.00 flat rate ($0.00–$98.99), FREE US shipping at $99.00+, or Free Local Pickup in Jacksonville, FL (904). Pressed to order — all sales final; 7-day defect/misprint replacement with photo proof via SMS (904) 701-1914.
         </div>
 
         <div>
@@ -2404,9 +2443,10 @@
       </div>
       <div id="claimItemsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
       <div id="claimSavingsBox"></div>
+      <div id="claimShippingBox"></div>
       <div id="claimTotalBox" class="tabular" style="font-family:var(--font-mono);font-size:0.9rem;font-weight:700;color:var(--accent);"></div>
-      <div class="pdp-policy-note">
-        <strong>TRANSPARENT TOTALS &amp; PRIVACY:</strong> No card data is collected on this site. Final totals (including shipping or Jacksonville pickup) are confirmed upfront via SMS/DM before payment. Claim List stays locally on your device with zero tracking cookies.
+      <div class="pdp-policy-note" id="drawerPolicyNote">
+        <strong>TRANSPARENT TOTALS &amp; POLICY:</strong> No card data is collected on this site. 48–72 hr pressing turnaround in Jacksonville, FL &middot; USPS Ground Advantage (2–5 business days): $9.00 flat rate or FREE at $99.00+ &middot; Free Jax (904) Local Pickup. Pressed to order — all sales final (7-day defect/misprint replacement with photo proof).
       </div>
       <div class="drawer-actions">
         <button class="primary-cta" id="copyInquiryBtn" type="button">COPY FORMATTED INQUIRY</button>
@@ -2425,8 +2465,8 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;font-family:var(--font-sans);font-size:0.9rem;line-height:1.6;color:var(--text-primary);">
         <p><strong>Advertising Cookies &amp; Zero Stored Card Data:</strong> Omerta 3039 (<code>omerta3039.shop</code>) does not collect or store payment card data, and your Claim List stays strictly in your browser&rsquo;s local storage. We display ads via Google AdSense, which uses Google/DoubleClick cookies; manage ad preferences at <a class="footer-accent-link" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> or read our full <a class="footer-accent-link" href="./privacy.html">Privacy Policy</a>.</p>
-        <p><strong>Direct Order Confirmation:</strong> Orders are confirmed directly via SMS at <a class="footer-accent-link" href="sms:+19047011914">(904) 701-1914</a> or Instagram DM at <a class="footer-accent-link" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a>. Exact item/bundle pricing, turnaround window, and shipping or local Jacksonville, FL pickup totals are confirmed before any payment is collected.</p>
-        <p><strong>Quality &amp; Defect Resolution:</strong> Review the flat-measurement S–5XL size charts before locking in your size (cold wash inside-out, hang dry). If an item arrives with a blank or print defect, text (904) 701-1914 for a replacement or resolution.</p>
+        <p id="privacyDirectOrderCopy"><strong>Direct Order Confirmation &amp; Shipping:</strong> Orders are confirmed directly via SMS at <a class="footer-accent-link" href="sms:+19047011914">(904) 701-1914</a> or Instagram DM at <a class="footer-accent-link" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a>. Every piece is pressed to order, cured, and QC-inspected in Jacksonville, FL in 48–72 hours (2–3 business days). US orders ship via USPS Ground Advantage (2–5 business days) at $9.00 flat rate ($0.00–$98.99) or FREE on orders $99.00+, or choose Free Local Pickup in Jacksonville, FL (904).</p>
+        <p id="privacyReturnCopy"><strong>Returns &amp; 7-Day Defect Replacement:</strong> Pressed to order — all sales final. Review the flat-measurement S–5XL size charts before locking in your size (cold wash inside-out, hang dry). If an item arrives with a blank defect or misprint, text (904) 701-1914 within 7 days with photo proof for a replacement.</p>
       </div>
     </div>
   </div>
@@ -2479,6 +2519,207 @@
       hudDefaultOn: true,
       teeBundles: { single: 40, twinPack: 70, threePack: 99 }
     };
+
+    // Single Source of Truth for UI Copy, Claim List Feedback, Product & Organization JSON-LD
+    const FULFILLMENT_POLICY = Object.freeze({
+      country: "US",
+      currency: "USD",
+      originCity: "Jacksonville, FL",
+      originAreaCode: "904",
+      carrierName: "USPS Ground Advantage",
+      shippingServiceName: "USPS Ground Advantage (Standard US Shipping)",
+      handlingTime: Object.freeze({
+        minDays: 2,
+        maxDays: 3,
+        unitCode: "DAY",
+        hoursLabel: "48–72 hours"
+      }),
+      transitTime: Object.freeze({
+        minDays: 2,
+        maxDays: 5,
+        unitCode: "DAY"
+      }),
+      flatShippingRateUsd: 9.00,
+      flatShippingMaxOrderUsd: 98.99,
+      freeShippingThresholdUsd: 99.00,
+      localPickupShort: "FREE Jax 904 local pickup",
+      localPickupFull: "Free Local Pickup in Jacksonville, FL (904)",
+      returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+      defectReplacementDays: 7,
+      stripText: "48–72 HR PRESSING TURNAROUND • $9 FLAT-RATE US SHIPPING • FREE US SHIPPING $99+ • FREE LOCAL PICKUP (JAX 904) • PRESSED TO ORDER — ALL SALES FINAL"
+    });
+
+    function resolveShippingRateForAmount(amountUsd) {
+      const n = Number(amountUsd);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return n >= FULFILLMENT_POLICY.freeShippingThresholdUsd
+        ? 0
+        : FULFILLMENT_POLICY.flatShippingRateUsd;
+    }
+
+    function buildMerchantReturnPolicy() {
+      return {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": FULFILLMENT_POLICY.country,
+        "returnPolicyCategory": FULFILLMENT_POLICY.returnPolicyCategory
+      };
+    }
+
+    function buildOfferShippingDetails(unitPriceUsd) {
+      const rate = Number(unitPriceUsd) >= FULFILLMENT_POLICY.freeShippingThresholdUsd
+        ? 0
+        : FULFILLMENT_POLICY.flatShippingRateUsd;
+      return {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": rate,
+          "currency": FULFILLMENT_POLICY.currency
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": FULFILLMENT_POLICY.country
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": FULFILLMENT_POLICY.handlingTime.minDays,
+            "maxValue": FULFILLMENT_POLICY.handlingTime.maxDays,
+            "unitCode": FULFILLMENT_POLICY.handlingTime.unitCode
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": FULFILLMENT_POLICY.transitTime.minDays,
+            "maxValue": FULFILLMENT_POLICY.transitTime.maxDays,
+            "unitCode": FULFILLMENT_POLICY.transitTime.unitCode
+          }
+        }
+      };
+    }
+
+    function buildOrganizationShippingService(baseUrl) {
+      const transitPeriod = {
+        "@type": "ServicePeriod",
+        "duration": {
+          "@type": "QuantitativeValue",
+          "minValue": FULFILLMENT_POLICY.transitTime.minDays,
+          "maxValue": FULFILLMENT_POLICY.transitTime.maxDays,
+          "unitCode": FULFILLMENT_POLICY.transitTime.unitCode
+        }
+      };
+      return {
+        "@type": "ShippingService",
+        "@id": `${baseUrl}/#usps-ground-advantage`,
+        "name": FULFILLMENT_POLICY.shippingServiceName,
+        "fulfillmentType": "https://schema.org/FulfillmentTypeDelivery",
+        "handlingTime": {
+          "@type": "ServicePeriod",
+          "duration": {
+            "@type": "QuantitativeValue",
+            "minValue": FULFILLMENT_POLICY.handlingTime.minDays,
+            "maxValue": FULFILLMENT_POLICY.handlingTime.maxDays,
+            "unitCode": FULFILLMENT_POLICY.handlingTime.unitCode
+          }
+        },
+        "shippingConditions": [
+          {
+            "@type": "ShippingConditions",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": FULFILLMENT_POLICY.country
+            },
+            "orderValue": {
+              "@type": "MonetaryAmount",
+              "minValue": 0,
+              "maxValue": FULFILLMENT_POLICY.flatShippingMaxOrderUsd,
+              "currency": FULFILLMENT_POLICY.currency
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": FULFILLMENT_POLICY.flatShippingRateUsd,
+              "currency": FULFILLMENT_POLICY.currency
+            },
+            "transitTime": transitPeriod
+          },
+          {
+            "@type": "ShippingConditions",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": FULFILLMENT_POLICY.country
+            },
+            "orderValue": {
+              "@type": "MonetaryAmount",
+              "minValue": FULFILLMENT_POLICY.freeShippingThresholdUsd,
+              "currency": FULFILLMENT_POLICY.currency
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": FULFILLMENT_POLICY.currency
+            },
+            "transitTime": {
+              "@type": "ServicePeriod",
+              "duration": {
+                "@type": "QuantitativeValue",
+                "minValue": FULFILLMENT_POLICY.transitTime.minDays,
+                "maxValue": FULFILLMENT_POLICY.transitTime.maxDays,
+                "unitCode": FULFILLMENT_POLICY.transitTime.unitCode
+              }
+            }
+          }
+        ]
+      };
+    }
+
+    function renderFulfillmentPolicyUI() {
+      const p = FULFILLMENT_POLICY;
+      const flatFmt = formatPrice(p.flatShippingRateUsd);
+      const maxFlatFmt = formatPrice(p.flatShippingMaxOrderUsd);
+      const freeFmt = formatPrice(p.freeShippingThresholdUsd);
+      const handleRange = `${p.handlingTime.minDays}–${p.handlingTime.maxDays} business days`;
+      const transitRange = `${p.transitTime.minDays}–${p.transitTime.maxDays} business days`;
+
+      ["howtoPolicyStrip", "catalogPolicyStrip"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = p.stripText;
+      });
+
+      const step3 = document.getElementById("howtoStep3Copy");
+      if (step3) {
+        step3.textContent = `We’ll reply to confirm stock, sizing, and your upfront total. Orders are pressed to order, cured, and QC-inspected in ${p.originCity} in ${p.handlingTime.hoursLabel} (${handleRange}), then ship via ${p.carrierName} (${transitRange}) at ${flatFmt} flat rate (FREE on orders $${p.freeShippingThresholdUsd}+) or free Jacksonville (${p.originAreaCode}) local pickup.`;
+      }
+
+      const policyCardsHtml = `
+        <div class="policy-item">
+          <h3>In-House Production (48–72 Hrs)</h3>
+          <p>Pressed to order, cured, and QC-inspected in ${escapeHtml(p.originCity)} in ${escapeHtml(p.handlingTime.hoursLabel)} (${escapeHtml(handleRange)}) on heavyweight blanks.</p>
+        </div>
+        <div class="policy-item">
+          <h3>USPS Shipping &amp; Local Pickup</h3>
+          <p>${escapeHtml(p.carrierName)} (${escapeHtml(transitRange)}): ${escapeHtml(flatFmt)} flat-rate US shipping on orders $0.00–${escapeHtml(maxFlatFmt)}; FREE US shipping on orders ${escapeHtml(freeFmt)}+. ${escapeHtml(p.localPickupFull)} — same ${escapeHtml(p.handlingTime.hoursLabel)} pressing turnaround.</p>
+        </div>
+        <div class="policy-item">
+          <h3>All Sales Final &amp; ${p.defectReplacementDays}-Day Defect Clause</h3>
+          <p>Pressed to order — all sales final. Check the S–5XL flat-measurement Size Charts (&plusmn;0.5&quot; chest/shoulder, &plusmn;0.75&quot; length; cold wash inside-out, hang dry) before ordering. If an item arrives with a blank defect or misprint, text ${escapeHtml(CONFIG.smsDisplay)} within ${p.defectReplacementDays} days with photo proof for a replacement.</p>
+        </div>
+      `;
+
+      ["homePolicyBox", "catalogPolicyBox"].forEach((id) => {
+        const box = document.getElementById(id);
+        if (box) box.innerHTML = policyCardsHtml;
+      });
+
+      const modalNote = document.getElementById("modalPolicyNote");
+      if (modalNote) {
+        modalNote.innerHTML = `<strong>SHIPPING, PICKUP &amp; RETURNS:</strong> Pressed to order in ${escapeHtml(p.originCity)} (${escapeHtml(p.handlingTime.hoursLabel)} / ${escapeHtml(handleRange)}). ${escapeHtml(p.carrierName)} (${escapeHtml(transitRange)}): ${escapeHtml(flatFmt)} flat rate ($0.00–${escapeHtml(maxFlatFmt)}), FREE US shipping at ${escapeHtml(freeFmt)}+, or ${escapeHtml(p.localPickupFull)}. Pressed to order — all sales final; ${p.defectReplacementDays}-day defect/misprint replacement with photo proof via SMS ${escapeHtml(CONFIG.smsDisplay)}.`;
+      }
+
+      const drawerNote = document.getElementById("drawerPolicyNote");
+      if (drawerNote) {
+        drawerNote.innerHTML = `<strong>TRANSPARENT TOTALS &amp; POLICY:</strong> No card data is collected on this site. ${escapeHtml(p.handlingTime.hoursLabel)} pressing turnaround in ${escapeHtml(p.originCity)} &middot; ${escapeHtml(p.carrierName)} (${escapeHtml(transitRange)}): ${escapeHtml(flatFmt)} flat rate or FREE at ${escapeHtml(freeFmt)}+ &middot; ${escapeHtml(p.localPickupFull)}. Pressed to order — all sales final (${p.defectReplacementDays}-day defect/misprint replacement with photo proof).`;
+      }
+    }
 
     // =========================================================================
     // 2. EXACT 10-COLORWAY SWATCH MAP
@@ -2801,7 +3042,14 @@
           "url": base + "/",
           "sameAs": [`https://instagram.com/${CONFIG.instagramHandle}`],
           "telephone": CONFIG.smsPhone,
-          "address": { "@type": "PostalAddress", "addressLocality": "Jacksonville", "addressRegion": "FL", "addressCountry": "US" }
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Jacksonville",
+            "addressRegion": "FL",
+            "addressCountry": FULFILLMENT_POLICY.country
+          },
+          "hasMerchantReturnPolicy": buildMerchantReturnPolicy(),
+          "hasShippingService": buildOrganizationShippingService(base)
         },
         {
           "@type": "ItemList",
@@ -2810,6 +3058,7 @@
             const avail = totalStock(item) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
             const firstView = getItemViews(item)[0] || "front";
             const relImg = (item.images && item.images[firstView]) ? item.images[firstView].replace(/^\.\//, "") : `images/${String(item.sku).toLowerCase()}-front.webp`;
+            const unitPrice = Number(item.price);
             return {
               "@type": "ListItem",
               "position": idx + 1,
@@ -2824,9 +3073,12 @@
                 "offers": {
                   "@type": "Offer",
                   "url": `${base}/#${encodeURIComponent(item.sku)}`,
-                  "priceCurrency": "USD",
-                  "price": Number(item.price).toFixed(2),
-                  "availability": avail
+                  "priceCurrency": FULFILLMENT_POLICY.currency,
+                  "price": unitPrice.toFixed(2),
+                  "availability": avail,
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "shippingDetails": buildOfferShippingDetails(unitPrice),
+                  "hasMerchantReturnPolicy": buildMerchantReturnPolicy()
                 }
               }
             };
@@ -3333,15 +3585,39 @@
       const teeTotal = packs3 * CONFIG.teeBundles.threePack + packs2 * CONFIG.teeBundles.twinPack + singles * CONFIG.teeBundles.single;
       const regularTeeTotal = n * CONFIG.teeBundles.single;
       const savings = regularTeeTotal - teeTotal;
+      const subtotal = otherTotal + teeTotal;
+      const shippingRate = resolveShippingRateForAmount(subtotal);
+      const freeShippingQualified = subtotal >= FULFILLMENT_POLICY.freeShippingThresholdUsd;
+      const freeShippingRemaining = subtotal > 0 && !freeShippingQualified
+        ? Number((FULFILLMENT_POLICY.freeShippingThresholdUsd - subtotal).toFixed(2))
+        : 0;
 
-      return { total: otherTotal + teeTotal, savings };
+      return {
+        total: subtotal,
+        savings,
+        shippingRate,
+        freeShippingQualified,
+        freeShippingRemaining
+      };
+    }
+
+    function formatRemainingUsd(val) {
+      const n = Number(val);
+      return Number.isInteger(n) ? String(n) : n.toFixed(2);
     }
 
     function buildInquiryText() {
-      const { total, savings } = computeClaimTotals();
+      const { total, savings, shippingRate, freeShippingQualified } = computeClaimTotals();
       const lines = state.claimList.map(i => `• ${i.sku} — ${i.name} (${i.colorway}) | Size: ${i.sizeLabel} | $${i.price}`);
       if (savings > 0) lines.push(`Tee Bundle Savings: -$${savings}`);
       lines.push(`Estimated Total: $${total} USD`);
+      if (total > 0) {
+        lines.push(
+          freeShippingQualified
+            ? `Fulfillment: FREE US Shipping ($99+ unlocked) or ${FULFILLMENT_POLICY.localPickupShort}`
+            : `Fulfillment: +${formatPrice(shippingRate)} ${FULFILLMENT_POLICY.carrierName} (or ${FULFILLMENT_POLICY.localPickupShort})`
+        );
+      }
       return `OMERTA 3039 // CLAIM INQUIRY\n${lines.join("\n")}`;
     }
 
@@ -3368,11 +3644,28 @@
         });
       }
 
-      const { total, savings } = computeClaimTotals();
+      const { total, savings, shippingRate, freeShippingQualified, freeShippingRemaining } = computeClaimTotals();
       document.getElementById("claimSavingsBox").innerHTML = savings > 0
         ? `<div class="savings-banner">TEE BUNDLE APPLIED: SAVING $${savings} USD</div>`
         : "";
-      document.getElementById("claimTotalBox").textContent = `ESTIMATED TOTAL: $${total} USD`;
+
+      const shipBox = document.getElementById("claimShippingBox");
+      if (shipBox) {
+        if (total <= 0) {
+          shipBox.innerHTML = `<div class="shipping-progress-banner">${escapeHtml(formatPrice(FULFILLMENT_POLICY.flatShippingRateUsd))} flat-rate US shipping &middot; FREE US shipping at $${FULFILLMENT_POLICY.freeShippingThresholdUsd}+ &middot; ${escapeHtml(FULFILLMENT_POLICY.localPickupShort)}</div>`;
+        } else if (freeShippingQualified) {
+          shipBox.innerHTML = `<div class="shipping-progress-banner unlocked">FREE US SHIPPING UNLOCKED (or ${escapeHtml(FULFILLMENT_POLICY.localPickupShort)})</div>`;
+        } else {
+          shipBox.innerHTML = `<div class="shipping-progress-banner">Add $${escapeHtml(formatRemainingUsd(freeShippingRemaining))} more for FREE US shipping (or choose ${escapeHtml(FULFILLMENT_POLICY.localPickupShort)})</div>`;
+        }
+      }
+
+      const shipNote = total <= 0
+        ? ""
+        : freeShippingQualified
+          ? " · FREE US SHIPPING"
+          : ` · +${formatPrice(shippingRate)} US SHIPPING`;
+      document.getElementById("claimTotalBox").textContent = `ESTIMATED TOTAL: $${total} USD${shipNote}`;
 
       document.getElementById("smsClaimLink").href = buildSmsHref(CONFIG.smsPhone, buildInquiryText());
       document.getElementById("dmInstagramLink").href = `https://instagram.com/${CONFIG.instagramHandle}`;
@@ -4245,14 +4538,18 @@
     // Verification & Automated Test Hook
     window.__OMERTA_TEST_API__ = {
       CONFIG,
+      FULFILLMENT_POLICY,
       BLANK_PRESETS,
       SIZES,
       getInventory: () => INVENTORY,
       setInventory: (items) => { INVENTORY = items; },
       state,
       encodeQrMatrix,
+      resolveShippingRateForAmount,
       computeClaimTotals,
       buildInquiryText,
+      updateStructuredData,
+      renderFulfillmentPolicyUI,
       parseCsvLine,
       escapeHtml,
       getPreset,
@@ -4332,6 +4629,7 @@
     }
 
     // Boot
+    renderFulfillmentPolicyUI();
     syncHeaderHeight();
     window.addEventListener("resize", syncHeaderHeight);
     if (typeof ResizeObserver === "function" && typeof document.querySelector === "function") {
