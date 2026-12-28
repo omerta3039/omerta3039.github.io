@@ -1767,8 +1767,15 @@
 
     @media (min-width: 820px) {
       .modal-media-col {
+        position: sticky;
+        top: 0;
+        align-self: start;
         border-bottom: none;
-        border-right: 2px solid var(--border);
+        border-right: none;
+      }
+
+      .modal-content {
+        border-left: 2px solid var(--border);
       }
     }
 
@@ -2208,6 +2215,20 @@
             <a class="btn btn-outline btn-sm" href="#catalog">VIEW FULL CATALOG →</a>
           </div>
           <div class="featured-grid" id="featuredGrid"></div>
+        </div>
+      </section>
+
+      <!-- Visible Verified Customer Reviews on Home (auto-hidden when 0 reviews exist) -->
+      <section class="catalog-reviews-section hidden-view" id="homeReviewsSection" style="border-top:none;border-bottom:2px solid var(--border);" aria-labelledby="homeReviewsHeading">
+        <div class="container">
+          <div class="featured-header" style="margin-bottom:12px;">
+            <div>
+              <h2 class="font-heading misprint section-title" id="homeReviewsHeading" style="margin-bottom:4px;">CUSTOMER FEEDBACK</h2>
+              <p class="section-lead" style="margin-bottom:0;">Verified Omerta 3039 customer reviews on heavyweight fit, GSM feel, and DTF print durability.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="./review.html">RATE YOUR PIECE ($5 OFF)</a>
+          </div>
+          <div class="catalog-reviews-grid" id="homeReviewsGrid"></div>
         </div>
       </section>
 
@@ -2784,9 +2805,11 @@
     }
 
     function renderCatalogReviewsSection() {
-      const sec = document.getElementById("catalogReviewsSection");
-      const grid = document.getElementById("catalogReviewsGrid");
-      if (!sec || !grid) return;
+      const targets = [
+        { sec: document.getElementById("catalogReviewsSection"), grid: document.getElementById("catalogReviewsGrid") },
+        { sec: document.getElementById("homeReviewsSection"), grid: document.getElementById("homeReviewsGrid") }
+      ].filter((t) => t.sec && t.grid);
+      if (!targets.length) return;
 
       const entries = [];
       INVENTORY.forEach((item) => {
@@ -2796,13 +2819,14 @@
       });
 
       if (!entries.length) {
-        sec.classList.add("hidden-view");
-        grid.innerHTML = "";
+        targets.forEach(({ sec, grid }) => {
+          sec.classList.add("hidden-view");
+          grid.innerHTML = "";
+        });
         return;
       }
 
-      sec.classList.remove("hidden-view");
-      grid.innerHTML = entries.map((r) => {
+      const cardsHtml = entries.map((r) => {
         const dateStr = formatReviewDate(r.datePublished);
         const verifiedHtml = r.verifiedPurchase
           ? `<span class="review-verified-badge">Verified</span>`
@@ -2820,6 +2844,11 @@
           </article>
         `;
       }).join("");
+
+      targets.forEach(({ sec, grid }) => {
+        sec.classList.remove("hidden-view");
+        grid.innerHTML = cardsHtml;
+      });
     }
 
     function buildOfferShippingDetails(unitPriceUsd) {
@@ -3263,6 +3292,11 @@
         const views = getItemViews(item);
         const firstView = views[0] || "front";
         const src = (item.images && item.images[firstView]) ? item.images[firstView] : `./images/${String(item.sku).toLowerCase()}-front.webp`;
+        const validRevs = getValidReviews(item);
+        const revSum = computeReviewSummary(validRevs);
+        const featuredRatingHtml = revSum.reviewCount > 0
+          ? `<div class="card-rating-badge">★ ${escapeHtml(revSum.ratingValue)} (${revSum.reviewCount} ${revSum.reviewCount === 1 ? "review" : "reviews"})</div>`
+          : "";
         card.innerHTML = `
           <div class="featured-card-media">
             <img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy">
@@ -3272,6 +3306,7 @@
             <span>${escapeHtml(item.colorway)}</span>
             <strong>${CONFIG.showPrices ? formatPrice(item.price) : ""}</strong>
           </div>
+          ${featuredRatingHtml}
         `;
         const openIt = () => {
           setPageView("catalog");

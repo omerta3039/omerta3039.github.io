@@ -26,3 +26,6 @@ desktop.ini
 !.dev.vars.example
 .env*
 !.env.example
+
+# Local-only preview QR PNGs (keep publish root clean)
+omerta3039-pages-qr.png
