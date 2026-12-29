@@ -1295,6 +1295,30 @@ function verifyReviewsArchitecture() {
       env.api.DEFAULT_PAGE_SEO.description,
       "Closing modal must restore homepage description"
     );
+
+    // 5. Verify WCAG 2.2 AA accessibility regressions (labeled set selects, focus trap, skip links, radiogroup)
+    env.api.openModal("OMR-12-SET");
+    const sizeAreaHtml = env.doc.getElementById("modalSizeArea").innerHTML;
+    assert.match(sizeAreaHtml, /<label for="splitTopSelect"/, "Matched-set top select must have <label for>");
+    assert.match(sizeAreaHtml, /<label for="splitBottomSelect"/, "Matched-set bottom select must have <label for>");
+    assert.ok(env.html.includes("function trapDialogFocus("), "index.html must implement modal/drawer focus trapping");
+    assert.ok(env.html.includes("id=\"catalogGridHeading\""), "index.html catalog grid must provide sr-only h2 before h3 cards");
+
+    const allSubpages = [
+      "review.html",
+      "about.html",
+      "privacy.html",
+      "guides/heavyweight-gsm-fit-guide.html",
+      "guides/dtf-garment-care-guide.html"
+    ];
+    for (const rel of allSubpages) {
+      const subHtml = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      assert.match(subHtml, /class="skip-link" href="#main-content"/, `${rel} must include a skip-to-content link`);
+      assert.match(subHtml, /<main id="main-content" tabindex="-1">/, `${rel} must provide #main-content landmark target`);
+      assert.ok(!subHtml.includes("--primary-hover: #DC3D26"), `${rel} must use WCAG AA compliant --primary-hover`);
+    }
+    assert.match(reviewHtml, /key === "ArrowRight" \|\| key === "ArrowDown"/, "review.html radiogroup must support arrow-key navigation");
+    assert.match(reviewHtml, /aria-invalid/, "review.html must toggle aria-invalid on SKU validation");
   } finally {
     env.api.setInventory(originalInv);
     env.api.renderGrid();
