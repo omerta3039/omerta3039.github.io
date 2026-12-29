@@ -1237,7 +1237,7 @@ function verifyReviewsArchitecture() {
       "Modal rating summary must stay hidden for 0-review SKUs"
     );
 
-    // 3. Verify review.html (/review landing page), empty placeholder default, & sitemap.xml entry
+    // 3. Verify review.html (/review landing page), noindex directive, canonicals, sitemap.xml, & per-product SEO
     const reviewHtmlPath = path.join(ROOT, "review.html");
     assert.ok(fs.existsSync(reviewHtmlPath), "review.html missing for /review insert-card QR");
     const reviewHtml = fs.readFileSync(reviewHtmlPath, "utf8");
@@ -1245,11 +1245,56 @@ function verifyReviewsArchitecture() {
     assert.match(reviewHtml, /<option value="" selected disabled>Select your piece\.\.\.<\/option>/);
     assert.match(reviewHtml, /Select the piece you bought first\./);
     assert.match(reviewHtml, /ca-pub-5263556147642644/);
-    assert.match(reviewHtml, /https:\/\/omerta3039\.shop\/review/);
+    assert.match(reviewHtml, /<meta name="robots" content="noindex,\s*follow">/i);
+    assert.match(reviewHtml, /<link rel="canonical" href="https:\/\/omerta3039\.shop\/review">/);
     assert.match(reviewHtml, /\$5 coupon/i);
 
     const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-    assert.match(sitemapXml, /https:\/\/omerta3039\.shop\/review/);
+    assert.ok(!sitemapXml.includes("/review"), "sitemap.xml must exclude noindex /review route");
+    assert.ok(!sitemapXml.includes(".html"), "sitemap.xml must use live 200-OK extensionless Cloudflare Pages URLs");
+    assert.ok(!sitemapXml.includes("www.omerta3039.shop"), "sitemap.xml must not use www.");
+
+    const expectedRoutes = [
+      { file: "index.html", canonical: "https://omerta3039.shop/" },
+      { file: "about.html", canonical: "https://omerta3039.shop/about" },
+      { file: "privacy.html", canonical: "https://omerta3039.shop/privacy" },
+      { file: "guides/heavyweight-gsm-fit-guide.html", canonical: "https://omerta3039.shop/guides/heavyweight-gsm-fit-guide" },
+      { file: "guides/dtf-garment-care-guide.html", canonical: "https://omerta3039.shop/guides/dtf-garment-care-guide" }
+    ];
+    for (const r of expectedRoutes) {
+      const content = fs.readFileSync(path.join(ROOT, r.file), "utf8");
+      assert.ok(
+        content.includes(`<link rel="canonical" href="${r.canonical}">`),
+        `${r.file} must have self-referencing canonical ${r.canonical}`
+      );
+      assert.ok(
+        sitemapXml.includes(`<loc>${r.canonical}</loc>`),
+        `sitemap.xml must list live indexable route ${r.canonical}`
+      );
+    }
+
+    // 4. Verify all 10 live catalog.json products produce unique <title> and <meta name="description">
+    env.api.setInventory(liveCatalog);
+    const seenTitles = new Set();
+    const seenDescs = new Set();
+    for (const item of liveCatalog) {
+      env.api.openModal(item.sku);
+      const title = env.doc.title;
+      const desc = env.doc.getElementById("metaDescription").getAttribute("content");
+      assert.ok(title && !seenTitles.has(title), `Duplicate or empty product <title> for ${item.sku}: ${title}`);
+      assert.ok(desc && !seenDescs.has(desc), `Duplicate or empty product description for ${item.sku}: ${desc}`);
+      assert.match(desc, /Jacksonville, FL/i, `Product description must mention Jacksonville, FL for ${item.sku}`);
+      assert.match(desc, /heavyweight|GSM|streetwear/i, `Product description must include heavyweight/fit detail for ${item.sku}`);
+      seenTitles.add(title);
+      seenDescs.add(desc);
+    }
+    env.api.syncPageSeoMeta(null);
+    assert.equal(env.doc.title, env.api.DEFAULT_PAGE_SEO.title, "Closing modal must restore homepage <title>");
+    assert.equal(
+      env.doc.getElementById("metaDescription").getAttribute("content"),
+      env.api.DEFAULT_PAGE_SEO.description,
+      "Closing modal must restore homepage description"
+    );
   } finally {
     env.api.setInventory(originalInv);
     env.api.renderGrid();

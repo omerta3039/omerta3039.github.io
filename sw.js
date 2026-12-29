@@ -1,4 +1,4 @@
-const CACHE_NAME = "omerta-3039-catalog-v12";
+const CACHE_NAME = "omerta-3039-catalog-v13";
 const AD_BYPASS_HOSTS = [
   'googlesyndication.com',
   'doubleclick.net',

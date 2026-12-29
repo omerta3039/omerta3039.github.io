@@ -6,28 +6,23 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://omerta3039.shop/about.html</loc>
+    <loc>https://omerta3039.shop/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://omerta3039.shop/privacy.html</loc>
+    <loc>https://omerta3039.shop/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://omerta3039.shop/guides/heavyweight-gsm-fit-guide.html</loc>
+    <loc>https://omerta3039.shop/guides/heavyweight-gsm-fit-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://omerta3039.shop/guides/dtf-garment-care-guide.html</loc>
+    <loc>https://omerta3039.shop/guides/dtf-garment-care-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://omerta3039.shop/review</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>

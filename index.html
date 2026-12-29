@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="OMERTA 3039">
   <title>Omerta 3039 | Heavyweight Bootleg Streetwear</title>
-  <meta name="description" content="Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. Oversized boxy cuts, vintage washes, and DTF halftone graphics.">
+  <meta name="description" id="metaDescription" content="Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. Oversized boxy cuts, vintage washes, and DTF halftone graphics.">
   <link rel="canonical" href="https://omerta3039.shop/">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./images/icon-192.png">
@@ -3323,6 +3323,52 @@
       });
     }
 
+    const DEFAULT_PAGE_SEO = Object.freeze({
+      title: "Omerta 3039 | Heavyweight Bootleg Streetwear",
+      description: "Heavyweight bootleg streetwear built on 270–420 GSM cotton blanks and printed in-house in Jacksonville, FL. Oversized boxy cuts, vintage washes, and DTF halftone graphics."
+    });
+
+    const PRESET_SEO_FIT = Object.freeze({
+      TEE_240: "240 GSM peached cotton boxy drop-shoulder heavyweight streetwear",
+      TEE_270: "270 GSM mineral-wash oversized boxy heavyweight streetwear",
+      TEE_270_SOLID: "270 GSM combed cotton oversized boxy heavyweight streetwear",
+      SHORTS_380: "330–420 GSM heavyweight fleece relaxed above-knee streetwear",
+      HOODIE_400: "400 GSM fleece boxy drop-shoulder heavyweight streetwear",
+      SET_400: "400 GSM fleece boxy hoodie & sweatpants heavyweight streetwear",
+      SET_TEE_SHT: "270 GSM boxy tee & 330–420 GSM fleece shorts heavyweight streetwear",
+      DENIM_14OZ: "14 oz cotton baggy cargo denim heavyweight streetwear",
+      CARGO_UTILITY: "loose-fit utility cargo heavyweight streetwear"
+    });
+
+    function formatSeoTitleName(rawName) {
+      return String(rawName || "")
+        .toLowerCase()
+        .replace(/(^|[\s\-(/×])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase())
+        .replace(/\bGmf\b/g, "GMF")
+        .replace(/\bMmmxxxix\b/g, "MMMXXXIX");
+    }
+
+    function buildProductSeoMeta(item) {
+      if (!item) return { ...DEFAULT_PAGE_SEO };
+      const cleanName = formatSeoTitleName(item.name);
+      const hasParens = cleanName.includes("(");
+      const title = hasParens
+        ? `${cleanName} | Omerta 3039`
+        : `${cleanName} (${item.colorway}) | Omerta 3039`;
+      const fitSpec = PRESET_SEO_FIT[item.preset] || PRESET_SEO_FIT.TEE_240;
+      const description = `${item.name} (${item.sku}) in ${item.colorway} — ${fitSpec}, pressed in-house in Jacksonville, FL.`;
+      return { title, description };
+    }
+
+    function syncPageSeoMeta(item) {
+      const meta = buildProductSeoMeta(item);
+      document.title = meta.title;
+      const descEl = document.getElementById("metaDescription") ||
+        (typeof document.querySelector === "function" ? document.querySelector('meta[name="description"]') : null);
+      if (descEl) descEl.setAttribute("content", meta.description);
+      return meta;
+    }
+
     function updateStructuredData() {
       const el = document.getElementById("omertaJsonLd");
       if (!el) return;
@@ -3828,6 +3874,7 @@
       if (location.hash !== `#${sku}`) {
         history.replaceState(null, "", `#${sku}`);
       }
+      syncPageSeoMeta(item);
     }
 
     function renderModalSizes(item) {
@@ -4649,6 +4696,7 @@
       document.getElementById("itemModal").classList.remove("open");
       syncBodyScrollLock();
       restoreFocus();
+      syncPageSeoMeta(null);
       const catEl = document.getElementById("viewCatalog");
       const inCatalog = catEl && !catEl.classList.contains("hidden-view");
       history.replaceState(null, "", location.pathname + location.search + (inCatalog ? "#catalog" : ""));
@@ -4916,6 +4964,9 @@
       formatReviewDate,
       buildProductReviewSchema,
       renderCatalogReviewsSection,
+      DEFAULT_PAGE_SEO,
+      buildProductSeoMeta,
+      syncPageSeoMeta,
       updateStructuredData,
       renderFulfillmentPolicyUI,
       parseCsvLine,
