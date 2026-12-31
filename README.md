@@ -53,6 +53,37 @@ Run the verification suite with Node.js to validate every catalog subsystem:
 node .\tests\verify_catalog.mjs
 ```
 
+## Complete the Fit affiliate links
+
+The catalog includes a data-driven **Complete the Fit** strip backed by
+`COMPLETE_THE_FIT_LINKS` in `index.html`. Leave the array empty until CJ
+Affiliate advertisers approve your account; the **Zero-Dead-Links Guard** keeps
+the entire section hidden whenever zero valid entries exist.
+
+Each entry uses the shape:
+
+```js
+{
+  title: "Heavyweight Crew Socks",
+  retailer: "Approved Retailer",
+  url: "https://www.anrdoezrs.net/click-PID-AID",
+  note: "Optional fit note (no discounts, prices, or promo claims)"
+}
+```
+
+Every entry must have a valid `https://` deep link URL (non-placeholder,
+non-local, non-`omerta3039.shop`, no credentials) plus non-empty `title` and
+`retailer` fields. Rendered links use `target="_blank"` and
+`rel="sponsored noopener noreferrer"` alongside an inline FTC disclosure.
+
+## Cloudflare Pages routing and offline support
+
+- `404.html`: Root 404 page with root-absolute links so Cloudflare Pages returns
+  HTTP 404 for unknown URLs instead of serving `index.html`.
+- `offline.html` and `sw.js` (`v15`): Pre-caches extensionless `/privacy` and
+  `/offline` routes, avoids caching redirected responses, and serves `/offline`
+  when a navigation request is uncached and offline.
+
 ## Deploy to static hosting
 
 Drag and drop the `omerta-3039-catalog/` directory onto **Netlify Drop**

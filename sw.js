@@ -1,4 +1,5 @@
-const CACHE_NAME = "omerta-3039-catalog-v14";
+const CACHE_NAME = "omerta-3039-catalog-v15";
+const OFFLINE_URL = "/offline";
 const AD_BYPASS_HOSTS = [
   'googlesyndication.com',
   'doubleclick.net',
@@ -18,10 +19,35 @@ const CORE_ASSETS = [
   "./images/icon-512.png",
   "./images/apple-touch-icon.png"
 ];
+// Extensionless Cloudflare Pages routes (".html" URLs 308-redirect, so precache the clean route)
+const PAGE_ASSETS = ["/privacy", OFFLINE_URL];
+
+function precachePage(cache, url) {
+  return fetch(url, { cache: "reload" })
+    .then((res) => {
+      if (!res || !res.ok) return;
+      const clean = res.redirected
+        ? new Response(res.body, {
+            status: res.status,
+            statusText: res.statusText,
+            headers: res.headers
+          })
+        : res;
+      return cache.put(url, clean);
+    })
+    .catch(() => {});
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache
+          .addAll(CORE_ASSETS)
+          .then(() => Promise.all(PAGE_ASSETS.map((u) => precachePage(cache, u))))
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -54,13 +80,18 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && !res.redirected) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() =>
+          caches
+            .match(req)
+            .then((hit) => hit || (req.mode === "navigate" ? caches.match(OFFLINE_URL) : undefined))
+            .then((r) => r || Response.error())
+        )
     );
     return;
   }

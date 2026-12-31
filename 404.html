@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="robots" content="noindex">
+  <title>404 Page Not Found | Omerta 3039</title>
+  <meta name="description" content="The requested page could not be found on omerta3039.shop. Return to the Omerta 3039 Drop 01 catalog.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0B0B0D;
+      --bg-surface: #141418;
+      --bg-secondary: #22211E;
+      --text-primary: #ECECE9;
+      --text-bone: #E8D8B0;
+      --text-muted: #A1A198;
+      --primary: #C8341F;
+      --primary-hover: #B22C19;
+      --primary-fg: #FFFFFF;
+      --border: #414141;
+      --border-subtle: rgba(245, 245, 245, 0.14);
+      --font-heading: 'Anton', Impact, 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--text-bone); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--primary-hover); }
+    :focus-visible { outline: 2px solid var(--text-bone); outline-offset: 2px; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .skip-link:focus { top: 12px; }
+    .container { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 13, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 12px 0;
+    }
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-links a:hover { color: var(--text-bone); }
+    main { flex: 1 0 auto; padding: 48px 0 64px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      letter-spacing: 0.03em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 24px;
+    }
+    p { margin-bottom: 20px; color: var(--text-primary); font-size: 0.98rem; max-width: 60ch; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
+    .btn {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-hover); color: var(--primary-fg); }
+    .btn:focus-visible { outline: 2px solid var(--text-bone); outline-offset: 2px; }
+    .secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .secondary-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #08080A;
+      padding: 32px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-bottom: 16px;
+    }
+    .footer-nav a { color: var(--text-bone); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .footer-nav a:hover { text-decoration: underline; }
+    .footer-disclosure { margin: 0 0 16px; font-size: 0.86rem; line-height: 1.6; color: var(--text-muted); max-width: 72ch; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">OMERTA <span>3039</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Catalog</a>
+        <a href="/about">About</a>
+        <a href="/guides/heavyweight-gsm-fit-guide">GSM &amp; Fit Guide</a>
+        <a href="/guides/dtf-garment-care-guide">DTF Care Guide</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="card">
+        <div class="eyebrow">OMERTA 3039 // ROUTE ERROR</div>
+        <h1>404 // PAGE NOT FOUND</h1>
+        <p>The page you requested does not exist or may have moved. Head back to the main catalog to browse Drop 01 heavyweight tees, hoodies, and sets.</p>
+        <div class="cta-row">
+          <a class="btn" href="/">Back to the Drop 01 Catalog</a>
+          <div class="secondary-links">
+            <a href="/about">About Omerta 3039</a>
+            <a href="/privacy">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Drop 01 Catalog</a>
+        <a href="/about">About Omerta 3039</a>
+        <a href="/guides/heavyweight-gsm-fit-guide">Heavyweight GSM &amp; Fit Guide</a>
+        <a href="/guides/dtf-garment-care-guide">DTF Garment Care Guide</a>
+        <a href="/privacy">Privacy Policy</a>
+      </nav>
+      <p class="footer-disclosure">Some outbound links are affiliate links; we may earn a commission at no extra cost to you. <a href="/privacy#affiliate-disclosure">Affiliate Disclosure</a></p>
+      <div class="footer-bottom">
+        <span>Jacksonville, FL &middot; 904</span>
+        <span>MMMXXXIX</span>
+        <span>&copy; 2026 Omerta 3039 &middot; omerta3039.shop</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

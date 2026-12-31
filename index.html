@@ -1745,11 +1745,117 @@
       color: var(--text-muted);
     }
 
+    .footer-disclosure {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
     .footer-mark {
       font-family: var(--font-heading);
       letter-spacing: 0.14em;
       color: var(--accent);
       user-select: none;
+    }
+
+    /* Complete the Fit (CJ Affiliate Strip) */
+    .complete-fit {
+      border-top: 2px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .complete-fit[hidden],
+    .complete-fit.hidden-view {
+      display: none !important;
+    }
+
+    .complete-fit-disclosure {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin: 0 0 18px;
+      max-width: 72ch;
+    }
+
+    .complete-fit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .complete-fit-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .complete-fit-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .complete-fit-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: border-color var(--duration-fast) var(--easing);
+    }
+
+    .complete-fit-card:hover,
+    .complete-fit-card:focus-within {
+      border-color: var(--accent);
+    }
+
+    .complete-fit-retailer {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .complete-fit-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .complete-fit-note {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .complete-fit-cta {
+      margin-top: auto;
+      min-height: 44px;
+      min-width: 44px;
+      align-self: flex-start;
+    }
+
+    .complete-fit-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .complete-fit-card {
+        transition: none;
+      }
     }
 
     /* Modals & Slide-Over Drawer */
@@ -2421,6 +2527,15 @@
         </div>
       </section>
 
+      <!-- Complete the Fit: CJ affiliate strip. Zero-Dead-Links Guard keeps it hidden until >=1 valid approved link -->
+      <section class="complete-fit hidden-view" id="completeTheFitSection" aria-labelledby="completeTheFitHeading" hidden>
+        <div class="container">
+          <h2 class="font-heading misprint section-title" id="completeTheFitHeading">COMPLETE THE FIT</h2>
+          <p class="complete-fit-disclosure">Affiliate links: we may earn a commission on qualifying purchases at no extra cost to you. <a class="footer-accent-link" href="/privacy#affiliate-disclosure">Learn more</a></p>
+          <ul class="complete-fit-list" id="completeTheFitList" role="list"></ul>
+        </div>
+      </section>
+
       <!-- Shipping & Replacement (Catalog View) -->
       <section class="howto-section" id="catalog-policies" style="border-top:2px solid var(--border);padding:48px 0;" aria-label="Shipping and Replacement">
         <div class="container">
@@ -2543,7 +2658,7 @@
           <a href="./about.html">About Omerta 3039</a>
           <a href="./guides/heavyweight-gsm-fit-guide.html">Heavyweight GSM &amp; Fit Guide</a>
           <a href="./guides/dtf-garment-care-guide.html">DTF Garment Care Guide</a>
-          <a href="./privacy.html">Privacy Policy</a>
+          <a href="/privacy">Privacy Policy</a>
           <button type="button" id="openPrivacyBtn" style="text-align:left;color:var(--accent);text-decoration:underline;font-size:0.9rem;padding:2px 0;">Direct-Order Policy</button>
         </div>
         <div>
@@ -2555,6 +2670,7 @@
           </p>
         </div>
       </div>
+      <p class="footer-disclosure">Some outbound links are affiliate links; we may earn a commission at no extra cost to you. <a class="footer-accent-link" href="/privacy#affiliate-disclosure">Affiliate Disclosure</a></p>
       <div class="footer-bottom">
         <span>Jacksonville, FL</span>
         <span class="footer-mark" id="footerMark" title="MMMXXXIX">MMMXXXIX</span>
@@ -2673,7 +2789,7 @@
         <button class="icon-btn" id="closePrivacyBtn" type="button">CLOSE [X]</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;font-family:var(--font-sans);font-size:0.9rem;line-height:1.6;color:var(--text-primary);">
-        <p><strong>Advertising Cookies &amp; Zero Stored Card Data:</strong> Omerta 3039 (<code>omerta3039.shop</code>) does not collect or store payment card data, and your Claim List stays strictly in your browser&rsquo;s local storage. We display ads via Google AdSense, which uses Google/DoubleClick cookies; manage ad preferences at <a class="footer-accent-link" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> or read our full <a class="footer-accent-link" href="./privacy.html">Privacy Policy</a>.</p>
+        <p><strong>Advertising Cookies &amp; Zero Stored Card Data:</strong> Omerta 3039 (<code>omerta3039.shop</code>) does not collect or store payment card data, and your Claim List stays strictly in your browser&rsquo;s local storage. We display ads via Google AdSense, which uses Google/DoubleClick cookies; manage ad preferences at <a class="footer-accent-link" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> or read our full <a class="footer-accent-link" href="/privacy">Privacy Policy</a>.</p>
         <p id="privacyDirectOrderCopy"><strong>Direct Order Confirmation &amp; Shipping:</strong> Orders are confirmed directly via SMS at <a class="footer-accent-link" href="sms:+19047011914">(904) 701-1914</a> or Instagram DM at <a class="footer-accent-link" href="https://instagram.com/Omerta3039" target="_blank" rel="noopener">@Omerta3039</a>. Every piece is pressed to order, cured, and QC-inspected in Jacksonville, FL in 48–72 hours (2–3 business days). US orders ship via USPS Ground Advantage (2–5 business days) at $9.00 flat rate ($0.00–$98.99) or FREE on orders $99.00+, or choose Free Local Pickup in Jacksonville, FL (904).</p>
         <p id="privacyReturnCopy"><strong>Returns &amp; 7-Day Defect Replacement:</strong> Pressed to order — all sales final. Review the flat-measurement S–5XL size charts before locking in your size (cold wash inside-out, hang dry). If an item arrives with a blank defect or misprint, text (904) 701-1914 within 7 days with photo proof for a replacement.</p>
       </div>
@@ -3294,6 +3410,77 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // Paste ONLY advertiser-approved CJ deep links.
+    // Entry shape: { title: "Crew Socks", retailer: "Retailer", url: "https://www.anrdoezrs.net/click-PID-AID", note: "optional fit note" }
+    const COMPLETE_THE_FIT_LINKS = [];
+    const AFFILIATE_PLACEHOLDER_RE = /(example\.(com|net|org)|placeholder|your[-_ ]?(link|url|id)|changeme|todo|tbd|lorem|xxx|[{}<>\s])/i;
+    const AFFILIATE_PLACEHOLDER_TEXT_RE = /^(todo|tbd|placeholder|n\/a|-+)$/i;
+    const AFFILIATE_PROMO_RE = /(\d+\s*%|% off|coupon|promo|discount|\bsale\b|\bdeal\b|free shipping|\$\s?\d)/i;
+
+    function isValidAffiliateEntry(entry) {
+      if (!entry || typeof entry !== "object") return false;
+      const title = typeof entry.title === "string" ? entry.title.trim() : "";
+      const retailer = typeof entry.retailer === "string" ? entry.retailer.trim() : "";
+      const rawUrl = typeof entry.url === "string" ? entry.url.trim() : "";
+      if (!title || AFFILIATE_PLACEHOLDER_TEXT_RE.test(title)) return false;
+      if (!retailer || AFFILIATE_PLACEHOLDER_TEXT_RE.test(retailer)) return false;
+      if (!rawUrl || AFFILIATE_PLACEHOLDER_RE.test(rawUrl)) return false;
+      let parsed;
+      try {
+        parsed = new URL(rawUrl);
+      } catch (_err) {
+        return false;
+      }
+      if (parsed.protocol !== "https:") return false;
+      if (parsed.username || parsed.password) return false;
+      const host = String(parsed.hostname || "").toLowerCase();
+      if (!host || !host.includes(".")) return false;
+      if (host === "localhost" || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return false;
+      if (host === "omerta3039.shop" || host.endsWith(".omerta3039.shop")) return false;
+      return true;
+    }
+
+    function getValidFitLinks(list = COMPLETE_THE_FIT_LINKS) {
+      return (Array.isArray(list) ? list : []).filter(isValidAffiliateEntry);
+    }
+
+    function renderCompleteTheFit(list = COMPLETE_THE_FIT_LINKS) {
+      const section = document.getElementById("completeTheFitSection");
+      const listEl = document.getElementById("completeTheFitList");
+      if (!section || !listEl) return 0;
+
+      const valid = getValidFitLinks(list);
+      if (valid.length === 0) {
+        listEl.innerHTML = "";
+        section.hidden = true;
+        section.classList.add("hidden-view");
+        return 0;
+      }
+
+      listEl.innerHTML = valid.map((entry) => {
+        const title = escapeHtml(entry.title.trim());
+        const retailer = escapeHtml(entry.retailer.trim());
+        const href = escapeHtml(new URL(entry.url.trim()).href);
+        const rawNote = typeof entry.note === "string" ? entry.note.trim() : "";
+        const noteHtml = rawNote && !AFFILIATE_PROMO_RE.test(rawNote)
+          ? `<p class="complete-fit-note">${escapeHtml(rawNote)}</p>`
+          : "";
+        return (
+          `<li class="complete-fit-card">` +
+          `<p class="complete-fit-retailer">${retailer}</p>` +
+          `<h3 class="complete-fit-title">${title}</h3>` +
+          noteHtml +
+          `<a class="btn btn-outline btn-sm complete-fit-cta" href="${href}" target="_blank" rel="sponsored noopener noreferrer">` +
+          `Shop at ${retailer}<span class="sr-only"> (affiliate link, opens in a new tab)</span></a>` +
+          `</li>`
+        );
+      }).join("");
+
+      section.hidden = false;
+      section.classList.remove("hidden-view");
+      return valid.length;
     }
 
     function getPreset(item) {
@@ -5078,6 +5265,10 @@
       syncPageSeoMeta,
       updateStructuredData,
       renderFulfillmentPolicyUI,
+      COMPLETE_THE_FIT_LINKS,
+      isValidAffiliateEntry,
+      getValidFitLinks,
+      renderCompleteTheFit,
       parseCsvLine,
       escapeHtml,
       getPreset,
@@ -5158,6 +5349,7 @@
 
     // Boot
     renderFulfillmentPolicyUI();
+    renderCompleteTheFit();
     syncHeaderHeight();
     window.addEventListener("resize", syncHeaderHeight);
     if (typeof ResizeObserver === "function" && typeof document.querySelector === "function") {

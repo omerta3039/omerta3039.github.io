@@ -1330,6 +1330,161 @@ function verifyReviewsArchitecture() {
 
 record("10. Reviews Architecture: Schema, Zero-Review Omission, Modal UI & /review Page", verifyReviewsArchitecture);
 
+function verifyRoutingAffiliateCompliance() {
+  // (a) 404.html and offline.html exist, have href="/" + noindex, and no relative "./" refs
+  for (const rel of ["404.html", "offline.html"]) {
+    const filePath = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(filePath), `${rel} missing at repo root`);
+    const html = fs.readFileSync(filePath, "utf8");
+    assert.ok(html.includes('href="/"'), `${rel} must link back to /`);
+    assert.match(html, /<meta name="robots" content="noindex[^"]*">/i, `${rel} must set robots noindex`);
+    assert.ok(!html.includes('href="./') && !html.includes('src="./'), `${rel} must use root-absolute URLs (no ./)`);
+  }
+
+  // (b) sw.js v15, OFFLINE_URL, PAGE_ASSETS (/privacy + OFFLINE_URL), offline fallback, and cache cleanup
+  const swCode = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  assert.ok(swCode.includes('"omerta-3039-catalog-v15"'), "sw.js CACHE_NAME must be omerta-3039-catalog-v15");
+  assert.match(swCode, /OFFLINE_URL\s*=\s*"\/offline"/, 'sw.js must define OFFLINE_URL = "/offline"');
+  const pageAssetsMatch = /const\s+PAGE_ASSETS\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
+  assert.ok(pageAssetsMatch, "sw.js must define PAGE_ASSETS array");
+  assert.ok(pageAssetsMatch[1].includes('"/privacy"'), 'PAGE_ASSETS must include "/privacy"');
+  assert.ok(pageAssetsMatch[1].includes("OFFLINE_URL"), "PAGE_ASSETS must include OFFLINE_URL");
+  assert.ok(swCode.includes("caches.match(OFFLINE_URL)"), "sw.js must fall back to caches.match(OFFLINE_URL)");
+  assert.ok(swCode.includes("k !== CACHE_NAME"), "sw.js activate handler must delete older caches");
+  assert.ok(fs.existsSync(path.join(ROOT, "privacy.html")), "privacy.html backing /privacy must exist");
+  assert.ok(fs.existsSync(path.join(ROOT, "offline.html")), "offline.html backing /offline must exist");
+
+  // (c) Link normalization across all 8 HTML files
+  const allHtmlFiles = [
+    "index.html",
+    "about.html",
+    "privacy.html",
+    "review.html",
+    "guides/heavyweight-gsm-fit-guide.html",
+    "guides/dtf-garment-care-guide.html",
+    "404.html",
+    "offline.html"
+  ];
+  const existingSix = allHtmlFiles.slice(0, 6);
+  const badPrivacyLinkRe = /href="(\.\.?\/)?privacy\.html"/i;
+  for (const rel of allHtmlFiles) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.ok(!badPrivacyLinkRe.test(html), `${rel} still contains a .html privacy link`);
+    if (existingSix.includes(rel)) {
+      assert.ok(html.includes('href="/privacy"'), `${rel} must reference href="/privacy"`);
+    }
+  }
+
+  // (d) FTC affiliate disclosure copy in privacy.html and every page's footer
+  const privacyHtml = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
+  const discMatch = /id="affiliate-disclosure"[\s\S]*?<\/section>/i.exec(privacyHtml);
+  assert.ok(discMatch, 'privacy.html must contain section with id="affiliate-disclosure"');
+  const discText = discMatch[0];
+  for (const required of ["CJ Affiliate", "commission", "no extra cost", "cookies", "mailto:mr.3039@omerta3039.shop"]) {
+    assert.ok(discText.includes(required), `privacy.html affiliate disclosure missing: ${required}`);
+  }
+
+  const requiredFooterSentence = "Some outbound links are affiliate links; we may earn a commission at no extra cost to you.";
+  for (const rel of allHtmlFiles) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const footerMatch = /<footer[\s\S]*?<\/footer>/i.exec(html);
+    assert.ok(footerMatch, `${rel} missing <footer>`);
+    assert.ok(footerMatch[0].includes(requiredFooterSentence), `${rel} footer missing exact FTC disclosure sentence`);
+    assert.ok(footerMatch[0].includes('href="/privacy'), `${rel} footer missing /privacy link`);
+  }
+
+  // (e) Complete the Fit Zero-Dead-Links Guard via VM
+  const vmEnv = loadCatalogVm();
+  const { api, doc, html: indexHtml } = vmEnv;
+  assert.ok(api.COMPLETE_THE_FIT_LINKS !== undefined, "TEST API missing COMPLETE_THE_FIT_LINKS");
+  assert.equal(typeof api.isValidAffiliateEntry, "function", "TEST API missing isValidAffiliateEntry");
+  assert.equal(typeof api.getValidFitLinks, "function", "TEST API missing getValidFitLinks");
+  assert.equal(typeof api.renderCompleteTheFit, "function", "TEST API missing renderCompleteTheFit");
+
+  const section = doc.getElementById("completeTheFitSection");
+  const listEl = doc.getElementById("completeTheFitList");
+
+  assert.equal(api.renderCompleteTheFit([]), 0, "Empty list must render 0 links");
+  assert.equal(section.hidden, true, "Empty list must keep #completeTheFitSection hidden");
+  assert.ok(section.classList.contains("hidden-view"), "Empty list must keep hidden-view class");
+  assert.equal(listEl.innerHTML, "", "Empty list must render empty innerHTML");
+
+  // Shipped list consistency
+  const shippedValid = api.getValidFitLinks();
+  if (shippedValid.length === 0) {
+    assert.equal(api.renderCompleteTheFit(), 0);
+    assert.equal(section.hidden, true, "Shipped empty/invalid list must keep strip hidden");
+  }
+
+  const invalidEntries = [
+    null,
+    {},
+    { title: "Socks", retailer: "Shop" },
+    { title: "Socks", retailer: "Shop", url: "http://www.anrdoezrs.net/click-1-2" },
+    { title: "Socks", retailer: "Shop", url: "https://example.com/x" },
+    { title: "Socks", retailer: "Shop", url: "https://www.anrdoezrs.net/click-YOUR_LINK_ID" },
+    { title: "Socks", retailer: "Shop", url: "not a url" },
+    { title: "Socks", retailer: "Shop", url: "javascript:alert(1)" },
+    { title: "Socks", retailer: "Shop", url: "https://" },
+    { title: "Socks", retailer: "Shop", url: "https://localhost/x" },
+    { title: "Socks", retailer: "Shop", url: "https://omerta3039.shop/x" },
+    { title: "", retailer: "Shop", url: "https://www.anrdoezrs.net/click-1234567-7654321" },
+    { title: "Socks", retailer: "  ", url: "https://www.anrdoezrs.net/click-1234567-7654321" },
+    { title: "TBD", retailer: "Shop", url: "https://www.anrdoezrs.net/click-1234567-7654321" },
+    { title: "Socks", retailer: "Shop", url: "https://www.anrdoezrs.net/click 123" }
+  ];
+  for (const bad of invalidEntries) {
+    assert.equal(api.isValidAffiliateEntry(bad), false, `Invalid entry should be rejected: ${JSON.stringify(bad)}`);
+  }
+  assert.equal(api.renderCompleteTheFit(invalidEntries), 0, "All-invalid list must render 0 links");
+  assert.equal(section.hidden, true, "All-invalid list must keep strip hidden");
+
+  const validEntry = {
+    title: "Heavyweight Crew Socks",
+    retailer: "Test Retailer",
+    url: "https://www.anrdoezrs.net/click-1234567-7654321",
+    note: "Pairs with oversized tees"
+  };
+  assert.equal(api.renderCompleteTheFit([validEntry, invalidEntries[0]]), 1, "Mixed list must render only valid entry");
+  assert.equal(section.hidden, false, "Valid entry must reveal #completeTheFitSection");
+  const anchorMatches = listEl.innerHTML.match(/<a\s/g) || [];
+  assert.equal(anchorMatches.length, 1, "Must render exactly 1 affiliate anchor");
+  assert.ok(listEl.innerHTML.includes('target="_blank"'), "Affiliate anchor must use target=_blank");
+  assert.ok(listEl.innerHTML.includes('rel="sponsored noopener noreferrer"'), "Affiliate anchor must use sponsored noopener noreferrer");
+  assert.ok(listEl.innerHTML.includes(`href="${validEntry.url}"`), "Affiliate anchor must contain validated URL");
+
+  // XSS escaping + promotional note suppression
+  api.renderCompleteTheFit([
+    {
+      title: "<img src=x onerror=1>",
+      retailer: "Safe Retailer",
+      url: "https://www.anrdoezrs.net/click-1234567-7654321",
+      note: "20% off today"
+    }
+  ]);
+  assert.ok(!listEl.innerHTML.includes("<img"), "Title must be HTML-escaped (no raw <img)");
+  assert.ok(!listEl.innerHTML.includes("20% off today"), "Promotional note copy must be suppressed");
+
+  // Restore shipped state
+  api.renderCompleteTheFit();
+
+  // (f) Static markup & token hygiene checks on index.html
+  assert.match(indexHtml, /id="completeTheFitSection"[^>]*\shidden/, "#completeTheFitSection must have hidden attribute in markup");
+  assert.ok(indexHtml.includes(".complete-fit[hidden]"), "CSS must include .complete-fit[hidden] override");
+  const cssRuleRe = /\.complete-fit[^{]*\{[^}]*\}/g;
+  let cssRule;
+  let cssCount = 0;
+  while ((cssRule = cssRuleRe.exec(indexHtml)) !== null) {
+    cssCount++;
+    assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(cssRule[0]), `Hardcoded hex color found in .complete-fit CSS: ${cssRule[0]}`);
+  }
+  assert.ok(cssCount > 0, "Expected .complete-fit CSS rules in index.html");
+
+  return `404/offline pages, SW v15, /privacy links (8 files), FTC disclosures, and Complete-the-Fit guard (${invalidEntries.length} rejected) verified`;
+}
+
+record("11. Pages 404/Offline Routing, SW v15, FTC Affiliate Disclosure & Complete-the-Fit Guard", verifyRoutingAffiliateCompliance);
+
 // ---------------------------------------------------------------------------
 // Print Summary & Exit Code
 // ---------------------------------------------------------------------------
