@@ -10,7 +10,6 @@ const AD_BYPASS_HOSTS = [
 ];
 const CORE_ASSETS = [
   "./",
-  "./index.html",
   "./catalog.json",
   "./manifest.webmanifest",
   "./inventory-template.csv",
@@ -88,7 +87,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() =>
           caches
-            .match(req)
+            .match(req, { ignoreSearch: req.mode === "navigate" })
             .then((hit) => hit || (req.mode === "navigate" ? caches.match(OFFLINE_URL) : undefined))
             .then((r) => r || Response.error())
         )
