@@ -1,4 +1,4 @@
-const CACHE_NAME = "omerta-3039-catalog-v15";
+const CACHE_NAME = "omerta-3039-catalog-v16";
 const OFFLINE_URL = "/offline";
 const AD_BYPASS_HOSTS = [
   'googlesyndication.com',

@@ -2381,7 +2381,7 @@
               <h2 class="font-heading misprint section-title" id="homeReviewsHeading" style="margin-bottom:4px;">CUSTOMER FEEDBACK</h2>
               <p class="section-lead" style="margin-bottom:0;">Verified Omerta 3039 customer reviews on heavyweight fit, GSM feel, and DTF print durability.</p>
             </div>
-            <a class="btn btn-outline btn-sm" href="./review.html">RATE YOUR PIECE ($5 OFF)</a>
+            <a class="btn btn-outline btn-sm" href="/review">RATE YOUR PIECE ($5 OFF)</a>
           </div>
           <div class="catalog-reviews-grid" id="homeReviewsGrid"></div>
         </div>
@@ -2521,7 +2521,7 @@
               <h2 class="font-heading misprint section-title" id="catalogReviewsHeading" style="margin-bottom:4px;">CUSTOMER FEEDBACK</h2>
               <p class="section-lead" style="margin-bottom:0;">Verified Omerta 3039 customer reviews on heavyweight fit, GSM feel, and DTF print durability.</p>
             </div>
-            <a class="btn btn-outline btn-sm" href="./review.html">RATE YOUR PIECE ($5 OFF)</a>
+            <a class="btn btn-outline btn-sm" href="/review">RATE YOUR PIECE ($5 OFF)</a>
           </div>
           <div class="catalog-reviews-grid" id="catalogReviewsGrid"></div>
         </div>
@@ -2655,9 +2655,9 @@
           <a href="#catalog">Catalog</a>
           <a href="#how-to-order">How to Order</a>
           <a href="#catalog-size-charts">Size Charts</a>
-          <a href="./about.html">About Omerta 3039</a>
-          <a href="./guides/heavyweight-gsm-fit-guide.html">Heavyweight GSM &amp; Fit Guide</a>
-          <a href="./guides/dtf-garment-care-guide.html">DTF Garment Care Guide</a>
+          <a href="/about">About Omerta 3039</a>
+          <a href="/guides/heavyweight-gsm-fit-guide">Heavyweight GSM &amp; Fit Guide</a>
+          <a href="/guides/dtf-garment-care-guide">DTF Garment Care Guide</a>
           <a href="/privacy">Privacy Policy</a>
           <button type="button" id="openPrivacyBtn" style="text-align:left;color:var(--accent);text-decoration:underline;font-size:0.9rem;padding:2px 0;">Direct-Order Policy</button>
         </div>
@@ -4062,7 +4062,7 @@
 
       const modalRevBox = document.getElementById("modalReviewsSection");
       if (modalRevBox) {
-        const reviewHref = `./review.html?sku=${encodeURIComponent(item.sku)}`;
+        const reviewHref = `/review?sku=${encodeURIComponent(item.sku)}`;
         if (validModalReviews.length > 0) {
           const cardsHtml = validModalReviews.map((r) => {
             const dateStr = formatReviewDate(r.datePublished);

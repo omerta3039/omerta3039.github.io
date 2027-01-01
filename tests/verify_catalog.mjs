@@ -1227,7 +1227,7 @@ function verifyReviewsArchitecture() {
     assert.equal(ratingSummaryEl.textContent, "★ 4.5 (2 reviews)");
     const modalRevHtml = env.doc.getElementById("modalReviewsSection").innerHTML;
     assert.ok(modalRevHtml.includes("CUSTOMER FEEDBACK (2)"));
-    assert.ok(modalRevHtml.includes("./review.html?sku=OMR-REV-MULTI"));
+    assert.ok(modalRevHtml.includes("/review?sku=OMR-REV-MULTI"));
     assert.ok(!modalRevHtml.includes("<script>"), "Modal review HTML must escape XSS");
 
     env.api.openModal("OMR-REV-EMPTY");
@@ -1341,9 +1341,9 @@ function verifyRoutingAffiliateCompliance() {
     assert.ok(!html.includes('href="./') && !html.includes('src="./'), `${rel} must use root-absolute URLs (no ./)`);
   }
 
-  // (b) sw.js v15, OFFLINE_URL, PAGE_ASSETS (/privacy + OFFLINE_URL), offline fallback, and cache cleanup
+  // (b) sw.js v16, OFFLINE_URL, PAGE_ASSETS (/privacy + OFFLINE_URL), offline fallback, and cache cleanup
   const swCode = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(swCode.includes('"omerta-3039-catalog-v15"'), "sw.js CACHE_NAME must be omerta-3039-catalog-v15");
+  assert.ok(swCode.includes('"omerta-3039-catalog-v16"'), "sw.js CACHE_NAME must be omerta-3039-catalog-v16");
   assert.match(swCode, /OFFLINE_URL\s*=\s*"\/offline"/, 'sw.js must define OFFLINE_URL = "/offline"');
   const pageAssetsMatch = /const\s+PAGE_ASSETS\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(pageAssetsMatch, "sw.js must define PAGE_ASSETS array");
@@ -1480,10 +1480,35 @@ function verifyRoutingAffiliateCompliance() {
   }
   assert.ok(cssCount > 0, "Expected .complete-fit CSS rules in index.html");
 
-  return `404/offline pages, SW v15, /privacy links (8 files), FTC disclosures, and Complete-the-Fit guard (${invalidEntries.length} rejected) verified`;
+  return `404/offline pages, SW v16, /privacy links (8 files), FTC disclosures, and Complete-the-Fit guard (${invalidEntries.length} rejected) verified`;
 }
 
-record("11. Pages 404/Offline Routing, SW v15, FTC Affiliate Disclosure & Complete-the-Fit Guard", verifyRoutingAffiliateCompliance);
+record("11. Pages 404/Offline Routing, SW v16, FTC Affiliate Disclosure & Complete-the-Fit Guard", verifyRoutingAffiliateCompliance);
+
+function verifyExtensionlessInternalLinks() {
+  const allHtmlFiles = [
+    "index.html",
+    "about.html",
+    "privacy.html",
+    "review.html",
+    "guides/heavyweight-gsm-fit-guide.html",
+    "guides/dtf-garment-care-guide.html",
+    "404.html",
+    "offline.html"
+  ];
+  const internalHtmlHrefRe = /href="(?!https?:)[^"]*\.html(?:[#?][^"]*)?"/i;
+  for (const rel of allHtmlFiles) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const m = internalHtmlHrefRe.exec(html);
+    assert.ok(!m, `${rel} still contains internal .html href: ${m ? m[0] : ""}`);
+  }
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(!indexHtml.includes("review.html"), "index.html script/markup must not reference review.html");
+  assert.ok(indexHtml.includes("/review?sku="), "index.html must link modal review CTA to /review?sku=");
+  return `Zero internal .html hrefs across ${allHtmlFiles.length} HTML files and extensionless /review?sku= verified`;
+}
+
+record("12. Extensionless Internal Links (GSC Page-with-redirect Hygiene)", verifyExtensionlessInternalLinks);
 
 // ---------------------------------------------------------------------------
 // Print Summary & Exit Code
