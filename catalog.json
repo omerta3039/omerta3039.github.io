@@ -1,6 +1,7 @@
 [
   {
     "sku": "OMR-02-TEE",
+    "family": "OMR-02",
     "name": "SEIZE THE DAY BOXY TEE",
     "category": "shirts",
     "preset": "TEE_270",
@@ -22,6 +23,7 @@
   },
   {
     "sku": "OMR-04-HDY",
+    "family": "OMR-04",
     "name": "VESPERA DROP-SHOULDER HOODIE",
     "category": "hoodies",
     "preset": "HOODIE_400",
@@ -50,7 +52,29 @@
     ]
   },
   {
+    "sku": "OMR-07-TEE",
+    "family": "OMR-07",
+    "name": "LOYALTY OVER EVERYTHING BOXY TEE",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Heather Grey",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Distressed black 3039 over MMMXXXIX ARCHIVES bar. Back: Oversized LOYALTY OVER EVERYTHING skeleton-hand heart graphic with chain borders & crimson MMMXXXIX hem hit. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-07-tee-front.webp",
+      "back": "./images/omr-07-tee-back.webp"
+    }
+  },
+  {
     "sku": "OMR-08-TEE",
+    "family": "OMR-08",
     "name": "MORTAL FLESH IMMORTAL LEGACY TEE",
     "category": "shirts",
     "preset": "TEE_270_SOLID",
@@ -72,6 +96,7 @@
   },
   {
     "sku": "OMR-09-HDY",
+    "family": "OMR-09",
     "name": "DISAPPOINTED BY LOVED ONES HOODIE",
     "category": "hoodies",
     "preset": "HOODIE_400",
@@ -91,7 +116,30 @@
     }
   },
   {
+    "sku": "OMR-09-TEE",
+    "family": "OMR-09",
+    "name": "DISAPPOINTED BY LOVED ONES BOXY TEE",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Heather Grey",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Distressed black MMMXXXIX chest wordmark. Back: DISAPPOINTED by LOVED ONES tattooed fallen angel with $30.39 URBAN! STREETWEAR CONCEPT tag & crimson accents. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-09-tee-front.webp",
+      "back": "./images/omr-09-tee-back.webp",
+      "detail": "./images/omr-09-tee-detail.webp"
+    }
+  },
+  {
     "sku": "OMR-10-TEE",
+    "family": "OMR-10",
     "name": "UNDEFEATED BOXY TEE",
     "category": "shirts",
     "preset": "TEE_270",
@@ -112,6 +160,7 @@
   },
   {
     "sku": "OMR-11-TEE",
+    "family": "OMR-11",
     "name": "LAUNDRY DAY BOXY TEE (GMF CLOTHING × 3039 MEDIA)",
     "category": "shirts",
     "preset": "TEE_270_SOLID",
@@ -131,7 +180,71 @@
     }
   },
   {
+    "sku": "OMR-12-TEE",
+    "family": "OMR-12",
+    "name": "F!@# LOVE BOXY TEE",
+    "category": "shirts",
+    "preset": "TEE_270_SOLID",
+    "colorway": "Vintage White",
+    "price": 40,
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Winged cherub over crimson bullseye heart target with F!@# Love & MMMXXXIX. Back: CUPID SHOT straight at your HEART black/crimson armed cherub graphic. Pairs with OMR-12-SHT.",
+    "images": {
+      "front": "./images/omr-12-tee-front.webp",
+      "back": "./images/omr-12-tee-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-12-HDY",
+    "family": "OMR-12",
+    "name": "F!@# LOVE DROP-SHOULDER HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Ballet Pink",
+    "price": 95,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: CUPID SHOT straight at Your HEART black/crimson armed cherub graphic. Back: Winged resting cherub over crimson bullseye heart target with F!@# Love & MMMXXXIX. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-12-hdy-front.webp",
+      "back": "./images/omr-12-hdy-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-12-SHT",
+    "family": "OMR-12",
+    "name": "F!@# LOVE HEAVYWEIGHT SHORTS",
+    "category": "shorts",
+    "preset": "SHORTS_380",
+    "colorway": "Vintage White",
+    "price": 55,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Oversized black HEARTLESS typography with crimson broken-heart A. Back: Crimson F!@# Love hit beneath right rear welt pocket. Elastic drawstring waist; pairs with OMR-12-TEE.",
+    "images": {
+      "front": "./images/omr-12-sht-front.webp",
+      "back": "./images/omr-12-sht-back.webp"
+    }
+  },
+  {
     "sku": "OMR-12-SET",
+    "family": "OMR-12",
     "name": "F!@# LOVE HEAVYWEIGHT SET",
     "category": "sets",
     "preset": "SET_TEE_SHT",
@@ -154,47 +267,8 @@
     }
   },
   {
-    "sku": "OMR-12-TEE",
-    "name": "F!@# LOVE BOXY TEE",
-    "category": "shirts",
-    "preset": "TEE_270_SOLID",
-    "colorway": "Vintage White",
-    "price": 40,
-    "stock": {
-      "S": 2,
-      "M": 3,
-      "L": 4,
-      "XL": 2,
-      "2XL": 1
-    },
-    "placement": "Front: Winged cherub over crimson bullseye heart target with F!@# Love & MMMXXXIX. Back: CUPID SHOT straight at your HEART black/crimson armed cherub graphic. Pairs with OMR-12-SHT.",
-    "images": {
-      "front": "./images/omr-12-tee-front.webp",
-      "back": "./images/omr-12-tee-back.webp"
-    }
-  },
-  {
-    "sku": "OMR-12-SHT",
-    "name": "F!@# LOVE HEAVYWEIGHT SHORTS",
-    "category": "shorts",
-    "preset": "SHORTS_380",
-    "colorway": "Vintage White",
-    "price": 55,
-    "stock": {
-      "S": 1,
-      "M": 2,
-      "L": 3,
-      "XL": 2,
-      "2XL": 1
-    },
-    "placement": "Front: Oversized black HEARTLESS typography with crimson broken-heart A. Back: Crimson F!@# Love hit beneath right rear welt pocket. Elastic drawstring waist; pairs with OMR-12-TEE.",
-    "images": {
-      "front": "./images/omr-12-sht-front.webp",
-      "back": "./images/omr-12-sht-back.webp"
-    }
-  },
-  {
     "sku": "OMR-14-TEE",
+    "family": "OMR-14",
     "name": "WHO ARE YOU BOXY TEE (OMERTA 3039 × GMF PRODUCTIONS)",
     "category": "shirts",
     "preset": "TEE_270_SOLID",
@@ -211,6 +285,47 @@
     "images": {
       "front": "./images/omr-14-tee-front.webp",
       "back": "./images/omr-14-tee-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-15-HDY",
+    "family": "OMR-15",
+    "name": "DEMON ORCHESTRA DROP-SHOULDER HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Obsidian Black",
+    "price": 95,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Back: Full-back Demon Orchestra conducting trio artwork in crimson, white & grayscale. Front mockup coming soon. Zero sleeve hits.",
+    "images": {
+      "back": "./images/omr-15-hdy-back.webp"
+    }
+  },
+  {
+    "sku": "OMR-16-HDY",
+    "family": "OMR-16",
+    "name": "VOW OF SILENCE DROP-SHOULDER HOODIE",
+    "category": "hoodies",
+    "preset": "HOODIE_400",
+    "colorway": "Obsidian Black",
+    "price": 95,
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 3,
+      "XL": 2,
+      "2XL": 1
+    },
+    "placement": "Front: Oversized distressed off-white 3039 chest hit. Back: Vow of Silence gothic nun with crimson accents & \"Silence is Sacred · Loyalty is Law\" banner. Zero sleeve hits.",
+    "images": {
+      "front": "./images/omr-16-hdy-front.webp",
+      "back": "./images/omr-16-hdy-back.webp"
     }
   }
 ]

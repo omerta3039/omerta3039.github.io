@@ -1418,6 +1418,63 @@
       flex-shrink: 0;
     }
 
+    .family-switcher {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .family-switcher-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .family-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .family-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color var(--duration-fast) var(--easing), background var(--duration-fast) var(--easing), color var(--duration-fast) var(--easing);
+    }
+
+    .family-pill:hover,
+    .family-pill:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .family-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      cursor: default;
+    }
+
+    .modal-family-switcher .family-pill {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+    }
+
     .card-bundle-note {
       font-size: 0.82rem;
       color: var(--text-primary);
@@ -2702,6 +2759,8 @@
           <button class="icon-btn" id="copySkuLinkBtn" type="button">COPY #SKU LINK</button>
         </div>
 
+        <div class="modal-family-switcher hidden-view" id="modalFamilySwitcher"></div>
+
         <div class="spec-box" id="modalSpecs"></div>
 
         <div>
@@ -3189,6 +3248,7 @@
       "Steel Blue": "#6B8299",
       "Dusty Rose": "#9C5760",
       "Soft Pink": "#E8C5CC",
+      "Ballet Pink": "#E5BFC5",
       "Vintage Washed Blue": "#5A6E82"
     };
 
@@ -3866,6 +3926,50 @@
         ).join("");
     }
 
+    const FAMILY_SORT_ORDER = { shirts: 0, hoodies: 1, shorts: 2, sets: 3, sweatpants: 4 };
+    const FAMILY_SHORT_LABELS = { shirts: "Boxy Tee", hoodies: "Hoodie", shorts: "Shorts", sets: "2-Piece Set", sweatpants: "Sweatpants" };
+
+    function getSkuFamily(item) {
+      if (!item) return "";
+      if (item.family) return String(item.family).toUpperCase();
+      return String(item.sku || "").replace(/-[A-Z0-9]+$/i, "").toUpperCase();
+    }
+
+    function getFamilySiblings(item) {
+      const fam = getSkuFamily(item);
+      if (!fam) return [];
+      return INVENTORY
+        .filter(i => getSkuFamily(i) === fam)
+        .sort((a, b) => (FAMILY_SORT_ORDER[a.category] ?? 9) - (FAMILY_SORT_ORDER[b.category] ?? 9) || String(a.sku).localeCompare(String(b.sku)));
+    }
+
+    function buildFamilySwitcherHtml(item) {
+      const siblings = getFamilySiblings(item);
+      if (siblings.length <= 1) return "";
+      const pills = siblings.map(s => {
+        const isCurrent = s.sku === item.sku;
+        const label = FAMILY_SHORT_LABELS[s.category] || String(s.sku).split("-").pop();
+        const priceStr = CONFIG.showPrices ? ` · $${Number(s.price).toFixed(0)}` : "";
+        return `<button class="family-pill ${isCurrent ? "active" : ""}" data-family-sku="${escapeHtml(s.sku)}" type="button" aria-label="Switch to ${escapeHtml(s.name)} (${escapeHtml(s.sku)})"${isCurrent ? ' aria-current="true"' : ""}>${escapeHtml(label)}${escapeHtml(priceStr)}</button>`;
+      }).join("");
+      return `<div class="family-switcher"><div class="family-switcher-label">Also in this design:</div><div class="family-pills" role="group" aria-label="Matching garments in this design">${pills}</div></div>`;
+    }
+
+    function bindFamilySwitchers(rootEl) {
+      if (!rootEl || typeof rootEl.querySelectorAll !== "function") return;
+      rootEl.querySelectorAll("[data-family-sku]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const targetSku = btn.dataset.familySku;
+          if (targetSku && targetSku !== state.activeSku) {
+            openModal(targetSku);
+          } else if (targetSku && !document.getElementById("itemModal")?.classList.contains("open")) {
+            openModal(targetSku);
+          }
+        });
+      });
+    }
+
     function renderGrid() {
       const grid = document.getElementById("catalogGrid");
       const filtered = INVENTORY.filter(item => {
@@ -3891,7 +3995,19 @@
         const card = document.createElement("article");
         card.className = "product-card";
         const tot = totalStock(item);
-        const preset = getPreset(item);
+        const familyBox = document.getElementById("modalFamilySwitcher");
+      if (familyBox) {
+        const famHtml = buildFamilySwitcherHtml(item);
+        familyBox.innerHTML = famHtml;
+        if (famHtml) {
+          familyBox.classList.remove("hidden-view");
+          bindFamilySwitchers(familyBox);
+        } else {
+          familyBox.classList.add("hidden-view");
+        }
+      }
+
+      const preset = getPreset(item);
         const smsHref = buildSmsHref(CONFIG.smsPhone, buildItemOrderText(item, "?"));
         const scarcity = tot === 0
           ? `<div class="scarcity-badge soldout">ARCHIVED / SOLD OUT</div>`
@@ -3937,6 +4053,7 @@
               <span class="color-chip" style="background:${escapeHtml(COLORWAY_SWATCHES[item.colorway] || "#333")}"></span>
               <span>${escapeHtml(item.colorway)} · ${escapeHtml(preset.label.split("•")[1]?.trim() || "Heavyweight")}</span>
             </div>
+            ${buildFamilySwitcherHtml(item)}
             ${bundleHtml}
             <p class="card-prod-note">${escapeHtml(item.placement || "Pressed in-house with DTF transfers and halftone distress textures. We confirm availability and fulfillment when you text or DM.")}</p>
             <div class="card-actions">
@@ -3979,13 +4096,13 @@
         );
 
         cardMedia.addEventListener("mouseenter", () => {
-          if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) {
+          if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches && viewsToRender.length > 1 && viewsToRender.includes("back")) {
             renderMediaElement(mediaSlot, item, "back", idx < 2);
           }
         });
         cardMedia.addEventListener("mouseleave", () => {
           if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) {
-            const active = card.querySelector(".angle-btn.active")?.dataset.angle || "front";
+            const active = card.querySelector(".angle-btn.active")?.dataset.angle || viewsToRender[0];
             renderMediaElement(mediaSlot, item, active, idx < 2);
           }
         });
@@ -3993,6 +4110,8 @@
         card.querySelectorAll("[data-sku]").forEach(el => {
           el.addEventListener("click", () => openModal(item.sku));
         });
+
+        bindFamilySwitchers(card);
 
         const copyBtn = card.querySelector("[data-copy-sku]");
         const copyStatus = card.querySelector("[data-copy-status]");
@@ -4096,6 +4215,18 @@
             </div>
             <div style="font-size:0.82rem;color:var(--text-muted);">Own this piece? Share an honest 1–5★ fit &amp; fabric review for $5 off your next drop.</div>
           `;
+        }
+      }
+
+      const familyBox = document.getElementById("modalFamilySwitcher");
+      if (familyBox) {
+        const famHtml = buildFamilySwitcherHtml(item);
+        familyBox.innerHTML = famHtml;
+        if (famHtml) {
+          familyBox.classList.remove("hidden-view");
+          bindFamilySwitchers(familyBox);
+        } else {
+          familyBox.classList.add("hidden-view");
         }
       }
 
@@ -4220,6 +4351,18 @@
     }
 
     function renderMeasurements(item) {
+      const familyBox = document.getElementById("modalFamilySwitcher");
+      if (familyBox) {
+        const famHtml = buildFamilySwitcherHtml(item);
+        familyBox.innerHTML = famHtml;
+        if (famHtml) {
+          familyBox.classList.remove("hidden-view");
+          bindFamilySwitchers(familyBox);
+        } else {
+          familyBox.classList.add("hidden-view");
+        }
+      }
+
       const preset = getPreset(item);
       const factor = state.unit === "CM" ? 2.54 : 1;
       const colLabel = preset.primaryColLabel || "CHEST";
