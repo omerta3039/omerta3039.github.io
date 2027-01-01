@@ -1341,9 +1341,9 @@ function verifyRoutingAffiliateCompliance() {
     assert.ok(!html.includes('href="./') && !html.includes('src="./'), `${rel} must use root-absolute URLs (no ./)`);
   }
 
-  // (b) sw.js v17, OFFLINE_URL, PAGE_ASSETS (/privacy + OFFLINE_URL), offline fallback, and cache cleanup
+  // (b) sw.js v18, OFFLINE_URL, PAGE_ASSETS (/privacy + OFFLINE_URL), offline fallback, and cache cleanup
   const swCode = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(swCode.includes('"omerta-3039-catalog-v17"'), "sw.js CACHE_NAME must be omerta-3039-catalog-v17");
+  assert.ok(swCode.includes('"omerta-3039-catalog-v18"'), "sw.js CACHE_NAME must be omerta-3039-catalog-v18");
   assert.match(swCode, /OFFLINE_URL\s*=\s*"\/offline"/, 'sw.js must define OFFLINE_URL = "/offline"');
   const pageAssetsMatch = /const\s+PAGE_ASSETS\s*=\s*\[([\s\S]*?)\];/.exec(swCode);
   assert.ok(pageAssetsMatch, "sw.js must define PAGE_ASSETS array");
@@ -1480,10 +1480,10 @@ function verifyRoutingAffiliateCompliance() {
   }
   assert.ok(cssCount > 0, "Expected .complete-fit CSS rules in index.html");
 
-  return `404/offline pages, SW v17, /privacy links (8 files), FTC disclosures, and Complete-the-Fit guard (${invalidEntries.length} rejected) verified`;
+  return `404/offline pages, SW v18, /privacy links (8 files), FTC disclosures, and Complete-the-Fit guard (${invalidEntries.length} rejected) verified`;
 }
 
-record("11. Pages 404/Offline Routing, SW v17, FTC Affiliate Disclosure & Complete-the-Fit Guard", verifyRoutingAffiliateCompliance);
+record("11. Pages 404/Offline Routing, SW v18, FTC Affiliate Disclosure & Complete-the-Fit Guard", verifyRoutingAffiliateCompliance);
 
 function verifyExtensionlessInternalLinks() {
   const allHtmlFiles = [
