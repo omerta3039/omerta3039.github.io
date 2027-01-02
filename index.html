@@ -27,7 +27,9 @@
   <meta name="twitter:image" content="./images/og-preview.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./images/omr-02-tee-back.webp" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
   <meta name="google-adsense-account" content="ca-pub-5263556147642644">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5263556147642644" crossorigin="anonymous"></script>
   <script type="application/ld+json" id="omertaJsonLd">{}</script>
@@ -2401,7 +2403,7 @@
             <div class="hero-showcase" aria-label="Featured in-house pieces">
               <a class="hero-shot" href="#OMR-02-TEE">
                 <div class="hero-shot-media">
-                  <img src="./images/omr-02-tee-back.webp" alt="Seize the Day Boxy Tee back graphic" fetchpriority="high">
+                  <img src="./images/omr-02-tee-back.webp" alt="Seize the Day Boxy Tee back graphic" width="1000" height="1250" fetchpriority="high" decoding="async">
                 </div>
                 <div class="hero-shot-meta">
                   <span>SEIZE THE DAY</span>
@@ -2410,7 +2412,7 @@
               </a>
               <a class="hero-shot" href="#OMR-12-SET">
                 <div class="hero-shot-media">
-                  <img src="./images/omr-12-set-front.webp" alt="F!@# Love Heavyweight Tee and Shorts Set" fetchpriority="high">
+                  <img src="./images/omr-12-set-front.webp" alt="F!@# Love Heavyweight Tee and Shorts Set" width="1000" height="1250" decoding="async">
                 </div>
                 <div class="hero-shot-meta">
                   <span>F!@# LOVE SET</span>
@@ -3602,7 +3604,7 @@
           : "";
         card.innerHTML = `
           <div class="featured-card-media">
-            <img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" width="1000" height="1250" loading="lazy" decoding="async">
           </div>
           <h3 class="featured-card-title">${escapeHtml(item.name)}</h3>
           <div class="featured-card-meta">
